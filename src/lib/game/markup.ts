@@ -1,5 +1,6 @@
 import { personLabel, type NameLevel } from '$lib/case/content/names';
 import { SLIP_BY_ID } from '$lib/case/content/slips';
+import type { DocumentForm } from '$lib/case/types';
 
 export type Gender = 'man' | 'woman' | 'neither';
 
@@ -16,16 +17,45 @@ export type Segment =
 	/** Words struck through, with what was written in their place by a second hand. */
 	| { type: 'correction'; struck: string; text: string }
 	/** Words added between the lines by a second hand, striking nothing out. */
-	| { type: 'insert'; text: string; struck?: boolean };
+	| { type: 'insert'; text: string; struck?: boolean }
+	/** A raised mark in the text that refers to a note at the foot of the sheet. */
+	| { type: 'footnote'; mark: string };
+
+/**
+ * How a footnote is marked depends on how the sheet was made. A typewriter
+ * rolls the platen half a line for a raised numeral. A printer uses his own
+ * reference marks, in a fixed order, and doubles them when they run out. A
+ * writer by hand puts down as many asterisks as the note is the number of.
+ * The papers always give the marks as numbers, from 1; this is how each is
+ * drawn.
+ */
+export const FOOTNOTE_STYLES: Record<DocumentForm, { mark: (n: number) => string }> = {
+	typed: { mark: (n) => String(n) },
+	print: {
+		mark: (n) => {
+			const marks = ['*', '†', '‡', '§', '‖', '¶'];
+			return marks[(n - 1) % marks.length].repeat(Math.floor((n - 1) / marks.length) + 1);
+		}
+	},
+	hand: { mark: (n) => '*'.repeat(n) }
+};
+
+/** What a footnote mark, as written in the paper, looks like on a sheet of this form. A mark that is not a number is left as written. */
+export function footnoteMark(form: DocumentForm, mark: string): string {
+	const number = Number(mark);
+	return Number.isInteger(number) && number >= 1 ? FOOTNOTE_STYLES[form].mark(number) : mark;
+}
 
 export interface Line {
-	kind: 'plain' | 'signature' | 'margin';
+	kind: 'plain' | 'signature' | 'margin' | 'footnote';
+	/** For a note at the foot of the sheet: the mark it answers to. */
+	mark?: string;
 	/**
 	 * For a note in another hand: violet copying-pencil, red pencil or plain
 	 * pencil. For a signature: 'green' when signed in green ink. For a plain
 	 * line: 'ink' when it is in ink on a sheet otherwise in pencil.
 	 */
-	tone?: 'violet' | 'red' | 'pencil' | 'green' | 'ink' | 'strong' | 'item';
+	tone?: 'violet' | 'red' | 'pencil' | 'green' | 'ink' | 'strong' | 'item' | 'omission';
 	segments: Segment[];
 }
 
@@ -72,18 +102,37 @@ const SLIP_PATTERN = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
  */
 const CORRECTION_PATTERN = /\{\{\+([^}]*)\}\}|\{\{([^=}]*)=>([^}]*)\}\}/g;
 
+/** `[^1]` in a line of text is a raised mark; the space before it is dropped so that it stands against the word. */
+const NOTE_MARK_PATTERN = /\s*\[\^([A-Za-z0-9]+)\]/g;
+/** A line that begins `[^1] ` is the note itself, which is set small at the foot of the sheet. */
+const NOTE_PATTERN = /^\[\^([A-Za-z0-9]+)\]\s+(.*)$/;
+
+/** Plain text, with any footnote marks in it set apart. */
+function textSegments(text: string, tokens: PlayerTokens): Segment[] {
+	const segments: Segment[] = [];
+	let cursor = 0;
+	for (const match of text.matchAll(NOTE_MARK_PATTERN)) {
+		const start = match.index ?? 0;
+		if (start > cursor) segments.push({ type: 'text', text: fillTokens(text.slice(cursor, start), tokens) });
+		segments.push({ type: 'footnote', mark: match[1] });
+		cursor = start + match[0].length;
+	}
+	if (cursor < text.length) segments.push({ type: 'text', text: fillTokens(text.slice(cursor), tokens) });
+	return segments;
+}
+
 function parseSlips(line: string, tokens: PlayerTokens): Segment[] {
 	const segments: Segment[] = [];
 	let cursor = 0;
 	for (const match of line.matchAll(SLIP_PATTERN)) {
 		const start = match.index ?? 0;
-		if (start > cursor) segments.push({ type: 'text', text: fillTokens(line.slice(cursor, start), tokens) });
+		if (start > cursor) segments.push(...textSegments(line.slice(cursor, start), tokens));
 		const slip = match[1];
 		const text = match[2] ? fillTokens(match[2], tokens) : slipLabel(slip, tokens);
 		segments.push({ type: 'slip', slip, text, raw: match[2] ?? '' });
 		cursor = start + match[0].length;
 	}
-	if (cursor < line.length) segments.push({ type: 'text', text: fillTokens(line.slice(cursor), tokens) });
+	if (cursor < line.length) segments.push(...textSegments(line.slice(cursor), tokens));
 	return segments;
 }
 
@@ -137,12 +186,18 @@ export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 				paragraph.push({ kind: 'margin', tone: 'pencil', segments: parseSegments(raw.slice(3), tokens) });
 			} else if (raw.startsWith('! ')) {
 				paragraph.push({ kind: 'margin', tone: 'violet', segments: parseSegments(raw.slice(2), tokens) });
+			} else if (NOTE_PATTERN.test(raw)) {
+				const [, mark, note] = NOTE_PATTERN.exec(raw) as RegExpExecArray;
+				paragraph.push({ kind: 'footnote', mark, segments: parseSegments(note, tokens) });
 			} else if (raw.startsWith('- ')) {
 				// An item in a list: kept on its own line, dash and all, and set in a little.
 				paragraph.push({ kind: 'plain', tone: 'item', segments: parseSegments(raw, tokens) });
 			} else if (/^\*\*.+\*\*$/.test(raw)) {
 				// A whole line set between ** is printed heavy: a rubric, or an order at the head of a form.
 				paragraph.push({ kind: 'plain', tone: 'strong', segments: parseSegments(raw.slice(2, -2), tokens) });
+			} else if (/^\*[^*].*[^*]\*$/.test(raw)) {
+				// A whole line between single asterisks is a notice from whoever made an extract, saying what has been left out.
+				paragraph.push({ kind: 'plain', tone: 'omission', segments: parseSegments(raw.slice(1, -1), tokens) });
 			} else {
 				paragraph.push({ kind: 'plain', segments: parseSegments(raw, tokens) });
 			}

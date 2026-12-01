@@ -11,7 +11,7 @@ interface Authorship {
 }
 
 interface Register {
-	authors: Record<string, { who: string; wit: string }>;
+	authors: Record<string, { who: string; wit: string; markers: string[] }>;
 	documents: Record<string, Authorship>;
 	byPrefix: Record<string, Authorship>;
 }
@@ -42,6 +42,10 @@ describe('the register of authors', () => {
 				expect(register.authors[entry![hand]!], `${document.id}: ${hand}`).toBeDefined();
 			}
 		}
+	});
+
+	it('gives every author markers to match a new document against', () => {
+		for (const [id, author] of Object.entries(register.authors)) expect(author.markers?.length ?? 0, id).toBeGreaterThan(0);
 	});
 
 	it('lists no document that does not exist and no author who wrote nothing', () => {

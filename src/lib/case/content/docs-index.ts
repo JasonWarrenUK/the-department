@@ -326,7 +326,7 @@ Monday 17th October. Miss Orrin out with satchel 8, heavy. Mr Fenn abed till noo
 		body: `# [[faculty-of-law|Faculty of Law]]: Teaching Officers Returned, RY 22 to RY 31
 ## [[registry|Registry]], [[department|Department of Continuance]]
 
-Compiled from the returns made each Kindling by [[quillet|the Quillet]]. The first and the last are entered in full; between them, a return is entered only where it differs from the one before.
+Compiled from the returns made each Kindling by [[quillet|the Quillet]]. The first is entered in full; each return after it is entered only where it differs from the one before.
 
 ### RY 22
 
@@ -349,19 +349,31 @@ No change.
 Not returned: VARLEY, J.
 Lectureship in Civil Law: vacant.
 
-### RY 26 to RY 30
+### RY 26
+
+No change.
+
+### RY 27
+
+No change.
+
+### RY 28
+
+No change.
+
+### RY 29
+
+No change.
+
+### RY 30
 
 No change.
 
 ### RY 31
 
-THACKABERRY, C., Professor, Dean of Law.
-TOLLADAY, H., Professor of Canon Law.
-AMBROSE, H., Dr, Lecturer in Jurisprudence.
-VETCH, J., Mr, Reader in Conveyances.
-Lectureship in Civil Law: vacant.
+No change.
 
-!p In [[university|the University]]'s own copies for RY 22 to RY 24 Varley's name is not struck through. It is cut out, and the hole has been neatly backed with paper.`
+!p In [[university|the University]]'s own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.`
 	},
 	{
 		id: 'committee-minute',
@@ -1143,29 +1155,53 @@ Names: standardised under the [[names-act|Names Act]] {{+both halves in use at t
 		body: `# Standing Orders of [[registry|the Registry]] (extract)
 ## [[department|Department of Continuance]]
 
-1. What is not filed did not happen.
+1. Other evidence notwithstanding, a Registry-filed record acts as official recognition regarding the veracity of a "fact". [^1]
 
-2. A document leaves the Registry upon a slip and upon no other authority. A slip that describes two documents describes none.
+2. All conclusions and/or assertions must be signed off by the [[registrar|Registrar]] prior to basing any action upon them.
 
-3. The [[registrar|Registrar]] reconciles nothing singly. A clerk told that one answer is right will guess at the next.
+2a. In the event that the Registrar is unable to sign off conclusions and/or assertions (pursuant to clause 2), remuneration for time lost will be sourced at twice the Registrar's hourly rate from the pay of the clerk that requested said sign off.
 
-4. The Registrar's red pencil is not answered in red pencil.
+3. Removal of Registry-filed items from Department premises is a category two infraction.
 
-5. The index answers to the word asked and to no other. It does not know what a clerk meant.
+4. Each withdrawal and/or requisition from the Registry is to be logged as a record in the Registry. [^2]
 
-6. A card is filed under the word written upon it. No card is filed under what it signifies.
+5. Time spent by the Registry in the service of a clerk is chargeable to the clerk at the rate set out in clause 2a.
 
-8. No leaf is to be cut from any book of this Department.
+5a. Definitions of "in the service of a clerk" are within the sole discretion of the Registrar.
 
-9. A personal file leaves the strongroom when the person is established on a clerk's board, and for no other cause.
+6. An officer engaged upon a matter is deemed to have read every record of the Registry that bears upon it, whether or not the record has been requisitioned. [^3]
 
-10. The cross-index is consulted and never lent. Every consultation of it is itself entered.
+*Clauses 7, 7a, 7b & 8 omitted; summaries may be requisitioned at the discretion of the Registrar*
 
-11. A card laid on the counter stays there until it is taken.
+9. Founders' Days are non-working days. Officers of the Registry are to attend on them and to take a day's rest in lieu, on a date to be agreed post-hoc.
 
-12. Founders' Days are not working days. The Registry works them.
+10. Correspondence addressed to the Registry is to be answered at the time and in the manner of the Registry's choosing.
 
-13. No document of this Department is to be anonymous to the Department.`
+10a. A reminder is correspondence.
+
+*Clauses 11, 11a, 11b, 11c, 11d & 11e omitted; summaries may be requisitioned at the discretion of the Registrar*
+
+12. Infractions of these Orders are graded from one to five.
+
+12a. A category one infraction is not officially recorded and may be dealt with by discussion.
+
+12b. A category two infraction is penalised by the forfeiture of one day's remuneration and by an entry in the officer's file. [^4]
+
+12bi. Remuneration forfeited pursuant to these Orders is to be paid into the funds of the Registry, to be applied to the cost of administering forfeitures.
+
+12c. An infraction of category three is penalised as the Registrar directs and/or as the Registry determines.
+
+*Clauses 12d, 12e & 13 omitted; summaries may be requisitioned at the discretion of the Registrar*
+
+14. These Orders take effect on the date of their issue and are to be treated as having been in force since the first infraction committed under them.
+
+[^1] Where a "fact" not contained within the Registry is asserted by documentation, said documentation is to be investigated by { insert subdepartment of Department of Continuance }
+
+[^2] This clause includes (but is not limited to) withdrawals and requisitions of records generated under this clause.
+
+[^3] Save the Registrar, who is deemed to have read every record and is not liable for any of them.
+
+[^4] An infraction that cannot be graded is a category two infraction.`
 	},
 	// Writing machines: for each, the mender's service sheet and the Registry's issue card.
 	{

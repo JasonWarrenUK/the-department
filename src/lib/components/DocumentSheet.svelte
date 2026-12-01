@@ -4,7 +4,7 @@
 	import { DOCUMENT_BY_ID, FACE_FLAWS, LIKENESS_BY_ID, SLIP_BY_ID } from '$lib/case/content';
 	import { game } from '$lib/game/game.svelte';
 	import { isMarked, isPinned } from '$lib/game/logic';
-	import { applyFlaws, parseBody, parseSegments, type Segment } from '$lib/game/markup';
+	import { applyFlaws, footnoteMark, parseBody, parseSegments, type Segment } from '$lib/game/markup';
 	import Portrait from './Portrait.svelte';
 
 	interface Props {
@@ -175,6 +175,7 @@
 			<span class="fix"><span class="struck">{#each applyFlaws(segment.struck, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}</span>{#if segment.text}<span class="other-hand"> {UI_TEXT.labels.DocumentSheet.struckOutAndCorrectedInAnother} </span><span class="written">{segment.text}</span><span class="other-hand">) </span>{:else}<span class="other-hand"> {UI_TEXT.labels.DocumentSheet.struckOut} </span>{/if}</span>
 		{:else if segment.type === 'insert'}
 			<span class="note-anchor" class:trailing={closes(segments, index)}><span class="other-hand"> {segment.struck ? UI_TEXT.labels.DocumentSheet.addedAndStruckOut : UI_TEXT.labels.DocumentSheet.addedInAnotherHand} </span><span class="inserted" class:cancelled={segment.struck} use:settle={closes(segments, index)}>{segment.text}</span><span class="other-hand">) </span></span>
+		{:else if segment.type === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, segment.mark)}</sup>
 		{:else}
 			{#each applyFlaws(segment.text, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}
 		{/if}
@@ -200,9 +201,14 @@
 		{:else if block.type === 'h3'}
 			<h4 class="minor">{@render inline(block.lines[0].segments, flaws)}</h4>
 		{:else}
-			<p>
+			{@const note = block.lines[0].kind === 'footnote'}
+			<!-- The notes stand together at the foot, the first under a rule drawn as the sheet would have it: typed, ruled by the printer or stroked in with the pen. -->
+			{#if note && blocks[index - 1]?.lines[0]?.kind !== 'footnote'}
+				<div class="note-rule" aria-hidden="true">{document.form === 'typed' ? '____________' : ''}</div>
+			{/if}
+			<p class:note>
 				{#each block.lines as line, row (row)}
-					<span class="line {line.kind} {line.tone ?? ''}">{#if line.kind === 'margin'}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{@render inline(line.segments, flaws)}</span>
+					<span class="line {line.kind} {line.tone ?? ''}">{#if line.kind === 'margin'}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, flaws)}</span>
 				{/each}
 			</p>
 		{/if}
@@ -516,6 +522,82 @@
 		font-weight: 300;
 	}
 
+	/*
+	 * Footnotes. A raised mark in the text and its note at the foot, drawn as the
+	 * sheet was made. Typed: a raised numeral, a rule of typed underscores and the
+	 * one size of type a machine has. Printed: the printer's reference marks, set
+	 * small under a thin rule. By hand: asterisks counted by the number of the
+	 * note, in smaller writing, under a stroke of the pen.
+	 */
+	.note-mark {
+		position: relative;
+		top: -0.45em;
+		font-size: 0.7em;
+		line-height: 0;
+		vertical-align: baseline;
+		letter-spacing: 0;
+	}
+
+	/* The printer's marks are symbols and need more room than a numeral to be read. */
+	.print .note-mark {
+		top: -0.3em;
+		font-size: 0.95em;
+	}
+
+	.hand .note-mark {
+		top: 0.1em;
+		font-size: 1em;
+	}
+
+	p.note {
+		margin-top: 0;
+		margin-bottom: calc(var(--space) * 0.5);
+	}
+
+	.print p.note {
+		font-size: 0.82em;
+	}
+
+	.hand p.note {
+		font-size: 0.85em;
+	}
+
+	.note-rule {
+		margin-top: calc(var(--space) * 3);
+		margin-bottom: calc(var(--space) * 0.75);
+		color: var(--ink-muted);
+	}
+
+	.typed .note-rule {
+		line-height: 1;
+		letter-spacing: 0;
+	}
+
+	.print .note-rule {
+		width: 4em;
+		border-top: 1px solid var(--ink-muted);
+	}
+
+	.hand .note-rule {
+		width: 5em;
+		border-top: 2px solid var(--ink-muted);
+		border-radius: 2px;
+		transform: rotate(-1.5deg);
+		transform-origin: left;
+	}
+
+	/* On ruled paper the notes keep the size of the rules, and the rule above them takes one whole rule, so that the lines do not drift off them. */
+	:is(.stock-watch-blue, .stock-foolscap, .stock-ledger) p.note {
+		font-size: 1em;
+		margin-bottom: 0;
+	}
+
+	:is(.stock-watch-blue, .stock-foolscap, .stock-ledger) .note-rule {
+		height: var(--rule);
+		margin: 0;
+		line-height: var(--rule);
+	}
+
 	/* A line written in ink on a sheet that is otherwise in pencil. */
 	.line.plain.item {
 		padding-left: 1.5em;
@@ -524,6 +606,18 @@
 	.line.plain.strong {
 		font-weight: 700;
 		text-align: center;
+	}
+
+	/* What an extract leaves out, said in the way the sheet can: underlined where there is no italic to be had, which is to say typed or by hand. */
+	.line.plain.omission {
+		text-align: center;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.print .line.plain.omission {
+		font-style: italic;
+		text-decoration: none;
 	}
 
 	.line.plain.ink {

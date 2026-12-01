@@ -73,6 +73,16 @@ describe('the case content', () => {
 		expect(things.filter((slip) => !filed(slip.id)).map((slip) => slip.id)).toEqual([]);
 	});
 
+	it('gives every footnote mark in a document its note, numbered in the order the marks come', () => {
+		for (const document of DOCUMENTS) {
+			const lines = document.body.split('\n').map((line) => line.trim());
+			const notes = lines.flatMap((line) => /^\[\^([A-Za-z0-9]+)\]\s/.exec(line)?.[1] ?? []);
+			const marks = lines.flatMap((line) => [...line.replace(/^\[\^[A-Za-z0-9]+\]\s/, '').matchAll(/\[\^([A-Za-z0-9]+)\]/g)].map((match) => match[1]));
+			expect(notes, document.id).toEqual(marks);
+			expect(marks, document.id).toEqual(marks.map((_, index) => String(index + 1)));
+		}
+	});
+
 	it('never begins the title of a document or a slip with "the"', () => {
 		const article = /^"?the /i;
 		expect(DOCUMENTS.filter((document) => article.test(document.title)).map((document) => document.id)).toEqual([]);

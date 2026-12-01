@@ -468,9 +468,7 @@ const crossSheet = (strings: number, heads: string[], body: string): CaseDocumen
  * confirmed. What they say is found in no other paper.
  */
 export const CROSS_DOCUMENTS: CaseDocument[] = [
-	crossSheet(3, ['s4'], `The cross-index is consulted whenever a clerk's board shows connections confirmed. It returns the card that stands nearest the persons connected. It does not say why.
-
-Card: [[ram-retort|THE RAM AND RETORT]], public house, [[tallow-stairs|Tallow Stairs]].
+	crossSheet(3, ['s4'], `Card: [[ram-retort|THE RAM AND RETORT]], public house, [[tallow-stairs|Tallow Stairs]].
 
 Resort of the printing trade of [[tallowdrip|Tallowdrip]]. Resort also of [[watcher|watchers]] posted in that quarter, it having the only fire.
 

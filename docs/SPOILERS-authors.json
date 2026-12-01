@@ -1,137 +1,388 @@
 {
-	"about": "Who wrote each document and each annotation on it, so that a joke, an aside or a turn of phrase can be checked against the person or body who would have had to write it. Not shown in the game. `byPrefix` covers documents built in runs; an entry under `documents` takes precedence.",
+	"about": "Who wrote each document and each annotation on it, so that a joke, an aside or a turn of phrase can be checked against the person or body who would have had to write it. Not shown in the game. `byPrefix` covers documents built in runs; an entry under `documents` takes precedence. Each author's `markers` are the habits and tells by which a new document can be matched to them, as phrases to search for or features to look for.",
 	"authors": {
 		"pell": {
 			"who": "Octavia Pell, Registrar",
-			"wit": "None of her own making. Contempt and amusement are carried by elaborate courtesy at length; never an epigram. Her red pencil is signed O.P."
+			"wit": "None of her own making. Contempt and amusement are carried by elaborate courtesy at length; never an epigram. Her red pencil is signed O.P.",
+			"markers": [
+				"kindly",
+				"I trust",
+				"I have thought it proper",
+				"long procedural sentences with contempt carried by courtesy",
+				"I would remind whoever",
+				"initialled O.P. in red pencil",
+				"typed on Machine No. 3"
+			]
 		},
 		"tibbs": {
 			"who": "Dunmow Tibbs, Senior Clerk",
-			"wit": "Modest and put-upon. Jokes only against his own circumstances (coal, workload). A maxim is allowed."
+			"wit": "Modest and put-upon. Jokes only against his own circumstances (coal, workload). A maxim is allowed.",
+			"markers": [
+				"allow me to impart",
+				"my modest experience",
+				"I have my own tasks to be getting on with",
+				"stove coal, the scuttle, requisitions refused",
+				"a maxim in his own voice",
+				"neat hand on the back of a requisition",
+				"a space skipped after every full stop (Machine No. 17)"
+			]
 		},
 		"clerk": {
 			"who": "The player's clerk, Sault",
-			"wit": "None. Exact and formal; spells `shew` and `connexion`."
+			"wit": "None. Exact and formal; spells `shew` and `connexion`.",
+			"markers": [
+				"shew and connexion",
+				"a high a and a faint w (Machine No. 14)",
+				"I have the honour to",
+				"I have signed for the same",
+				"formal and exact, no opinions"
+			]
 		},
 		"ambrose": {
 			"who": "Dr Hesper Ambrose, writing as Wick, W. or H.A.",
-			"wit": "Combative and scornful in print: questions, exclamations, one aphorism at most. Quieter and wry in private letters and marginal comments."
+			"wit": "Combative and scornful in print: questions, exclamations, one aphorism at most. Quieter and wry in private letters and marginal comments.",
+			"markers": [
+				"violet copying-ink on Quillet examination foolscap",
+				"e made in the Greek fashion, sevens crossed",
+				"direct questions and exclamations to the reader",
+				"the bureaucrats, the sanctioned gazette",
+				"numbered #7, #8, #9",
+				"signed WICK, W. or H.A."
+			]
 		},
 		"lanyard": {
 			"who": "Constable Hob Lanyard, Bridge Watch",
-			"wit": "Deadpan and stubborn. Reports what was said; any humour is in the plain record of an exchange and in his refusal of the new calendar."
+			"wit": "Deadpan and stubborn. Reports what was said; any humour is in the plain record of an exchange and in his refusal of the new calendar.",
+			"markers": [
+				"heavy pencil fist on Watch blue-lined paper",
+				"dated by the old reckoning",
+				"the one eye; drawn on the sheet as is required",
+				"the Department may make of it what it likes",
+				"plain statement of what was said and done"
+			]
 		},
 		"almanac-maker": {
 			"who": "A licensed almanac-maker",
-			"wit": "None. Sells the Republic's line and admonishes the reader."
+			"wit": "None. Sells the Republic's line and admonishes the reader.",
+			"markers": [
+				"one farthing",
+				"a licensed almanac-maker's name at the foot",
+				"hope you will join the Republic in mind rather than merely body",
+				"cheap wove, plain fount",
+				"an aid for those who still keep the old reckoning"
+			]
 		},
 		"committee": {
 			"who": "Committee of Letters, speaking as itself",
-			"wit": "Dry institutional understatement. Gives a justification, never a feeling."
+			"wit": "Dry institutional understatement. Gives a justification, never a feeling.",
+			"markers": [
+				"falls outside the approved bounds",
+				"is satisfied it does not need to",
+				"referred to the Department",
+				"(not correction)",
+				"a machine of another pattern to the Department's",
+				"signed for the Committee by the member sitting"
+			]
 		},
 		"thackaberry": {
 			"who": "Prof. Cornelius Thackaberry, Dean of Law, also Uncle",
-			"wit": "Urbane old-Court drollery, at his own and the Committee's expense. Ampersands, Latin dates, `the Duration`."
+			"wit": "Urbane old-Court drollery, at his own and the Committee's expense. Ampersands, Latin dates, `the Duration`.",
+			"markers": [
+				"green ink, fine old-Court round hand",
+				"Latin dates in Roman numerals (xviij Oct. mdcccxcix)",
+				"an ampersand for and",
+				"the Duration with a capital",
+				"droll at his own and the Committee's expense",
+				"my dear W."
+			]
 		},
 		"hask": {
 			"who": "Barnaby Hask, Examiner",
-			"wit": "None intended. Curt, suspicious, certain. What reads as funny is his conviction. His notes are signed H., in purple copying-pencil."
+			"wit": "None intended. Curt, suspicious, certain. What reads as funny is his conviction. His notes are signed H., in purple copying-pencil.",
+			"markers": [
+				"Machine No. 9: the o filled",
+				"purple copying-pencil in a hand that slopes backward",
+				"names being conclusions",
+				"I am satisfied that; I remain of the view",
+				"Mr Hask to the Examining Clerk",
+				"signed B. Hask, or initialled H."
+			]
 		},
 		"examinee": {
 			"who": "A person under examination, taken down verbatim by Hask",
-			"wit": "Each answers in their own character: Loake evasive, Crake blunt, Nell pert, Marl proud, Fenn sardonic, Thrupp flat."
+			"wit": "Each answers in their own character: Loake evasive, Crake blunt, Nell pert, Marl proud, Fenn sardonic, Thrupp flat.",
+			"markers": [
+				"Q. and A., headed Before Mr Hask",
+				"each answer in the speaker's own manner",
+				"I do not read what I print or carry",
+				"typed on Machine No. 9",
+				"a date in Tallow, Republican"
+			]
 		},
 		"gribble": {
 			"who": "Amos Gribble, watcher, Post 4",
-			"wit": "Grumbles, chiefly about the weather and the loft. Unintended."
+			"wit": "Grumbles, chiefly about the weather and the loft. Unintended.",
+			"markers": [
+				"soft pencil scrawl",
+				"times to the five minutes (17.50, 19.15)",
+				"the loft leaks; complaints about the weather",
+				"people as lettered subjects (A, B, C)",
+				"signed A. Gribble"
+			]
 		},
 		"scrape": {
 			"who": "Ottoline Scrape, watcher, Post 7",
-			"wit": "Exact and dry. One level observation at most (the pigeons, the bell)."
+			"wit": "Exact and dry. One level observation at most (the pigeons, the bell).",
+			"markers": [
+				"small level ink, Department issue paper",
+				"times to the five minutes (19.45, 20.55)",
+				"a bell, pigeons, a belfry",
+				"people as lettered subjects (D, E, F)",
+				"signed O. Scrape"
+			]
 		},
 		"door-porter": {
 			"who": "The porter of the side door, Chancery Row",
-			"wit": "Terse entries with an opinion slipped in (`he says`, `which is to be looked into`)."
+			"wit": "Terse entries with an opinion slipped in (`he says`, `which is to be looked into`).",
+			"markers": [
+				"neat hand in a signing-out book",
+				"out 16.00, with a short remark",
+				"Does not sign. Is entered.",
+				"24-hour times"
+			]
 		},
 		"housekeeper": {
 			"who": "The housekeeper of Mantle Court",
-			"wit": "Nosy and plain. Records what she disapproves of."
+			"wit": "Nosy and plain. Records what she disapproves of.",
+			"markers": [
+				"rough hand in a night-latch book",
+				"entries by floor (Second floor back)",
+				"in at 5 to 9, wet",
+				"Spoken to.",
+				"kept by the housekeeper, who is paid to"
+			]
 		},
 		"penhallow": {
 			"who": "Fr Aldous Penhallow, also the Verger",
-			"wit": "Grave, with an edge. Says hard things about the Church plainly."
+			"wit": "Grave, with an edge. Says hard things about the Church plainly.",
+			"markers": [
+				"plain sloping hurried hand, black ink",
+				"Canon laid half-sheet torn from a hymn sheet",
+				"signed the Verger",
+				"dated with the day of the week and the old reckoning",
+				"a priest's plain speech about the Church"
+			]
 		},
 		"quode": {
 			"who": "Silas Quode, Porter of the Quillet, also LINNET",
-			"wit": "None intended. Literal, thorough, in capitals. Funny only by exactness."
+			"wit": "None intended. Literal, thorough, in capitals. Funny only by exactness.",
+			"markers": [
+				"block capitals in hard black pencil",
+				"hooked sevens",
+				"GENT. for gentleman",
+				"24-hour times (OUT 19.20)",
+				"everything in capitals, nobody argues with capitals"
+			]
 		},
 		"thrupp": {
 			"who": "Abigail Thrupp, lodging-house keeper",
-			"wit": "Flat and unsentimental (`not out, as ever`)."
+			"wit": "Flat and unsentimental (`not out, as ever`).",
+			"markers": [
+				"rough hand in ink, a door-book",
+				"dated by the old reckoning",
+				"flat entries by lodger (Mr Fenn out 9, in 6)",
+				"as ever; no supper wanted"
+			]
 		},
 		"landlord": {
 			"who": "The landlord of the Ram and Retort",
-			"wit": "Resentful of the Department; contradicts his customers in the record."
+			"wit": "Resentful of the Department; contradicts his customers in the record.",
+			"markers": [
+				"rough hand in ink, copied fair under protest",
+				"dated by the old reckoning",
+				"entries by surname and initial (Gribble A.)",
+				"drinks and times to the quarter hour",
+				"contradicts a customer's claim in a single line"
+			]
 		},
 		"diocese-stationery": {
 			"who": "Diocesan Stationery Office",
-			"wit": "None. A clerk allocating paper does not joke on the allocation."
+			"wit": "None. A clerk allocating paper does not joke on the allocation.",
+			"markers": [
+				"Title Case headings",
+				"In accordance with ... this paper continues to be made",
+				"To X, n reams. Congregation n.",
+				"not for sale to laity",
+				"dated by the Ecclesiastical calendar",
+				"trained round hand, black ink, Canon laid"
+			]
 		},
 		"diocese-list": {
 			"who": "The compiler of the Diocesan clergy list",
-			"wit": "Records the Bishop's displeasure and the clergy's failings drily and as fact (`does not forget the other prayers`, `did not have him woken`)."
+			"wit": "Records the Bishop's displeasure and the clergy's failings drily and as fact (`does not forget the other prayers`, `did not have him woken`).",
+			"markers": [
+				"SURNAME, Given name. Post.",
+				"ordination year and a physical description (Lean; dark)",
+				"twice admonished; the Bishop notes",
+				"a dry record of what a clergyman did not do"
+			]
 		},
 		"church-old": {
 			"who": "The Church, before the Republic (hymns, the Injunction of 1797)",
-			"wit": "None. Older, plainer idiom."
+			"wit": "None. Older, plainer idiom.",
+			"markers": [
+				"numbered articles in the infinitive (I. A paper to be made)",
+				"Whereas ...",
+				"upon the Feast of St ...",
+				"Printed by ... Licensed for sacred matter",
+				"older plainer idiom with no managerial words"
+			]
 		},
 		"diocese-under-state": {
 			"who": "The Bishop's office, writing what the state approves",
-			"wit": "None. The state's euphemism leaks in."
+			"wit": "None. The state's euphemism leaks in.",
+			"markers": [
+				"By order of the Bishop",
+				"euphemism for dissent (those who would blur its focus)",
+				"a rubric in a heavy line",
+				"to grant it term"
+			]
 		},
 		"licensing-office": {
 			"who": "The Licensing Office",
-			"wit": "None. Descriptions of persons, flatly."
+			"wit": "None. Descriptions of persons, flatly.",
+			"markers": [
+				"Register of Licensed Printers, entry n",
+				"Premises to be entered in all returns as",
+				"Master:, Press-hand:, Journeyman:",
+				"physical descriptions in semicolons (Stout; bald; side-whiskered)"
+			]
 		},
 		"discharge-officer": {
 			"who": "The officer who discharged the King's Printing Office, Year One",
-			"wit": "Reports what was said to him, including what makes the Republic look foolish (`twice, to be safe`)."
+			"wit": "Reports what was said to him, including what makes the Republic look foolish (`twice, to be safe`).",
+			"markers": [
+				"List of persons discharged",
+				"Retained.",
+				"a reason given in quotation marks",
+				"it is said, as hearsay in an official list"
+			]
 		},
 		"university": {
 			"who": "The Quillet's own rolls and returns",
-			"wit": "None."
+			"wit": "None.",
+			"markers": [
+				"Matriculation Roll",
+				"Lodges out of College; Lodges in College",
+				"physical descriptions in semicolons (Fair; slight; a scar)",
+				"a copy of the University's own roll"
+			]
 		},
 		"war-office": {
 			"who": "The War Office, speaking as itself",
-			"wit": "None. Gives a justification, never a feeling."
+			"wit": "None. Gives a justification, never a feeling.",
+			"markers": [
+				"Notice of Default, class of Year n",
+				"called to the colours; did not present",
+				"remains the property of the War Office and is to be returned",
+				"printed form filled in by hand"
+			]
 		},
 		"registry-form": {
 			"who": "The Registry, on its cards, forms, registers and compilations",
-			"wit": "None of its own in the typed text. Whatever is candid is in pencil."
+			"wit": "None of its own in the typed text. Whatever is candid is in pencil.",
+			"markers": [
+				"Registry Card: SUBJECT",
+				"fields in Title Case with terse values (Originally Drafted: 77)",
+				"grouped under plain headings",
+				"no prose, no wit of its own",
+				"a Registry copy or issue card typed on Machine No. 3",
+				"Annotated in pencil against the field it belongs to"
+			]
 		},
 		"registry-pencil": {
 			"who": "The insider who annotates Registry cards and laws in pencil",
-			"wit": "Clipped and candid: an aside on the gap between text and practice, or a glimpse of how compliance is secured. Never gossip about a person."
+			"wit": "Clipped and candid: an aside on the gap between text and practice, or a glimpse of how compliance is secured. Never gossip about a person.",
+			"markers": [
+				"{{+...}} within a line or a !p line at the foot",
+				"clipped, candid, often lower case",
+				"a tally or a penalty (210,235 declined; 90 in pawn)",
+				"the gap between the text and the practice (officially, at all)",
+				"never gossip about a person"
+			]
 		},
 		"department-files": {
 			"who": "The Department's file-keepers: personal files, standing instructions, the Establishment book, rolls, the cross-index",
-			"wit": "Dry and epigrammatic at the subject's expense; an institution amused by what it knows."
+			"wit": "Dry and epigrammatic at the subject's expense; an institution amused by what it knows.",
+			"markers": [
+				"Establishment book; Roll of watchers; Quarterly return",
+				"counts and rates stated flatly (Files opened: 214. Files closed: 9.)",
+				"dry wit at the subject's expense",
+				"Resolved: that ...",
+				"typed on Machine No. 3"
+			]
 		},
 		"watch-serjeant": {
 			"who": "A serjeant of the Bridge Watch",
-			"wit": "Fond of his constable, and it shows through the form."
+			"wit": "Fond of his constable, and it shows through the form.",
+			"markers": [
+				"a conduct sheet in the Watch's own words",
+				"fines and drawings recorded as facts",
+				"his serjeant notes that",
+				"a Registry copy of the Watch's sheet"
+			]
 		},
 		"mender": {
 			"who": "The mender of writing machines, formerly in a Court household",
-			"wit": "Gentle and observant. Records what officers said to him; given names only."
+			"wit": "Gentle and observant. Records what officers said to him; given names only.",
+			"markers": [
+				"Writing machine No. n. Service sheet",
+				"Fault: ...",
+				"Year n. lines, one to a year",
+				"officers by given name only (Mr Barnaby, Miss Octavia)",
+				"a Court household's courtesy to the officers",
+				"careful hand in ink"
+			]
 		},
 		"republic-law": {
 			"who": "The Republic, in the text of its laws",
-			"wit": "None. Drafted straight, managerial and self-flattering."
+			"wit": "None. Drafted straight, managerial and self-flattering.",
+			"markers": [
+				"parts headed in capitals (ON THE RATIONALISATION OF TIME)",
+				"provisions in the infinitive (One week to be defined henceforth as)",
+				"penalties as a list (For ...: five shillings)",
+				"flattering heading, managerial vocabulary",
+				"menace added in pencil"
+			]
 		},
 		"bishop-office": {
 			"who": "The Bishop, to his own clergy (Paschal Letters, the Kalendar, the Paschal Canon)",
-			"wit": "None. Plain older idiom, in provisions and declarations."
+			"wit": "None. Plain older idiom, in provisions and declarations.",
+			"markers": [
+				"Given at Canon Sump upon the Feast of St ...",
+				"To be read from the altar step",
+				"The Bishop of Ossmary, to the Clergy of his Diocese",
+				"numbered provisions",
+				"a date declared as a day to be kept (Easter Day is therefore to be kept upon)"
+			]
+		},
+		"registry-orders": {
+			"who": "The Registry, in its own Standing Orders",
+			"wit": "Dry bureaucratic self-interest, written in passive legalese (`is to be`, `pursuant to`, `and/or`, `including (but not limited to)`). A Registry-filed record is the truth; costs and blame fall on the junior clerk; categories and procedures are left undefined; footnotes qualify the clauses and are collected at the foot. At most one unfilled template blank (`{ insert … }`) and one self-referring footnote in the instrument; vary the rest. No feelings, no epigrams beyond a flat one-liner of fact.",
+			"markers": [
+				"is to be; will be; pursuant to",
+				"and/or",
+				"deemed",
+				"said sign off, said documentation",
+				"numbered clauses with gaps and 2a-style sub-clauses",
+				"[^n] footnotes collected at the foot",
+				"category two infraction; costs on the clerk",
+				"an unfilled { insert ... } blank",
+				"an italic notice of omitted clauses ending on the Registrar's discretion",
+				"sole discretion of the Registrar",
+				"sub-clauses 10a, 12bi",
+				"post-hoc"
+			]
 		}
 	},
 	"documents": {
@@ -346,7 +597,7 @@
 			"body": "department-files"
 		},
 		"standing-orders": {
-			"body": "department-files"
+			"body": "registry-orders"
 		},
 		"names-registry": {
 			"body": "registry-form",
