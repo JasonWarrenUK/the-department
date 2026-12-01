@@ -63,4 +63,4 @@ bun run theme    # regenerate src/lib/theme/tokens.css from .claude/themes/lye.j
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on push to `main`, with `BASE_PATH=/the-department`. This directory is not yet a git repository.
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on push to `main`, with `BASE_PATH=/the-department`. The game is live at <https://jasonwarrenuk.github.io/the-department/>.
