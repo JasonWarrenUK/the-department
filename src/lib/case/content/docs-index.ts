@@ -1,0 +1,1405 @@
+import type { CaseDocument } from '../types';
+
+/** Standing papers reached through the card index, one exact head at a time. */
+export const INDEX_DOCUMENTS: CaseDocument[] = [
+	{
+		id: 'allocation',
+		title: 'Diocesan stationery allocation',
+		shelf: 'Registers and lists',
+		form: 'hand',
+		face: 'court',
+		stock: 'canon-laid',
+		source: { type: 'index', terms: ['canon laid', 'bell watermark', 'diocesan stationery', 'stationery office', 'diocese', 'crown wove', 'cathedral', 'st osmar', 'st brannoc', 'st audrey'] },
+		heads: ['s2'],
+		particulars: "Handwritten in a trained round hand, black ink. Paper: Canon laid, bell mark. Dated by the Ecclesiastical calendar.",
+		body: `# Allocation of Bell-Marked [[canon-laid|Canon Laid]] for the Michaelmas Quarter, 1899
+## [[diocese|Diocese of Ossmary]]. [[stationery-office|Stationery Office]]
+
+In accordance with [[paper-injunction|the Injunction Touching the Paper of the Diocese, 1797]], this paper continues to be made for the Diocese alone, and is issued to parishes for hymn sheets and notices, by the ream, upon the signature of the incumbent or his curate. It is not for sale to laity; [[crown-wove|Crown wove]] may be had of any stationer.
+
+To [[cathedral|the Cathedral of St Osmar]], [[canon-sump|Canon Sump]], 20 reams. Congregation 900.
+
+To [[st-brannoc|St Brannoc by the Retorts]], 4 reams. Congregation 310.
+
+To [[st-audrey|St Audrey, Scrivel Hook]], 3 reams. Congregation 260.
+
+To [[st-vanes|St Vane's chapel]], in [[liberty|the Liberty]], 6 reams. Congregation 40.
+
+Drawn for St Vane's by [[d-curate|the curate]], [[penhallow|Fr A. Penhallow]], on behalf of [[d-incumbent|the incumbent]], [[eade|Fr L. Eade]].`
+	},
+	{
+		id: 'paper-injunction',
+		title: 'Injunction Touching the Paper of the Diocese',
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['injunction', 'injunction touching the paper of the diocese', 'injunction touching paper', 'injunction of 1797', 'paper of the diocese'] },
+		heads: [],
+		particulars: 'A Registry copy, typed without flaw, of an instrument kept by [[diocese|the Diocese]].',
+		body: `# [[paper-injunction|An Injunction Touching the Paper of the Diocese]]
+## [[bishop|The Bishop]] of Ossmary, to the Clergy of his Diocese
+
+Given at [[canon-sump|Canon Sump]] upon the Feast of St Osmar, 1797.
+
+Whereas briefs, banns and notices have of late been set up at church doors which were never read nor allowed by us, and alms have been given upon them; and whereas a paper cannot be known for ours by its words alone:
+
+I. A paper to be made for this Diocese and for no other, laid, and marked in the sheet with a bell, that whoever holds it to the light may know whence it came.
+
+II. The said paper, to be called [[canon-laid|Canon laid]], to be made at one mill only, under our licence, and the moulds to be kept under two locks, the key of one remaining with the Chapter.
+
+III. Every brief, bann, notice, hymn and form of prayer set forth in any church or chapel of the Diocese to be written or printed upon this paper and upon no other.
+
+IV. The paper to be issued by the ream at each quarter, which is to say at Lady Day, Midsummer, Michaelmas and Christmas, upon the signature of the incumbent or, he being hindered, of his curate.
+
+V. The number of the congregation to be returned with every drawing.
+
+VI. No sheet to be sold, lent or given to any person not in orders; nor to any printer, save for the work of the Church, the printer to return what he does not use.
+
+VII. Spoiled sheets to be burned in the vestry and not sold for waste.
+
+VIII. An incumbent who suffers this paper to pass out of his keeping to answer for it at the next Visitation.
+
+IX. This Injunction to be read in every vestry of the Diocese upon the first Sunday after it is received, and a copy kept with the registers.`
+	},
+	{
+		id: 'kalendar',
+		title: 'Kalendar of the Feasts',
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		wear: ['pinned'],
+		source: { type: 'index', terms: ['kalendar', 'kalendar of the feasts', 'ecclesiastical calendar', 'feasts', 'feast', 'michaelmas', 'trinity', 'octave', 'vigil', 'feria', 'easter'] },
+		heads: ['s7'],
+		particulars: 'A Registry copy, typed without flaw, of a table kept by [[diocese|the Diocese]]. Pinned to it: a paper tape, printed, in a slide.',
+		body: `# [[kalendar|A Kalendar of the Feasts]]
+## Diocese of Ossmary
+
+**For the use of the clergy**
+
+### The Fixed Feasts
+
+- St Brannoc, the 7th of January
+- Candlemas, the 2nd of February
+- Lady Day, the 25th of March
+- St Vane, the 27th of May
+- Midsummer, the 24th of June
+- Michaelmas, the 29th of September
+- St Osmar, Patron, the 6th of October
+- St Audrey, the 17th of October
+- All Saints, the 1st of November
+- Christmas, the 25th of December
+
+The quarters are reckoned from Lady Day, Midsummer, Michaelmas and Christmas.
+
+The feast of the Patron alone is kept with a Vigil, which is the day before it, and with an Octave, which is the feast and the seven days after.
+
+### The Moveable Feasts
+
+All are hung upon Easter Day, which is found by [[paschal-canon|the Paschal Canon]].
+
+- Septuagesima, the ninth Sunday before Easter
+- Ash Wednesday, the forty-sixth day before
+- Palm Sunday, the Sunday before
+- Ascension Day, the Thursday in the sixth week after
+- Whitsunday, the seventh Sunday after
+- Trinity Sunday, the eighth
+
+The Sundays after Trinity are numbered from the Sunday next after Trinity Sunday, and run until Advent.
+
+### The Days of the Week
+
+The Lord's Day is the first day. The five days following are the ferias, numbered from the second to the sixth. The seventh day is kept as the Eve of the Sunday that follows it.
+
+A feria is named from the Sunday before it.
+
+### The Tape
+
+The tape sets out the moveable year from Septuagesima. It is to be slid until Easter Day stands against its date for the year.`
+	},
+	{
+		id: 'paschal-canon',
+		title: 'Paschal Canon',
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['paschal canon', 'paschal', 'paschal term', 'easter day'] },
+		heads: ['s7'],
+		particulars: 'A Registry copy, typed without flaw, of an instrument kept by [[diocese|the Diocese]].',
+		body: `# [[paschal-canon|The Paschal Canon]]
+## For the Finding of Easter Day in the Diocese of Ossmary
+
+I. Easter Day is the Sunday next after the Paschal Term.
+
+II. The Term of a year falls nineteen days later in that year than the Term of the year before fell in its own.
+
+III. The Term may not fall after the 18th of April. A Term that would so fall is drawn back thirty days.
+
+IV. Should the Term fall upon a Sunday, that Sunday is not Easter Day.
+
+V. Should the Term fall upon a Saturday, Easter is not kept upon the morrow, the Vigil wanting its day, but upon the Sunday after.
+
+VI. The Term is declared each year in [[paschal-letter|the Paschal Letter]] of the [[bishop|Bishop]], given upon the Feast of St Brannoc.
+
+VII. No clerk in orders is to reckon the Term for himself where the Letter may be had. Where it may not, he is to reckon from the last Letter he holds.
+
+VIII. The moveable feasts are hung upon Easter Day as [[kalendar|the Kalendar]] directs.`
+	},
+	{
+		id: 'paschal-letter',
+		title: 'Paschal Letter, 1897',
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['paschal letter', 'paschal letters'] },
+		heads: ['s7'],
+		particulars: 'A Registry copy, typed without flaw, of a letter of [[diocese|the Diocese]]. Annotated in pencil.',
+		body: `# [[paschal-letter|A Paschal Letter]]
+## [[bishop|The Bishop]] of Ossmary, to the Clergy of his Diocese
+
+Given at [[canon-sump|Canon Sump]] upon the Feast of St Brannoc, 1897.
+
+**To be read from the altar step upon the Sunday next following**
+
+The Term of this year, reckoned by [[paschal-canon|the Paschal Canon]] from the Term of the last, falls upon the 1st of April.
+
+Easter Day is therefore to be kept upon the 5th of April.
+
+Ash Wednesday falls upon the 18th of February, and the fast is to be kept from that day.
+
+Ascension Day falls upon the 14th of May; Whitsunday upon the 24th; Trinity Sunday upon the 31st.
+
+The alms of Easter Day are for the fabric of [[cathedral|the Cathedral]].
+
+!p No Letter supplied since. The Diocese holds that a Paschal Letter is read and not sent.`
+	},
+	{
+		id: 'clergy-list',
+		title: 'Diocesan clergy list (extract)',
+		shelf: 'Registers and lists',
+		form: 'print',
+		face: 'fount-plain',
+		source: { type: 'index', terms: ["st vane's", 'st vanes', "st vane's chapel", 'penhallow', 'eade', 'clergy list', 'curate', 'incumbent', "incumbent of st vane's"] },
+		heads: ['s2'],
+		particulars: 'Printed. Annotated in the margin in pencil.',
+		body: `# Diocesan Clergy List, Year 31 (extract)
+
+[[eade|EADE, Lemuel]]. [[incumbent|Incumbent of St Vane's]], in [[liberty|the Liberty]] of that name. Ordained before Year One. Ninety years of age; white; bearded; very deaf. Keeps the chapel house.
+
+Has taken no service since Year 26. Was presented to the [[bishop|Bishop]] at the Visitations of Years 27 and 29, and was on both occasions asleep. The Bishop did not have him woken.
+
+[[penhallow|PENHALLOW, Aldous]]. [[curate|Curate of St Vane's]]. Ordained Year 22. Lean; dark; a port-wine mark at the left temple. Lodges in the chapel house.
+
+Twice admonished, in Years 29 and 30, for omitting the [[prayer|Prayer for the Emergency Authority]]. Says he forgot. The Bishop notes that he does not forget the other prayers.
+
+[[st-vanes|St Vane's]] keeps no verger, sexton or clerk. [[d-curate|The curate]] does the work of all three.
+
+!p The Liberty of St Vane is old sanctuary ground. [[the-watch|The Watch]] enters it by courtesy only.`
+	},
+	{
+		id: 'hymn-sheet',
+		title: "Harvest hymn sheet, St Vane's",
+		shelf: 'Printed matter',
+		form: 'print',
+		face: 'fount-crake',
+		stock: 'canon-laid',
+		source: { type: 'index', terms: ["st vane's", 'st vanes', "st vane's chapel", 'hymn sheet', 'hymn sheets', 'harvest hymns'] },
+		heads: ['s2'],
+		particulars: "Printed, one leaf. Paper: [[canon-laid|Canon laid]], bell mark. Type: an old fount, much worn. The capital R is nicked at the foot wherever it occurs. Printer's name at the foot.",
+		body: `# [[harvest-hymns|HYMNS FOR THE HARVEST]]
+## [[st-vanes|St Vane's Chapel]], in [[liberty|the Liberty]]
+
+Reap what the cold year left to reap,
+Carry it in before the rain;
+Raise up a song for those who sleep,
+Raise it for those who yet remain.
+
+Render to each the bread he made,
+Render the salt, the oil, the flame;
+Rest the tired sickle and the spade,
+Remember every reaper's name.
+
+~ Printed by [[crake|Crake]] & Daughter, [[tallow-stairs|Tallow Stairs]], [[tallowdrip|Tallowdrip]]. Licensed for sacred matter.`
+	},
+	{
+		id: 'licence-register',
+		title: 'Register of Licensed Printers, entry 212',
+		shelf: 'Registers and lists',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['crake', 'crake & daughter', 'crake and daughter', 'tallow stairs', 'tallowdrip', 'licensed printers', 'printers', 'licensing office'] },
+		heads: ['s2', 's3'],
+		particulars: 'A Registry copy, typed without flaw, of an entry in the [[licensing-office|Licensing Office]] book.',
+		body: `# Register of Licensed Printers, [[ossmary|Ossmary]]. Entry 212
+
+[[crake-and-daughter|CRAKE & DAUGHTER]], [[tallow-stairs|Tallow Stairs]], [[tallowdrip|Tallowdrip]]. One hand-press, in the yard behind. Licensed for sacred matter, handbills and bills of mortality. Premises to be entered in all returns as [[crakes-yard|Crake's yard]].
+
+Master: [[crake|CRAKE, J.]], [[master-printer|master printer]]. Stout; bald; side-whiskered; wears spectacles. Wears [[barricade-medal|the Barricade Medal]] of Year One on Founders' Days and on no other day.
+
+Press-hand: [[nell|CRAKE, Eleanor, called Nell]], [[press-hand|press-hand]]. Red-haired; freckled. Goes about with the handcart.
+
+Journeyman: one, a [[compositor|compositor]], not named in the licence, being unsworn. Aged; white hair worn long; eye-glasses on a ribbon; a grey moustache.`
+	},
+	{
+		id: 'pension-list',
+		title: "Late King's Printing Office: persons discharged",
+		shelf: 'Registers and lists',
+		form: 'print',
+		face: 'fount-plain',
+		stock: 'wove',
+		wear: ['scraped'],
+		source: { type: 'index', terms: ['marl', 'hobday', 'nance', "king's printing office", 'kings printing office', "king's printer"] },
+		heads: ['s2'],
+		particulars: 'Printed on an old Royal stock, the arms scraped from the head of the sheet.',
+		body: `# List of persons discharged, Year One
+## [[kings-printing-office|The late King's Printing Office]]
+
+[[hobday|HOBDAY, Wm.]], [[pressman|pressman]]. Took the [[oath|Oath]]. Retained.
+
+[[marl|MARL]], Ezekiel, [[compositor|compositor]]. Set the last [[royal-proclamation|Royal Proclamation]] and, it is said, kept the forme. Discharged without pension, having declined the Oath to [[republic|the Republic]]. Reason given: "I have taken one oath and it is not worn out."
+
+[[nance|NANCE, Thos.]], [[proof-reader|reader]]. Took the Oath twice, to be safe. Retained.`
+	},
+	{
+		id: 'matriculation',
+		title: 'Quillet matriculation roll (extract)',
+		shelf: 'Registers and lists',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['fenn', 'orrin', 'matriculation', 'matriculation roll', 'pellow', 'university', 'schools'] },
+		heads: ['s3'],
+		particulars: "A Registry copy, typed without flaw, of [[university|the University]]'s roll.",
+		body: `# Matriculation Roll, Year 29 (extract)
+## [[quillet|The Quillet]]
+
+[[fenn|FENN, Tobias]]. [[student-law|Student of Law]]. Fair; slight; a scar on the left cheek, got in the bread queues of Year 27. Lodges out of College: [[sump-stairs|Sump Stairs]], in [[liberty|the Liberty]].
+
+[[orrin|ORRIN, Maud]]. [[student-natphil|Student of Natural Philosophy]]. Dark, curled hair; a burn upon the chin, from the laboratory. Lodges out of College: Sump Stairs, in the Liberty.
+
+[[pellow|PELLOW, Crispin]]. Student of Law. Fair; stout; unmarked. Lodges in College.`
+	},
+	{
+		id: 'defaulter',
+		title: 'War Office notice of default',
+		shelf: 'Standing files',
+		form: 'print',
+		face: 'fount-plain',
+		source: { type: 'index', terms: ['fenn', 'defaulters', 'war office'] },
+		heads: ['s3', 's4'],
+		particulars: 'Printed form, filled in by hand.',
+		body: `# Notice of Default, class of Year 31
+## [[war-office|War Office]]
+
+[[fenn|FENN]], Tobias, student, called to the colours on 1 Must, did not present.
+
+Believed to go about in the army greatcoat of a brother, since deceased at the front. The greatcoat remains the property of the War Office and is to be returned.`
+	},
+	{
+		id: 'door-book',
+		title: "Thrupp's licence and door-book",
+		shelf: 'Day books',
+		form: 'hand',
+		face: 'rough',
+		source: { type: 'index', terms: ['thrupp', 'coyle', 'sump stairs', "thrupp's", 'lodging-house', 'lodging house'] },
+		heads: ['s3', 's4'],
+		particulars: "The licence is a printed form. The door-book leaves are handwritten in ink, a rough hand, and dated by the old reckoning.",
+		body: `# Lodging-house licence No. 77
+
+[[thrupp|THRUPP, Abigail]], widow, [[lodging-keeper|lodging-house keeper]], [[sump-stairs|Sump Stairs]], [[liberty|St Vane's Liberty]]. Stout; grey; wears a bonnet indoors. Premises to be entered as [[thrupps|Thrupp's lodging-house]].
+
+## Her door-book, as taken up. Three days. Dates OR.
+
+Saturday 15th October. [[fenn|Mr Fenn]] out 9, in 6. [[orrin|Miss Orrin]] out with satchel 8, in 4. [[coyle|Mr Coyle]] not out, as ever.
+
+Sunday 16th October. Miss Orrin not out, a cold. Mr Fenn out 20 past 6 in the evening, in at 5 to 9, and no supper wanted. [[penhallow|Fr Penhallow]] to see old Mr Coyle, top back, 20 to 10 till half past.
+
+Monday 17th October. Miss Orrin out with satchel 8, heavy. Mr Fenn abed till noon.`
+	},
+	{
+		id: 'faculty-lists',
+		title: 'Faculty of Law: teaching officers returned',
+		shelf: 'Registers and lists',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['thackaberry', 'ambrose', 'varley', 'faculty of law', 'law faculty', 'tolladay', 'vetch', 'dean of law', 'teaching officers'] },
+		heads: ['s5', 's6'],
+		particulars: 'A Registry copy, typed without flaw. Annotated in pencil.',
+		body: `# [[faculty-of-law|Faculty of Law]]: Teaching Officers Returned, RY 22 to RY 31
+## [[registry|Registry]], [[department|Department of Continuance]]
+
+Compiled from the returns made each Kindling by [[quillet|the Quillet]]. The first and the last are entered in full; between them, a return is entered only where it differs from the one before.
+
+### RY 22
+
+[[thackaberry|THACKABERRY, C.]], Professor, [[dean|Dean of Law]].
+[[tolladay|TOLLADAY, H.]], [[canon-law-prof|Professor of Canon Law]].
+[[varley|VARLEY, J.]], Mr, [[lect-civil|Lecturer in Civil Law]].
+[[vetch|VETCH, J.]], Mr, [[reader-conveyances|Reader in Conveyances]].
+Lectureship in Jurisprudence: vacant.
+
+### RY 23
+
+Entered: [[ambrose|AMBROSE, H.]], Dr, [[lect-juris|Lecturer in Jurisprudence]].
+
+### RY 24
+
+No change.
+
+### RY 25
+
+Not returned: VARLEY, J.
+Lectureship in Civil Law: vacant.
+
+### RY 26 to RY 30
+
+No change.
+
+### RY 31
+
+THACKABERRY, C., Professor, Dean of Law.
+TOLLADAY, H., Professor of Canon Law.
+AMBROSE, H., Dr, Lecturer in Jurisprudence.
+VETCH, J., Mr, Reader in Conveyances.
+Lectureship in Civil Law: vacant.
+
+!p In [[university|the University]]'s own copies for RY 22 to RY 24 Varley's name is not struck through. It is cut out, and the hole has been neatly backed with paper.`
+	},
+	{
+		id: 'committee-minute',
+		title: 'Committee of Letters: minute of sitting',
+		shelf: 'Standing files',
+		form: 'hand',
+		face: 'court-green',
+		source: { type: 'index', terms: ['committee of letters', 'thackaberry', 'committee'] },
+		heads: ['s5'],
+		particulars: 'Handwritten in a fine old-Court round hand. Ink: green. The date is given in the Latin style. The writer makes an ampersand for "and", and gives "the Duration" its capital.',
+		body: `# Minute of sitting
+## [[committee-of-letters|Committee of Letters]]
+
+x Oct.
+
+Present: [[dean|the Dean of Law]], sitting member; the [[canon-precentor|Canon Precentor]]; Mr [[under-secretary|Under-Secretary]] [[bellwether|Bellwether]].
+
+Read: a printed paper, the seventh of its kind. The Canon found it impious. The Under-Secretary found it actionable. The sitting member found it ill-printed, & said so, & was asked to find something further.
+
+Resolved: to refer upward, that the Department may do for the Duration what the Committee is too polite to do.
+
+~ [[thackaberry|C. Thackaberry]]`
+	},
+	{
+		id: 'garrick-file',
+		title: 'Standing file: the house of Garrick',
+		shelf: 'Standing files',
+		form: 'typed',
+		face: 'machine-9',
+		wear: ['pinned'],
+		source: { type: 'index', terms: ['garrick', 'canon sump', 'looking-glass', 'the looking-glass'] },
+		heads: ['s5'],
+		likenesses: ['lk-g', 'lk-g2'],
+		particulars: "Typewritten. The o is filled. Pinned to it: an engraving cut from a society sheet, the [[looking-glass|Ossmary Looking-Glass]], titled \"Citizen G__k's Thursday\".",
+		body: `# Standing file: the house of Citizen Euphemia Garrick, [[canon-sump|Canon Sump]]
+
+3 Tallow, RY 31
+
+Minute by [[hask|Mr Hask]].
+
+I am satisfied that the centre of the Lamp affair is here. [[garrick|Euphemia Garrick]], formerly [[garrick-thorne|Garrick-Thorne]], [[salon|keeper of a salon]], receives on Thursdays the whole [[old-court|unburied Court]]: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to "absent friends", which is treason by toast.
+
+Among her habitual guests is [[d-dean-quillet|a Dean of the Quillet]], stout and white-bearded, who is said to come for the cards. No one comes for the cards.
+
+A paper which attacks the Authority must come from those who lost by [[republic|the Republic]]. It is only a question of finding the press. I have looked in the cellar of [[garricks|Garrick's house]]. It has wine in it. I shall look again.
+
+The engraving attached shows the hostess, and beside her a learned gentleman of the Quillet.`
+	},
+	{
+		id: 'lodge-book',
+		title: 'Quillet lodge book, 14 Tallow',
+		shelf: 'Day books',
+		form: 'hand',
+		face: 'block',
+		stock: 'ledger',
+		medium: 'pencil-hard',
+		source: { type: 'index', terms: ['quode', 'lodge', 'lodge book', 'the lodge', 'the quillet', 'quillet'] },
+		heads: ['s4', 's5', 's6'],
+		particulars: 'Handwritten throughout in block capitals, hard black pencil. The sevens are hooked. "GENT." is written for gentleman.',
+		body: `# LODGE BOOK. KEPT BY [[quode|S. QUODE]], [[porter|PORTER]]
+## THE QUILLET
+
+## 14 TALLOW
+
+[[thackaberry|PROF. THACKABERRY]] OUT 16.00 IN A CARRIAGE. NOT IN BY LOCKING.
+
+[[tolladay|PROF. TOLLADAY]] IN ALL DAY. SENT FOR COAL TWICE.
+
+[[ambrose|DR AMBROSE]] IN FROM 09.10. OUT 19.20 ON FOOT, VEILED, TOWARD [[liberty|THE LIBERTY]]. IN 21.25.
+
+[[vetch|MR VETCH]] OUT 12.00, IN 12.07, HAVING FORGOT HIS HAT.
+
+GATE OF [[quillet|THE QUILLET]] LOCKED 22.00. ALL GENT. AND LADIES ACCOUNTED SAVE [[d-dean|THE DEAN]].`
+	},
+	{
+		id: 'payments',
+		title: "Informants' payments (extract)",
+		shelf: 'Registers and lists',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['linnet', 'informants', 'payments', 'magpie', 'corncrake'] },
+		heads: ['s5'],
+		particulars: 'Typed without flaw. Names are never entered in this book.',
+		body: `# Informants' Payments, Tallow quarter (extract)
+## [[department|Department of Continuance]]
+
+[[linnet|LINNET]]. Four shillings monthly. Reports on the [[faculty-of-law|Faculty of Law]]. Paid by hand at [[lodge|the Lodge]] of [[quillet|the Quillet]], LINNET having no other place where a packet may safely be left.
+
+[[magpie|MAGPIE]]. Two shillings and a hot meal. Reports on the [[bleed-bridge|Bleed Bridge]] stalls. Blind in the afternoons.
+
+[[corncrake|CORNCRAKE]]. Paid in coal. Reports on [[retorts|the Retorts]]. Not to be confused with any person of a similar name. This has happened.`
+	},
+	{
+		id: 'linnet-report',
+		title: 'Report of LINNET, with a photograph',
+		shelf: 'Standing files',
+		form: 'hand',
+		face: 'block',
+		medium: 'pencil-hard',
+		wear: ['pinned'],
+		source: { type: 'index', terms: ['linnet', 'law supper'] },
+		heads: ['s5', 's6'],
+		likenesses: ['lk-p1', 'lk-p2', 'lk-p3', 'lk-p4'],
+		particulars: 'Handwritten throughout in block capitals, hard black pencil. The sevens are hooked. "GENT." is written for gentleman. Pinned to it: a group photograph, mounted on card.',
+		body: `# REPORT OF [[linnet|LINNET]]. 12 TALLOW
+
+[[d-lady-lecturer|THE LADY LECTURER WITH THE WHITE LOCK]] IN HER HAIR KEEPS HER LAMP LATE AND BURNS PAPER IN THE GRATE AFTER. SHE HAS HAD NO VISITORS SINCE YEAR 24 WHEN [[d-young-gent|THE YOUNG GENT. SHE WAS TO MARRY]] WAS TAKEN.
+
+[[d-dean|THE DEAN]] DINES OUT THURSDAYS AT [[canon-sump|CANON SUMP]] AND COMES HOME AT 17 MINUTES TO MIDNIGHT, SINGING SOMETHING WITH A KING IN IT.
+
+I SEND THE GROUP TAKEN AT THE LAW SUPPER OF YEAR 23 THAT YOU MAY KNOW THEIR FACES. I AM BEHIND WITH THE TRAY.
+
+WRITTEN ON THE BACK IN THE DEAN'S HAND: "STANDING, L. TO R.: [[d-ct|C.T.]], [[d-ha|H.A.]], [[d-jv|J.V.]] HIS LAST SUPPER WITH US, POOR FELLOW."
+
+I HAVE HAD THE 4S. FOR MUST BUT NOT FOR TALLOW.`
+	},
+	{
+		id: 'varley-removal',
+		title: 'Notice of removal: J. Varley',
+		shelf: 'Standing files',
+		form: 'typed',
+		face: 'machine-3',
+		wear: ['pinned'],
+		source: { type: 'index', terms: ['varley', 'removals'] },
+		heads: ['s5', 's6'],
+		particulars: 'Typed without flaw. A second paper is pinned behind it.',
+		body: `# Notice of Removal. Year 24
+
+[[varley|VARLEY, J.]], [[lect-civil|Lecturer in Civil Law]], [[quillet|the Quillet]]. Dark; curled hair; moustached.
+
+Removed from his post on 3 Rime, RY 24, on information received, for teaching the [[constitution|Constitution of Year One]] as though it were in force.
+
+Assigned to the [[labour-battalion|Seventh Labour Battalion]], front works.
+
+Died Year 25, of the works.
+
+The information received is filed herewith. It is unsigned, as the best information is.`
+	},
+	{
+		id: 'denunciation',
+		title: 'Information received, Year 24',
+		shelf: 'Standing files',
+		form: 'typed',
+		face: 'machine-14',
+		stock: 'flimsy',
+		source: { type: 'index', terms: ['varley', 'information received'] },
+		heads: ['s5'],
+		particulars: "Typewritten on a Department-pattern machine. The a strikes high; the w prints faint. Paper: Department copy-flimsy. Unsigned.",
+		body: `# To the [[department|Department of Continuance]]
+
+28 Kindling, RY 24
+
+It is submitted that [[varley|Mr J. Varley]], a lecturer in the [[faculty-of-law|Faculty of Law]], has on several occasions read aloud to his class the [[constitution|Constitution of Year One]] without the approved commentary, and has said that a law which is not repealed is a law.
+
+The writer has no connexion with Mr Varley and makes this known from duty alone. The writer was shewn the lecture notes by one who was present, and who will not always be willing to say so.
+
+It is submitted that the matter wants looking into.`
+	},
+	{
+		id: 'machine-register',
+		title: 'Register of Writing Machines',
+		shelf: 'Writing machines',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['machine', 'machines', 'writing machines', 'writing machine', 'typewriter', 'register of writing machines'] },
+		heads: ['s5'],
+		particulars: 'Typed without flaw.',
+		body: `# Register of Writing Machines
+## [[department|Department of Continuance]]
+
+Each machine is known by its faults, so that no document of this Department need ever be anonymous to the Department.
+
+On charge: [[machine-3|No. 3]], [[machine-9|No. 9]], [[machine-11|No. 11]], [[machine-14|No. 14]], [[machine-17|No. 17]].
+
+The faults of each are entered on its service sheet, which the mender keeps. The holder of each is entered on its issue card, which [[registry|the Registry]] keeps. Neither says what the other knows.
+
+The mender was in service in a Court household before Year One, and writes of every officer as he was taught to there.
+
+Ask for either by the number of the machine.`
+	},
+	{
+		id: 'names-register',
+		title: "Registry of Names: Sault (entry 4417)",
+		shelf: 'Registry of Names',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['sault', '4417', 'entry 4417', 'ambrose-sault'], gate: 's5' },
+		heads: ['s6'],
+		particulars: 'A Registry copy, typed without flaw. The last entry is not typed: purple copying-pencil, in a hand that slopes backward.',
+		body: `# Registry of Names: Entry 4417
+## House of [[ambrose-sault|AMBROSE-SAULT]]
+
+Quarter: [[canon-sump|Canon Sump]]
+
+First Entered: RY 1
+
+Standardised: RY 6, under the [[names-act|Names Act]], to SAULT
+
+Head Sworn: yes
+
+Persons Entered: 4
+
+Struck Off: 2
+
+### Of the House at Standardisation
+
+The father, since dead.
+The mother, since dead.
+One daughter: [[g-hesper|Hesper]], aged twelve.
+One {child}: [[g-clerk|{given}]], in arms.
+
+### Later Entries
+
+RY 19. The daughter Hesper takes by deed the part AMBROSE, "being my mother's and nobody's Court". Permitted.
+
+! RY 31. Seen. [[d-h|H.]]`
+	},
+	{
+		id: 'bridge-book',
+		title: 'Bridge Watch day book',
+		shelf: 'Day books',
+		form: 'hand',
+		face: 'rough',
+		stock: 'watch-blue',
+		medium: 'pencil-soft',
+		source: { type: 'index', terms: ['bleed bridge', 'bridge watch', 'loake', 'lanyard'] },
+		heads: ['s3', 's4'],
+		particulars: "Handwritten in pencil, a heavy fist. Paper: Watch issue, blue-lined. Dated by the old reckoning.",
+		body: `# Day book, [[bleed-bridge|Bleed Bridge]]
+## [[bridge-watch|Bridge Watch]]
+
+## Sunday 16th October, 1899
+
+6 o'clock. Lamps lit. [[loakes-stall|Loake's stall]] kept by his nephew, [[loake|Loake]] being with the Department.
+
+7 o'clock. [[d-girl|A red-haired girl with a handcart]], covered, crossing to [[liberty|the Liberty]]. Hymn sheets for [[st-vanes|St Vane's]], she said, and turned back the cloth to show the top ones. Passed. At the same hour [[d-clerkly|a clerkly party in a Department greatcoat]] at Loake's stall, buying almanac sheets. The nephew says a regular.
+
+8 o'clock. Fog off [[lye|the Lye]]. Nothing but the [[gas-augur|gas-augurs]] going home.
+
+9 o'clock. Nothing.
+
+## Monday 17th October
+
+7 in the morning. [[d-satchel|A young woman with a satchel]], crossing to [[schools|the Schools]] side. Dark, curled hair. Passed.`
+	},
+	{
+		id: 'slate',
+		title: 'Slate of the Ram and Retort',
+		shelf: 'Day books',
+		form: 'hand',
+		face: 'rough',
+		source: { type: 'index', terms: ['ram and retort', 'the ram and retort', 'ram & retort', 'the ram'] },
+		heads: ['s4'],
+		particulars: "Handwritten in ink, a rough hand. Dated by the old reckoning.",
+		body: `# The slate, copied fair for the Department at its request and under protest
+## [[ram-retort|The Ram and Retort]], [[tallow-stairs|Tallow Stairs]]
+
+## Sunday 16th October
+
+[[gribble|Gribble]] A. Porter, a quarter to 8. Porter, 20 past. Gin, a quarter to 9. Settled a quarter past 9. Sat in the window, from where he says he can see the yard. He cannot see the yard.
+
+[[crake|Crake]] J. Porter, 20 to 9. Porter, 10 past. Settled half past 9.
+
+A [[gas-augur|gas-augur]], name not given. Offered to pay in prophecy. Refused.`
+	},
+	// The Department's own people, and those who answer to it. None of these bears on a section of the Finding.
+	{
+		id: 'staff-hask',
+		title: 'Establishment book: Hask',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['hask', 'examiner', 'examiners', 'establishment', 'establishment book'] },
+		heads: [],
+		particulars: 'A Registry copy, typed without flaw. One line added in red pencil.',
+		body: `# Establishment book
+## [[department|Department of Continuance]]
+
+[[hask|HASK, B.]]. Entered Year 11, [[watcher|watcher]]. [[examiner|Examiner]], Year 26.
+
+Files opened: 214. Files closed: 9. He holds that a closed file is a wasted one.
+
+Has held in turn that the bread queues of Year 27 were got up by [[old-court|the old Court]]; that the gas failures of Year 29 were; and, in a minute since withdrawn, that the fog is.
+
+Leave taken in twenty years: none. Illness: none. Is believed to lodge somewhere.
+
+!r It has been my experience that Mr Hask reliably finds whatever he has set out to look for. Some care should therefore be taken over what he is asked to look for. [[d-op|O.P.]]`
+	},
+	{
+		id: 'staff-pell',
+		title: 'Establishment book: Pell',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['pell', 'registrar', 'establishment', 'establishment book'] },
+		heads: [],
+		particulars: 'A Registry copy, typed without flaw. One line added in red pencil.',
+		body: `# Establishment book
+## [[department|Department of Continuance]]
+
+[[pell|PELL, O.]]. [[registrar|Registrar]].
+
+Entered: no entry.
+
+Conduct: no entry.
+
+Leave: no entry.
+
+The page is ruled for a good deal more.
+
+!r I would remind whoever has ruled this page that the Establishment book is kept by the Registrar. [[d-op|O.P.]]`
+	},
+	{
+		id: 'staff-sault',
+		title: 'Establishment book: Sault',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['sault', 'examining clerk', 'examining clerks', 'establishment', 'establishment book'] },
+		heads: [],
+		particulars: 'A Registry copy, typed without flaw.',
+		body: `# Establishment book
+## [[department|Department of Continuance]]
+
+[[sault|SAULT, {given}]]. Entered Year 23, [[copyist|Copyist]]. [[examining-clerk|Examining Clerk]], Year 29.
+
+Files examined for others: 61. Files held in own name: one, issued 21 Tallow, RY 31.
+
+Next of kin: none declared.
+
+Opinions: none on file.
+
+Remark of the [[senior-clerk|Senior Clerk]], Year 30: Exact. Spells in the old way and will not be cured of it.`
+	},
+	{
+		id: 'staff-tibbs',
+		title: 'Stove coal: enquiry',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['tibbs', 'senior clerk', 'coal', 'stove coal', 'scuttle', 'coal scuttle'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Stove coal. Enquiry, Tallow quarter
+## [[department|Department of Continuance]]
+
+Allowance to the clerks' room: one scuttle a day from 1 Smoke to 30 Rime. None before 1 Smoke, whatever the weather does.
+
+Requisitions out of season by [[tibbs|D. Tibbs]], [[senior-clerk|Senior Clerk]]: nine. Refused: nine.
+
+The scuttle of the clerks' room has been found full on four mornings when no coal was issued. Mr Tibbs states that it is the same coal each morning and that he is careful with it.
+
+Mr Tibbs entered in Year 6 and has trained fourteen [[examining-clerk|Examining Clerks]]. Nine are still with the Department. He is not to be pressed.
+
+Resolved: that the scuttle be looked into.`
+	},
+	{
+		id: 'watchers-roll',
+		title: 'Roll of watchers (extract)',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['gribble', 'scrape', 'watchers', 'watcher', 'roll of watchers'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Roll of watchers (extract)
+## [[department|Department of Continuance]]
+
+[[gribble|GRIBBLE, Amos]]. [[watcher|Watcher]] since Year 17. Writes a poor hand and draws a fair face. Complaints entered: forty. As to weather: thirty-one.
+
+To the thirty-first the [[registrar|Registrar]] replied that it would be a matter of some regret to learn that any watcher of this Department had found a means of keeping dry.
+
+[[scrape|SCRAPE, Ottoline]]. Watcher since Year 22. Formerly a ringer at [[st-brannoc|St Brannoc by the Retorts]]. Asks for high posts and has had three. Complaints entered: one, as to pigeons. Withdrawn.`
+	},
+	{
+		id: 'watch-conduct',
+		title: 'Bridge Watch conduct sheet: Lanyard',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['lanyard', 'constable', 'constables', 'conduct sheet'] },
+		heads: [],
+		particulars: "A Registry copy, typed without flaw, of the Watch's own sheet.",
+		body: `# Conduct sheet
+## [[bridge-watch|Bridge Watch]]
+
+[[lanyard|LANYARD, Hob]]. [[constable|Constable of the Bridge Watch]] since Year 9. Beat: [[bleed-bridge|Bleed Bridge]], both footways.
+
+Fined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. Pays the shilling. Dates as before.
+
+Draws every person he takes in charge, as is required. His serjeant notes that the drawings are like, and that this has been complained of.
+
+Has pulled eleven persons out of [[lye|the Lye]]. Asked nothing for it. Was given a certificate, dated by the Republican calendar, which he has not hung.`
+	},
+	{
+		id: 'circulation',
+		title: 'Quarterly return: circulation',
+		shelf: 'The establishment',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['bellwether', 'under-secretary', 'under secretary', 'quarterly return'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Quarterly return. Circulation
+## [[department|Department of Continuance]]
+
+One copy, sealed, to [[bellwether|Mr Bellwether]], [[under-secretary|Under-Secretary]], who sits also on [[committee-of-letters|the Committee of Letters]].
+
+Returned each quarter since Year 27, marked "Seen". The last four came back with the seal unbroken.
+
+Mr Bellwether has twice asked in writing what the Department is for. He was sent the return.`
+	},
+	// Laws, instruments and other things the papers speak of. None of these bears on a section of the Finding.
+	{
+		id: 'card-constitution',
+		title: "Constitution of the New Era",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['constitution', 'constitution of year one', 'constitution of the new era', 'new era', 'year one', 'republic'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[constitution|CONSTITUTION OF THE NEW ERA]] {{+RY 1}}
+
+## Articles
+
+Originally Drafted: 77
+
+Repealed: none
+
+Suspended: none
+
+Currently In Force: {{77=>}} {{+~79}} {{+83}}
+
+## Copies
+
+Held: 1 {{+strongroom}}
+
+Manner of Access: It may be consulted on-premises {{+chaperoned}} upon submission of a Requisition Slip signed by the [[registrar|Registrar]]
+
+Restricted Uses: copying, reading aloud
+
+### Log of Access
+
+Requisitions Approved: 9 {{+last approval dated RY 24}}
+
+!p Printed copies recalled upon accession of the [[emergency-authority|Emergency Authority]]
+
+!p 8,214 returned of 9,000 known print copies
+
+!p official commentary in sporadic circulation, latest 300-page edition recalled RY 30`
+	},
+	{
+		id: 'card-instrument',
+		title: "Emergency Instrument",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['emergency instrument', 'instrument', 'emergency'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[emergency-instrument|EMERGENCY INSTRUMENT]]
+
+The instrument by which the [[emergency-authority|Emergency Authority]] holds its powers while the war lasts.
+
+Canonical Form: manuscript, on vellum
+
+Held by: the [[emergency-council|Emergency Council]]. This Department holds the cover. {{+sent down for filing in error, as yet unnoticed}}
+
+Copies: none.
+
+Clauses: unspecified
+
+Term: unspecified
+
+!p Persons permitted to read it: seven`
+	},
+	{
+		id: 'card-authority',
+		title: "Emergency Authority",
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['emergency authority', 'authority', 'emergency council', 'council', 'emergency'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[emergency-authority|EMERGENCY AUTHORITY]]
+
+Constituted Under: [[emergency-instrument|Emergency Instrument]]
+
+Acts Through: [[emergency-council|Emergency Council]]
+
+Members: 7 {{+names not registered}}
+
+Correspondence Address: none {{+papers for the Authority to be left with the Under-Secretary}}
+
+See also: [[prayer|Prayer for the Emergency Authority]]`
+	},
+	{
+		id: 'names-act-summary',
+		title: "Names Act, RY 4",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['names act', 'names act of year four', 'standardisation', 'standardised', 'standardised names'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# [[names-act|NAMES ACT]], RY 4
+
+## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION
+
+A name of two parts joined to be held a name of [[old-court|the late Court]].
+
+Every house bearing such a name to be standardised to one part, and the standardisation to be entered in the [[names-register|Registry of Names]].
+
+The part retained to be chosen by the head of the house within thirty days of notice.
+
+In default of choice, the registering officer to choose. {{+generally chooses the shorter}}
+
+## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED
+
+A person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. {{+dangerous, because it invites obvious questions}}
+
+A part so taken to pass to the children of that person and to no other member of the house.
+
+## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS
+
+For the use of a struck part upon any paper: five shillings, and the paper.
+
+For the engraving, painting or embroidering of a struck part upon any object: the object.
+
+For the use of a struck part in speech: no penalty under this Act. {{+officially}}
+
+!p Old names standardised to date: 63
+!p New names resulting: 97
+!p Outstanding standardisations: 81`
+	},
+	{
+		id: 'card-oath',
+		title: "Oath to the Republic, RY 1",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['oath', 'oath to the republic', 'republic'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# [[oath|OATH TO THE REPUBLIC]], RY 1
+
+## ON THE FORM OF THE OATH
+
+"I hold to this Republic and to no other entity. I foreswear the shackles of counter-revolutionary thought{{+undefined}}, inequality of status{{+loosely defined}} and false veneration of outdated concepts.{{+defined however it needed}}"
+
+The Oath to be taken standing, bareheaded and aloud, before two witnesses who have themselves taken it.
+
+## ON THOSE REQUIRED TO SWEAR {{+everyone}}
+
+Every person holding a public post.
+
+Every person holding a licence to trade.
+
+Every person holding a pulpit.
+
+Every person in the employ of any of these, where that person handles paper, money or keys.
+
+### ON REFUSAL
+
+A person declining the Oath to be removed from post, trade or pulpit, without pension.
+
+A person so removed not to be employed {{+at all}} by any person who has sworn. {{+exclusions observed for the printing trade, there being too few compositors}}
+
+!p Declined despite official action: 210,235. Files available via requisition.
+!p Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.`
+	},
+	{
+		id: 'card-medal',
+		title: "Barricade Medal",
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['barricade medal', 'barricade', 'medal'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[barricade-medal|BARRICADE MEDAL]] {{+RY 1}}
+
+## Issue
+
+Struck For: persons present at the [[bleed-bridge|Bleed Bridge]] barricade
+
+Metal: bronze {{+from the fittings of the late King's carriage}}
+
+Number Struck: 340
+
+## Inscription
+
+On the Rim: given name, place, year {{+no surname was asked on the barricade}}
+
+Roll of Recipients: none kept
+
+Proof of Entitlement: possession
+
+## Present Whereabouts
+
+Surrendered: 12
+
+In Pawn: 90 {{+by the pawnbrokers' returns}}
+
+Worn on Founders' Days: not counted {{+fewer each year}}`
+	},
+	{
+		id: 'form-of-prayer',
+		title: "A Form of Prayer for the Emergency Authority",
+		shelf: 'Laws and instruments',
+		form: 'print',
+		face: 'fount-plain',
+		source: { type: 'index', terms: ['prayer', 'prayer for the emergency authority', 'form of prayer', 'bishop', 'church', 'evensong'] },
+		heads: [],
+		particulars: "Printed, one leaf. Annotated in pencil.",
+		body: `# A Form of [[prayer|Prayer for the Emergency Authority]]
+
+## [[diocese|Diocese of Ossmary]].
+
+**To be said at evensong in all churches and chapels of the Diocese, after the third collect**
+
+That it may please thee to keep the Authority in its watch; to confound those who would blur its focus; and to grant it term according to thy will, who alone knowest the end of all things.
+
+By order of the [[bishop|Bishop]].
+
+!p annual tally required of compliant places of worship (to retain tax exemptions)`
+	},
+	{
+		id: 'card-proclamation',
+		title: "Last Royal Proclamation",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['royal proclamation', 'proclamation', 'proclamations'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[royal-proclamation|ROYAL PROCLAMATION]] {{+the last}}
+
+Issued: the week before [[bleed-bridge|Bleed Bridge]]
+
+Printed At: [[kings-printing-office|the late King's Printing Office]]
+
+Matter: not entered {{+overtaken by events}}
+
+## Copies
+
+Printed: 2,000
+
+Posted: 300 {{+approximate; the bill-stickers went home}}
+
+Recalled: 1,960
+
+Unaccounted For: 40
+
+## Forme
+
+Sought: RY 1
+
+Found: no {{+not on the stone}}
+
+Restricted Uses: none {{+framing is noted}}`
+	},
+	{
+		id: 'card-lamp',
+		title: "Unlit Lamp",
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['unlit lamp', 'lamp'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[unlit-lamp|UNLIT LAMP, THE]]
+
+Description: printed paper, one sheet, distributed without charge
+
+Imprint: none
+
+Signed: [[wick|WICK]]
+
+## Numbers
+
+Held: #7 {{+with the Lamp file, at present out to a clerk}}
+
+Not Held: #1, #2, #3, #4, #5, #6
+
+Reported: #3, #5
+
+Referred By: [[committee-of-letters|Committee of Letters]] {{+has declined to see the earlier numbers}}
+
+!p #3 reported by a constable of [[the-watch|the Watch]]; admitted to reading it twice
+
+!p #5 reported by a ratepayer; wished to know when #6 was due`
+	},
+	{
+		id: 'card-battalion',
+		title: "Seventh Labour Battalion",
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['labour battalion', 'seventh labour battalion', 'battalion', 'labour battalions'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[labour-battalion|SEVENTH LABOUR BATTALION]]
+
+Station: front works
+
+Raised From: persons removed from their posts
+
+Returns Made By: [[war-office|War Office]]
+
+Strength: not returned {{+nor asked for twice}}
+
+Correspondence Address: War Office {{+letters to; none observed from}}
+
+Discharges on File: none
+
+Deaths on File: entered singly {{+on each person's notice of removal}}`
+	},
+	{
+		id: 'augurs',
+		title: "Standing instruction: gas-augurs",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['gas augur', 'gas augurs', 'augur', 'augurs', 'augury', 'retorts', 'prophecy'] },
+		heads: [],
+		particulars: "Typed without flaw.",
+		body: `# Standing instruction as to [[gas-augur|gas-augurs]]
+## [[department|Department of Continuance]]
+
+Gas-augurs read the flame at [[retorts|the Retorts]] and are found wherever there is a mantle. They hold no licence, no office being willing to say what the licence would be for.
+
+A prophecy is to be taken down, dated and filed. It is never to be put in a Finding.
+
+The file is compared with events each Founders' Day. For Year 30: prophecies filed, 212. Borne out, 9. Borne out in a manner nobody had foreseen, 40. Not yet due, the rest.
+
+An augur who foretells the fall of the Authority is to be taken up. An augur who foretells its continuance is to be thanked, and his name kept.
+
+Reading by coal fire, candle or tallow lamp is not augury within this instruction and is not to be filed.
+
+No augur is to be paid by this Department in money. No officer is to accept payment from an augur in kind.
+
+An officer who lodges in the same house as an augur is to say so.`
+	},
+	{
+		id: 'card-court',
+		title: "Pensioners of the Old Court",
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['old court', 'court pensioners', 'pensioners', 'late court'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# Registry Card: [[old-court|OLD COURT]], PENSIONERS OF
+
+Eligibility: held place under the late King; took the [[oath|Oath]]
+
+Pensioned: RY 1, at half
+
+Living: 61
+
+Resident at [[canon-sump|Canon Sump]]: 58 {{+kept in one quarter, to be counted}}
+
+Payment: quarterly, in person {{+home visits for infirm}}{{+department summons for recalcitrants}}
+
+Names: standardised under the [[names-act|Names Act]] {{+both halves in use at table}}`
+	},
+	{
+		id: 'standing-orders',
+		title: "Standing Orders of the Registry (extract)",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['registry', 'standing orders', 'standing order', 'department', 'department of continuance', 'continuance'] },
+		heads: [],
+		particulars: "Typed without flaw.",
+		body: `# Standing Orders of [[registry|the Registry]] (extract)
+## [[department|Department of Continuance]]
+
+1. What is not filed did not happen.
+
+2. A document leaves the Registry upon a slip and upon no other authority. A slip that describes two documents describes none.
+
+3. The [[registrar|Registrar]] reconciles nothing singly. A clerk told that one answer is right will guess at the next.
+
+4. The Registrar's red pencil is not answered in red pencil.
+
+5. The index answers to the word asked and to no other. It does not know what a clerk meant.
+
+6. A card is filed under the word written upon it. No card is filed under what it signifies.
+
+8. No leaf is to be cut from any book of this Department.
+
+9. A personal file leaves the strongroom when the person is established on a clerk's board, and for no other cause.
+
+10. The cross-index is consulted and never lent. Every consultation of it is itself entered.
+
+11. A card laid on the counter stays there until it is taken.
+
+12. Founders' Days are not working days. The Registry works them.
+
+13. No document of this Department is to be anonymous to the Department.`
+	},
+	// Writing machines: for each, the mender's service sheet and the Registry's issue card.
+	{
+		id: 'service-3',
+		title: 'Service sheet: Machine No. 3',
+		shelf: 'Writing machines',
+		form: 'hand',
+		face: 'neat',
+		source: { type: 'index', terms: ['machine no. 3', 'machine 3', 'no. 3', 'service sheet', 'service sheets', 'mender'] },
+		heads: [],
+		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
+		body: `# Writing machine [[machine-3|No. 3]]. Service sheet
+
+Fault: none.
+
+Year 20. New. Set down in the [[registrar|Registrar]]'s room.
+
+Every Founders' Day since. Sent down by [[g-octavia|Miss Octavia]] to be looked over. Looked over. Found perfect. Sent up.
+
+Year 29. She asked could a machine be made with no fault at all in it, so that nothing typed on it could be told from the work of another like it. I said that was this one. She said good.`
+	},
+	{
+		id: 'issue-3',
+		title: 'Issue card: Machine No. 3',
+		shelf: 'Writing machines',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['machine no. 3', 'machine 3', 'no. 3', 'issue card', 'issue cards'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Issue card, [[machine-3|No. 3]]
+## [[department|Department of Continuance]]. Writing machines
+
+Year 20. Placed new in the [[registrar|Registrar]]'s room. Not issued to any officer by name. It goes with the room.
+
+Holder of the room since Year 20: [[pell|PELL, O.]]
+
+Fair copies of other officers' documents are made for the file on this machine and on no other.`
+	},
+	{
+		id: 'service-9',
+		title: 'Service sheet: Machine No. 9',
+		shelf: 'Writing machines',
+		form: 'hand',
+		face: 'neat',
+		source: { type: 'index', terms: ['machine no. 9', 'machine 9', 'no. 9', 'service sheet', 'service sheets', 'mender'] },
+		heads: [],
+		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
+		body: `# Writing machine [[machine-9|No. 9]]. Service sheet
+
+Fault: the o is filled.
+
+Year 26. New. To [[g-barnaby|Mr Barnaby]], who struck it from the first day as though it owed him.
+
+Year 27. The o filled with ribbon-lint and stayed so. Offered to pick it clean. He said leave it: a man should know his own letters.
+
+Year 30. Platen worn through at the left. He types hard on names.`
+	},
+	{
+		id: 'issue-9',
+		title: 'Issue card: Machine No. 9',
+		shelf: 'Writing machines',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['machine no. 9', 'machine 9', 'no. 9', 'issue card', 'issue cards'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Issue card, [[machine-9|No. 9]]
+## [[department|Department of Continuance]]. Writing machines
+
+Year 26. Issued new to [[hask|HASK, B.]], [[examiner|Examiner]], on his appointment. Signed for.
+
+Not since reassigned.`
+	},
+	{
+		id: 'service-11',
+		title: 'Service sheet: Machine No. 11',
+		shelf: 'Writing machines',
+		form: 'hand',
+		face: 'neat',
+		source: { type: 'index', terms: ['machine no. 11', 'machine 11', 'no. 11', 'service sheet', 'service sheets', 'mender'] },
+		heads: [],
+		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
+		body: `# Writing machine [[machine-11|No. 11]]. Service sheet
+
+Fault: the capital T leans.
+
+Year 12. New. To the [[senior-clerk|Senior Clerk]]'s desk.
+
+Year 25. Straightened the T for [[g-dunmow|Mr Dunmow]], who said it had never leaned.
+
+Year 26. Leans again. It is the way he rests his hand on the shift.
+
+Year 31. He asks could the machine be kept warm. I said it is the room that is cold.`
+	},
+	{
+		id: 'issue-11',
+		title: 'Issue card: Machine No. 11',
+		shelf: 'Writing machines',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['machine no. 11', 'machine 11', 'no. 11', 'issue card', 'issue cards'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Issue card, [[machine-11|No. 11]]
+## [[department|Department of Continuance]]. Writing machines
+
+Year 12. Issued new to the desk of the [[senior-clerk|Senior Clerk]].
+
+Year 19. Passed with the desk to [[tibbs|TIBBS, D.]], on his appointment.
+
+Not since reassigned.`
+	},
+	{
+		id: 'service-14',
+		title: 'Service sheet: Machine No. 14',
+		shelf: 'Writing machines',
+		form: 'hand',
+		face: 'neat',
+		source: { type: 'index', terms: ['machine no. 14', 'machine 14', 'no. 14', 'service sheet', 'service sheets', 'mender'] },
+		heads: ['s5'],
+		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
+		body: `# Writing machine [[machine-14|No. 14]]. Service sheet
+
+Fault: the a strikes high. The w prints faint.
+
+Year 23. New, and came from the maker with both faults in it. Set down in the [[copyist|copyists]]' room for [[g-clerk|{title} {given}]], then just come.
+
+Year 25. Offered to true the a. Told the machine was not to be altered, by order from upstairs. No reason given.
+
+Year 29. Carried up a floor with its owner. Same faults. They travel.`
+	},
+	{
+		id: 'issue-14',
+		title: 'Issue card: Machine No. 14',
+		shelf: 'Writing machines',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['machine no. 14', 'machine 14', 'no. 14', 'issue card', 'issue cards'] },
+		heads: ['s5'],
+		particulars: 'Typed without flaw.',
+		body: `# Issue card, [[machine-14|No. 14]]
+## [[department|Department of Continuance]]. Writing machines
+
+Year 23. Issued new to [[sault|SAULT]], [[copyist|Copyist]], on entry. Signed for.
+
+Year 29. Holder appointed [[examining-clerk|Examining Clerk]]. The machine went up with the holder and the card was not altered, there being no rule against it.
+
+Not since reassigned. No other officer has signed for this machine.`
+	},
+	{
+		id: 'service-17',
+		title: 'Service sheet: Machine No. 17',
+		shelf: 'Writing machines',
+		form: 'hand',
+		face: 'neat',
+		source: { type: 'index', terms: ['machine no. 17', 'machine 17', 'no. 17', 'service sheet', 'service sheets', 'mender'] },
+		heads: [],
+		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
+		body: `# Writing machine [[machine-17|No. 17]]. Service sheet
+
+Fault: skips a space after every full stop.
+
+Year 21. New. Skipped from the first day. It is in the escapement and cannot be got at.
+
+Year 22 to Year 27. Four [[copyist|copyists]] had it in turn and each asked to be rid of it.
+
+Year 28. Put in the cupboard. No officer's name goes on this sheet, there being none.
+
+Year 31, Tallow. Looked in to oil it, as I do yearly. The ribbon is new. I did not put it in.`
+	},
+	{
+		id: 'issue-17',
+		title: 'Issue card: Machine No. 17',
+		shelf: 'Writing machines',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['machine no. 17', 'machine 17', 'no. 17', 'issue card', 'issue cards'] },
+		heads: [],
+		particulars: 'Typed without flaw.',
+		body: `# Issue card, [[machine-17|No. 17]]
+## [[department|Department of Continuance]]. Writing machines
+
+Year 21. Issued new to the [[copyist|copyists]]' room.
+
+Year 28. Withdrawn as past mending. Not on issue.
+
+Kept in the cupboard of the clerks' room. The cupboard has one key, which is on the [[senior-clerk|Senior Clerk]]'s ring.`
+	},
+	{
+		id: 'measures-act-summary',
+		title: "Measures and Days (Rationalisation) Act, RY 2",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['measures and days', 'measures and days act', 'rationalisation act', 'rationalisation', 'calendar', 'modern calendar', 'rational time', 'measures'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# [[measures-act|MEASURES AND DAYS (RATIONALISATION) ACT]], RY 2
+
+## ON THE RATIONALISATION OF MEASURES
+
+All weights, lengths and volumes used in trade to be reckoned henceforth in tens, according to the Schedule.
+
+The pound, the yard and the pint to be retained in name and redefined in quantity.
+
+Every scale, rod and vessel in public use to be surrendered for stamping within the year. An unstamped measure to have no standing in any bargain.
+
+The coinage and the hours of the day to be excepted from this Act, pending the report of a Commission.
+
+## ON THE RATIONALISATION OF TIME
+
+One week to be defined henceforth as a ten day period.
+
+Each month to now be constrained to an exact 30 days.
+
+A calendar year to consist of twelve months and conclude with the five Founders' Days.
+
+### ON THE TRANSITION TO RATIONAL TIME
+
+Every public paper is to be dated by the Republican calendar. A paper that reaches any Department of [[republic|the Republic]] dated otherwise is converted before it is filed, and its old date is marked OR.
+
+To aid transition to modern thought, the old calendar is still permitted within private contexts for a temporary {{+never-specified}} period. {{+though its use by government representatives is considered grounds for concern}}
+
+### ON ADHERENCE TO RATIONAL TIME
+
+Fine for an officer who dates a public paper by the old calendar: one shilling per infraction.
+
+Fine for a printer who issues an almanac of the old calendar without the Republican calendar set beside it: five shillings, and the forme.
+
+Fine for a trader found in possession of an unstamped measure: the measure, and its value again.
+
+For the keeping of the seventh day as a day of rest in any public office: the day's pay of every person so resting.
+
+For the ringing of a bell to mark a day of the old week: referred to [[diocese|the Diocese]].`
+	}
+];

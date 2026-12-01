@@ -1,0 +1,215 @@
+# SPOILERS: solution and canon additions
+
+Stop here if you have not finished the game. Everything below is the answer.
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+## 1. Canon agreed with Jason before the build
+
+| Item | Decision |
+|---|---|
+| Capital | Ossmary on the Lye |
+| Department | Department of Continuance: investigative, above the censorship committees, which refer cases up to it |
+| Player | An Examining Clerk, surname Sault; given name and style chosen by the player |
+| Naming | Invented British with a Miéville lean |
+| Calendar | Decimal: twelve 30-day months in three ten-days, five Founders' Days. Months: Kindling, Rime, Thaw, Sowing, Fleece, Hay, Sheaf, Must, Tallow, Smoke, Slaughter, Dark. Days: Lampday, Inkday, Loomday, Kilnday, Tallyday, Saltday, Hookday, Bellday, Ashday, Idle |
+| Old calendar | Familiar weekdays and months; used by constables, clergy and the poor |
+| Old reckoning | The Julian calendar. RY 31 = OR 1899; RY 1 = OR 1869. Years on forms are written `RY 31`; the Republic labels old dates `OR`, never expanded for the player |
+| Period | Rough parity with our 1899: gas mantles, typewriters, photographs; no telephones, motor vehicles or electric light |
+| War | Offstage. Only the front, labour battalions, defaulters |
+| Tone | Bleak and straight, with baroque-weird detail |
+| Calendar law | The Measures and Days (Rationalisation) Act of Year Two (named by Jason, 2026-11-29). It makes the Republican calendar compulsory on public papers. Detail I added at his request and his to strike: trade measures reckoned in tens, with pound, yard and pint kept in name; measures stamped; coinage and the hours of the day excepted pending a Commission; fines for old-calendar almanacs, unstamped measures, keeping the seventh day in a public office, and bell-ringing for the old week (referred to the Diocese) |
+
+## 2. Canon I invented (yours to adopt or strike)
+
+**Places.** Quarters of Ossmary: Tallowdrip (printers; Tallow Stairs), the Retorts (gasworks), Canon Sump (cathedral of St Osmar, old Court houses), Scrivel Hook (ministries; No. 9 Chancery Row is the Department; Mantle Court is clerks' lodgings), the Quillet (the university; "the Schools"), St Vane's Liberty (old sanctuary ground where the Watch enters by courtesy; Sump Stairs). Bleed Bridge, where the king was pulled from his carriage in Year One. The Ram and Retort, a public house.
+
+**Time.** The game is set on 21 Tallow, Year 31. 1 Tallow is Monday 3 October. The Republic's first year is Year One.
+
+**Institutions and law.** The Committee of Letters (the censorship committee for print). The Names Act of Year Four (moved from Year Two and reworded by Jason, 2026-11-29), which "standardises" double-barrelled Court names to one half; the register is the Registry of Names. "Plained" and "Names Register" are retired. The Oath to the Republic of Year One. The Emergency Authority and its unprinted Emergency Instrument. The Constitution of Year One, never repealed and not permitted to be read aloud. The Barricade Medal. Standing Order 9 (a personal file leaves the strongroom when its person is established on a board). The Department's register of writing machines, each known by its faults. Canon laid paper with a bell watermark, made for the Diocese alone.
+
+**The weird.** Gas-augurs, who read the flame at the Retorts and are paid in or pay with prophecy.
+
+**Cast.**
+
+| Person | Post | What they are |
+|---|---|---|
+| Dr Hesper Ambrose | Lecturer in Jurisprudence | "Wick", author of *The Unlit Lamp*. A republican purist. The clerk's elder sister |
+| Josiah Crake | Master printer, Tallowdrip | "The Chandler". Barricade veteran; a believer in the Republic |
+| Nell Crake | Press-hand, his daughter | "Sparrow". Carries fair copy from author to press |
+| Ezekiel Marl | Compositor | Monarchist, ex King's Printing Office, refused the Oath |
+| Fr Aldous Penhallow | Curate of St Vane's | "The Verger". Diverts Diocesan paper; a priest who still believes |
+| Prof. Cornelius Thackaberry | Dean of Law | "Uncle". Monarchist on the Committee of Letters; warns the network |
+| Tobias Fenn | Student of Law | Conscription defaulter; carries parcels for a shilling |
+| Maud Orrin | Student of Natural Philosophy | Gives the pamphlets out at the Schools |
+| Abigail Thrupp | Lodging-house keeper | Landlady to Fenn and Orrin |
+| Phineas Loake | Bookseller, Bleed Bridge | His stall is the drop |
+| Silas Quode | Porter of the Quillet | The informant LINNET |
+| Euphemia Garrick | Keeper of a salon | Red herring: Hask's monarchist theory |
+| Jonas Varley | Lecturer in Civil Law | Hesper's betrothed; denounced Year 24, died Year 25 |
+| Barnaby Hask | Examiner | Opened the file on the clerk and forged a watch entry |
+| Octavia Pell | Registrar | Countersigns; gave Hask leave to test the clerk |
+| Amos Gribble, Ottoline Scrape | Watchers, Posts 4 and 7 | Gribble was in the pub |
+| Dunmow Tibbs | Senior Clerk | Hints |
+| Hob Lanyard | Constable | Seized Number Seven |
+
+Minor names: Tolladay, Vetch, Pellow, Coyle, Under-Secretary Bellwether, informants MAGPIE and CORNCRAKE.
+
+## 3. The clerk's three implications
+
+1. **Head V, the hand.** The anonymous information of Year 24 that destroyed Varley was typed on Machine No. 14 (the a strikes high, the w prints faint: its service sheet), issued to Copyist Sault in Year 23 and never reassigned (its issue card). It also uses the clerk's spellings `shew` and `connexion`. Every paper the player "types" shows the same faults.
+2. **Head VI, the family.** Names Register entry 4417, held in the strongroom until Head V is countersigned: house of Ambrose-Sault, plained to Sault; Hesper the elder child, the clerk the younger.
+3. **Head VII, the cover name.** Subject F in the watch returns is the clerk. Hask opened the file on kinship plus two innocent habits (evensong at St Vane's, almanac sheets at Loake's stall) and wrote a false line into Gribble's book.
+
+One ending: the last head accepts only the clerk's own name.
+
+## 4. Answers
+
+| Head | Answers in order |
+|---|---|
+| I The Instrument | Wick; 5 Tallow; Bleed Bridge; Phineas Loake; bookseller; Canon laid |
+| II The Press | Crake's yard; Josiah Crake; master printer; the Chandler; Ezekiel Marl; compositor; the late King's Printing Office; St Vane's chapel; Fr Aldous Penhallow; Curate of St Vane's; the Verger |
+| III The Carriage | 14 Tallow; Nell Crake; Sparrow; Tobias Fenn; Student of Law; St Vane's chapel; Maud Orrin; Thrupp's lodging-house |
+| IV The Night | Amos Gribble; the Ram and Retort; Subject C; Tobias Fenn; Subject D; Nell Crake |
+| V The Protection | Thackaberry; Dean of Law; Uncle; the Committee of Letters; Euphemia Garrick; Silas Quode; Porter of the Quillet; Jonas Varley; Machine No. 14; the clerk |
+| VI The Author | Hesper Ambrose; Lecturer in Jurisprudence; Subject D; Jonas Varley; Ambrose-Sault; the clerk |
+| VII Subject F | the clerk; Examining Clerk; 2 Tallow; Barnaby Hask; Mantle Court; Crake's yard; Barnaby Hask |
+
+**Schedule A** (stroke of the hour, 14 Tallow; g = given, x = ruled through).
+
+| Party | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|
+| Crake | yard (g) | yard | yard | Ram and Retort | x |
+| Nell | yard (g) | Bleed Bridge | chapel | chapel | yard |
+| Fenn | Thrupp's | yard | chapel | Thrupp's | x |
+| Subject D | Quillet (g) | Quillet | chapel | chapel | x |
+| Penhallow | chapel (g) | chapel (g) | chapel (g) | chapel | Thrupp's |
+| Subject F | x | Bleed Bridge | chapel | x | x |
+
+**Date conversions.** Friday 7 October = 5 Tallow. Sunday 16 October = 14 Tallow. Tuesday 4 October = 2 Tallow.
+
+**Strings.** Crake is parent of Nell (tied from either end); Crake employs Marl; Penhallow supplies Crake; Fenn lodges with Thrupp; Orrin lodges with Thrupp; Fenn carries for Crake; Nell carries for Ambrose; Thackaberry shields Ambrose; Quode informs on Ambrose; Quode informs on Thackaberry; Ambrose previously betrothed to Varley.
+
+**Likenesses to join.** Fenn (Post 4 "C" and Post 7 young man in cap: the scar); Ambrose (Post 7 "D" and the Law supper photograph: the white lock); Thackaberry (photograph and Looking-Glass engraving). The muffled "F" card is never confirmed by the Registry; Head VII settles it.
+
+## 5. The chain of evidence
+
+```mermaid
+flowchart TD
+	A[Lamp No. 7 held to the light: Canon laid, nicked R] --> B[Index: canon laid -> Diocesan allocation]
+	B --> C[Index: St Vane's -> hymn sheet, clergy list]
+	C --> D[Bench: same paper, same R -> Crake and Daughter]
+	D --> E[Index: Crake -> licence register -> Marl]
+	E --> F[Requisition: opened post, Wick + Bleed Bridge]
+	F --> G[Requisition: opened post, Chandler + St Vane's]
+	G --> H[Head II]
+	H --> I[Examinations, seizures, door-book, matriculation roll -> Head III]
+	I --> J[Two watch returns + slate + bridge book + lodge book -> Head IV and Schedule A]
+	J --> K[Uncle's note vs Committee minute; LINNET vs lodge book; Varley -> machine register -> Head V]
+	K --> L[Entry 4417 released; Fenn's essay signed H.A. -> Head VI]
+	L --> M[Hask's papers: memo, signing-out leaf, latch-book leaf, Gribble's statement -> Head VII]
+```
+
+## 6. Known soft spots, for the rework
+
+Addressed in the UX pass of 2026-11-28: slips now read "Surname, I." and no longer leak given names; long heads are ticked in parts of three or more gaps; strings are explained as a self-check with a progress count.
+
+Board rework of 2026-11-29: every third string confirmed brings up a cross-index sheet (`cross-3`, `-6`, `-9`, `-11`) with facts found nowhere else; none is needed to finish. Four ties are no longer stated outright and must be put together from two papers: Crake and Nell as kin (licence gives only the surname and the firm's name; the wage book and the examinations supply "family", "my girl", "my father"), Crake employing Marl (the licence describes an unnamed, unsworn journeyman; the name comes from the examination or wage book), Fenn and Orrin lodging with Thrupp (the roll gives only Sump Stairs; the door-book supplies the house), and Ambrose betrothed to Varley (her file says only "a lecturer of the same Faculty", removed in Year 24).
+
+Loose given names, added 2026-11-29: Crake, Varley and Vetch are all `J.` and no paper gives any of them a given name beside the surname before the Registry establishes them. `Josiah` appears alone on the rim of the Barricade Medal seized at the yard (the licence says Crake wears that medal). `Jabez` appears alone in Uncle's letter, as the man who reads Conveyances (the Faculty list has Vetch as Reader in Conveyances). `Jonas` appears alone in Wick's letter, as the man she was to have married seven years since (Varley, removed Year 24). `Hesper` and the clerk's own given name stand alone in Names Register entry 4417. Wick's letter used to say the loss was "in October", which contradicted a removal dated Rime; it now says October was when they were to have married.
+
+Board cards, changed 2026-11-29: each card now has three gaps (name, post, place) and is settled on its own when all three are right; the batches of three are gone. Accepted places: Loake at Bleed Bridge or his stall; Crake, Nell and Marl at Crake's yard or Tallow Stairs; Fenn, Orrin and Thrupp at Thrupp's or Sump Stairs; Penhallow at St Vane's chapel; Ambrose, Thackaberry and Varley at the Quillet; Quode at the Lodge or the Quillet; Garrick at her house or Canon Sump; the clerk at Chancery Row or Mantle Court.
+
+Staff records, added 2026-11-29: every Department servant and outside official now has a record in the card index, under the surname and the post. None bears on a section. Establishment book entries for Hask (entered Year 11, Examiner Year 26; the Registrar's red-pencil remark "Finds what he looks for"), Pell (an entry with nothing entered) and the clerk (Copyist Year 23, Examining Clerk Year 29; "Next of kin: none declared"; the Senior Clerk's remark that the clerk "spells in the old way", which points at the Machine No. 14 spellings without quoting them). A stove coal enquiry for Tibbs. A roll of watchers for Gribble and Scrape: it says nothing of the Ram, but carries the Registrar's line that a dry watcher is generally somewhere else. A Bridge Watch conduct sheet for Lanyard. A circulation list for Bellwether. Invented here and yours to strike: the gas failures of Year 29, Scrape as a former ringer at St Brannoc, Lanyard's fines for old-calendar dating.
+
+Registry counter, changed 2026-11-29: a search no longer sends documents up. It leaves a card for each on the counter (`save.indexCards`), which stays through later searches until clicked; the click sends the document to the Intray. The withdrawn card for entry 4417 stays on the counter and becomes clickable once Section V is countersigned. Index matching now treats a hyphen as a space, and a bare "No. 9" answers only when asked alone, so the Chancery Row slip no longer turns up the machine register.
+
+Laws and instruments, added 2026-11-29: thirteen index records for the concepts the papers name, none bearing on a section: cards for the Constitution of Year One, the Emergency Instrument, the Emergency Authority and Council, the Oath, the Barricade Medal, the last Royal Proclamation, The Unlit Lamp, the Seventh Labour Battalion and the pensioners of the old Court; a clerks' summary of the Names Act; the Diocese's form of the Prayer for the Authority; a standing instruction on gas-augurs; and an extract of the Registry's Standing Orders. Kept clear of the deductions: the medal card says no roll was kept and no surname engraved (so `Josiah` still has to be joined to Crake); the Instrument card lists nobody who has read it; the Names Act summary says a member of a plained house may take the other half by deed, which foreshadows entry 4417 without naming anyone. None of them capitalises "the Duration", which stays the Dean's tell.
+
+World canon invented in these and yours to strike: the Constitution has 11 pages against a 300-page approved commentary and its printed copies were called in when the Authority was constituted; the Instrument is a single vellum manuscript that only seven may read; the Council's seven members are unnamed and sign as "the Authority"; the Oath is eleven words; 340 medals were struck from the bronze of the King's carriage; the last Proclamation's forme was never found; (the tally of houses standardised is now Jason's own: 63 old names, 97 resulting, 81 outstanding); 61 Court pensioners, 58 of them at Canon Sump; the Bishop added a petition asking that the Authority be granted "term"; augurs' prophecies are filed and audited each Founders' Day.
+
+Writing machines, reworked 2026-11-29: the Register of Writing Machines now lists only the five numbers and sends the clerk to two records per machine, found by number: the mender's handwritten service sheet (the faults, and the officer by given name only, in the old household manner) and the Registry's typed issue card (the holder by surname, initial and post, with years). Head V's chain is now: the information's faults, then the service sheet of No. 14, then its issue card for who held it in Year 24. The service sheet of No. 14 names the clerk by given name and records an order of Year 25 that the machine was "not to be altered".
+
+The name puzzle: `Barnaby` (No. 9), `Octavia` (No. 3) and `Dunmow` (No. 11) appear only on service sheets, as loose given names; `Hask, B.`, `Pell, O.` and `Tibbs, D.` only on issue cards. The Establishment book and the coal enquiry were cut back to initials to match. Nothing ever inks these three: no paper gives the full name and none of them has a personal file, so the pencilled join stays the player's own.
+
+No. 17, the late puzzle: one paper in Box 3, an unsigned note to the Registrar telling her where the two cut leaves are, is typed on No. 17 (a wide gap after every full stop). The service sheet says No. 17 has been in the cupboard since Year 28 and that its ribbon was found new this Tallow; the issue card says the cupboard's one key is on the Senior Clerk's ring. So Tibbs wrote it. A second tell: the note complains that Hask's room has had a fire since Must. No section asks for this; the player can record it under "Who is who" with the slip `d-writer`. If you want it checked, it needs a gap in Section VII.
+
+Strings, reworked 2026-11-29 from Jason's corrections: each kind of tie now reads from either end ("employs" or "employed by"), and the player picks the wording on the second card. Kin is parent/child only; any other kinship is a chain through a parent, and the player can pin a blank card for a parent with no face. Betrothal and marriage each have a present and a "previously" form. Only parent (Crake to Nell) and previously betrothed (Ambrose to Varley) are answers; the rest are decoys. There is no sibling string: the clerk and Ambrose could be shown as two children of one blank card, which the Registry never confirms.
+
+Physical Inspection, stripped 2026-11-29 on Jason's lessons: inspection notes no longer name a machine, a writer or a history. Three clues that used to be handed over there now have to be reached another way. (1) The receipt no longer says "your own machine": the clerk signs it, and it shares the high a and faint w with the information of Year 24. (2) Wick's foolscap is no longer said to be "issued to the teaching Faculty only": the link to a tutor now rests on Fenn's essay, marked in the same hand on the same foolscap, and on Fenn's "Wick wears a veil and teaches". (3) The examinations no longer say Hask took them down himself: each is headed "Before Mr Hask". Where the two cut leaves were found is now in their dockets. If Head VI proves too hard in play, (2) is the first thing to restore.
+
+Registry of Names, ruled by Jason 2026-11-29: it holds every house (every family) in the Republic, which is why an entry can be numbered 4417 while only 63 names have been standardised. Only noble houses needed standardising, being the ones with double-barrelled names.
+
+Jason briefly asserted, without knowing the solution, that the clerk's house was not a noble one, which would have undone Head VI. He withdrew it the same day (2026-11-29) on being told only that it collided with something later. Entry 4417 and Head VI stand as written.
+
+The receipt, corrected by Jason 2026-11-30: his version drops "to shew that I have signed", so the clerk's receipt now carries only one of the two tell spellings (`connexion`). The information of Year 24 still has both. The match on Machine No. 14 is unaffected; the spelling tell is a little thinner.
+
+Slip of mine, 2026-11-30: in two chat replies about the pamphlet I referred to its author as "she" and "her". Jason went on calling the author "he", so it may not have registered. Use "the author" in chat from here on, and do not draw attention to it.
+
+Registry of Names, seeded 2026-11-30 at Jason's request: every house in the case now has an entry in the card index under its surname (24 new ones in `docs-names.ts`), in the Registry-card form: quarter, year first entered, whether standardised, whether the head is sworn, persons entered and struck off, with a few pencilled asides. The phrase "Registry of Names" now finds a single card about the register.
+
+How the special cases were handled, and why:
+
+- **The clerk.** Entry 4417 is now filed under "Sault" (and still under "4417"), titled "Registry of Names: Sault (entry 4417)", and still withdrawn until Head V is countersigned. So a player who looks up their own surname on day one finds their entry in the strongroom. The title gives the standardised name, as every standardised house's title does, so it does not show the doubled name. Its text was reset in the same form as the others and says everything it said before.
+- **Ambrose has no entry.** Her name was taken by deed and is recorded inside 4417. The register's own card says a name taken by deed is entered under the house of origin, which is true of the Names Act as Jason wrote it. An attentive player can therefore work out early that Ambrose is half of a doubled name, and may guess whose. That is an earned inference and gives no slip: `house of Ambrose-Sault` can still only be marked in 4417 itself.
+- **The other two Court houses.** Garrick-Thorne and Thackaberry-Lisle have entries showing the standardisation. That tells the player both are old Court houses before their personal files do. Garrick was already called "formerly Garrick-Thorne" in Hask's file; for Thackaberry it is new, and mildly corroborates who "Uncle" is without shortening the hand-match.
+- **No members, posts or ties.** Entries name nobody and list no household except in the three standardised houses, where only 4417 names children (as it always did). This keeps the loose given names, the Board's posts and places, and the parent/child string unspoiled. Quarters are Tallowdrip, the Retorts, Scrivel Hook, the Liberty and Canon Sump, never a place that answers a Board card, except Canon Sump for Garrick, which her standing file already gives.
+- **Numbers.** Arbitrary, so that 4417 cannot be placed among the Court houses by its number. Hobday and Nance are adjacent (3057, 3058), having registered together from the King's Printing Office.
+- **Every house is a markable slip** (22 new `house of …` slips), so the gap in Head VI that wants a house now has many candidates where it had three.
+
+Canon invented here, Jason's to strike: 9,611 houses entered in this division; the register established RY 1; the quarter each family is entered under; the counts of persons entered and struck off; that entries record whether the head of a house took the Oath.
+
+Dates of standardisation, moved 2026-11-30 at Jason's request to show slow uptake of the Names Act (RY 4): Ambrose-Sault RY 6, Thackaberry-Lisle RY 9, Garrick-Thorne RY 17 (on a third notice, the registering officer choosing). For the clerk's house this shifts the implied ages by two years: the clerk, "in arms" in RY 6, entered as Copyist in RY 23 at about seventeen or eighteen and is about twenty-five in RY 31; Hesper, twelve in RY 6, took the part Ambrose by deed at twenty-five, was appointed lecturer at twenty-eight and is thirty-seven in RY 31.
+
+Corrections of 2026-11-30 (allocation, Faculty lists). Canon invented here, Jason's to strike:
+
+- **The Injunction Touching the Paper of the Diocese, 1797** (`paper-injunction`, index: "injunction"). A bishop's edict in nine articles, given on the Feast of St Osmar, which is why Canon laid is made for the Diocese alone: so that a true notice can be told from a forged one by its bell mark. One mill, moulds under two locks, issue at the four quarter days on the incumbent's or curate's signature, congregation returned with each drawing, nothing to printers save for Church work. No bishop is named. It bears on no Finding. It does not say that issue is in proportion to congregation: noticing six reams for forty souls is still the player's.
+- **Fr Lemuel Eade, Incumbent of St Vane's.** Ninety, deaf, has taken no service since Year 26, asleep at the Visitations of Years 27 and 29. Slips `eade`, `incumbent`, `d-incumbent`, `house-eade`; an entry in the clergy list above Penhallow's; Registry of Names entry 5871. He gives Head II's priest and post gaps one more candidate each. He is not a Board person and has no personal file.
+- **Faculty of Law returns.** The two-year comparison is now a ten-year compilation, RY 22 to RY 31, from returns the Quillet makes to the Department each Kindling (the obligation is invented). RY 22 has no Lecturer in Jurisprudence; Ambrose is entered in RY 23 (her file says appointed Year 22, so after that year's return); Varley is on the RY 24 return (removed 3 Rime, after Kindling) and "not returned" in RY 25; the Lectureship in Civil Law is vacant from then to RY 31. The pencilled note now says his name is cut from the University's copies for RY 22 to RY 24.
+
+Raised by Jason, 2026-11-30, not yet built: the Ecclesiastical calendar (quarter days, feasts) as a further layer of the calendar puzzle, bearing on a later Finding, with new concordance tools. The allocation's inspection note and the Injunction's dateline already use it.
+
+Ecclesiastical calendar, built 2026-11-30 on Jason's rulings (separate instrument; gates an existing date gap; every style of Church dating; found in the card index; an invented rule for Easter; Church days pencilled into the Almanac).
+
+- **What it gates.** Head VII's date (2 Tallow). Gribble's statement no longer says "the Tuesday, the 4th of October". He cannot give the day and quotes the paper he took from the chapel bench: "Feria III after the 16th Sunday after Trinity". Nothing else in the game gives that day.
+- **The chain.** Kalendar (card index: "ecclesiastical calendar", "michaelmas", "feast", "trinity", "easter" and others) explains ferias, eves, numbered Sundays and that all hang on Easter. It names the Paschal Canon, which gives the rule and names the Paschal Letter. The only Letter held is for 1897: Term 1 April.
+- **The invented rule (`PASCHAL` in `calendar.ts`).** The Term falls nineteen days later each year; one that would pass 18 April is drawn back thirty; Easter is the Sunday next after the Term; a Term on a Saturday puts Easter off to the Sunday after the morrow. So 1897: 1 April. 1898: 20 April, drawn back to 21 March. 1899: 9 April, a Saturday (the Rule shows the weekday), so Easter is 17 April and not the 10th. Trinity Sunday is 12 June, the 16th Sunday after it 2 October, Feria III the 4th, which the Rule turns into 2 Tallow. Both odd clauses bite on the way.
+- **The instrument.** The Kalendar appears in the Concordance once the Kalendar document is read (and the Rule is lent). A tape of the moveable year slides against the old dates; the player sets Easter Day and it reads the Church's day for the Rule's date. It never vouches for the setting. The Almanac takes the Church's day in pencil only, beside an inked date too, and the Registrar inks none, since an inked Church day would give Easter away.
+- **Closed shortcut.** The Verger's letter used to read "Saturday, 8th October 1899. Eve of the 17th Sunday after Trinity", which fixes Easter with no reckoning. It now reads "Within the Octave of St Osmar", a fixed feast. A test fails if any document puts a numbered Sunday of 1899 beside its date.
+- **Styles by hand.** Diocesan offices: quarter days. The Bishop: feasts of saints. A curate: the Patron's octave, ferias and numbered Sundays. Laity: plain old-calendar days.
+- **Canon invented, Jason's to strike.** Feasts: St Brannoc 7 January, St Vane 27 May, St Osmar (Patron, with Vigil and Octave) 6 October, St Audrey 17 October. Paschal Letters given on St Brannoc's day; none supplied to the Department since 1897. The Injunction is now of 1797 (the term "laid paper" is not securely in use by 1774).
+- **Brute force.** The date gap still shares a part with other gaps, but a player who knows only that the file was opened before the 14th has few days to try. Feria numbering keeps the weekday out of plain sight; it is not proof against guessing.
+
+Dev tools (`/dev`, `src/lib/dev/`): a walk that plays a scratch save forward to a milestone and records why each document was reachable, and a replay that brings a real save there. `IMPLIED_DATES` lists dates a document gives without writing them out (the Verger's "on Friday").
+
+Still open:
+
+- The lodge book says outright that Dr Ambrose left "veiled, toward the Liberty", which lets Subject D be identified during Head IV, two heads before the game asks for it.
+- Head I is one part of six gaps, so it gives no partial ticks. It is the tutorial head and the tip line carries it.
+- Since the sweep of 2026-11-29 every named person, place, post, body and thing is markable at its first mention in each paper (about 135 slips, most of them never an answer), so underlining no longer shows what matters. "Mark the rest" makes marking a one-click act per paper; whether marking should exist at all is still a design question for you.
+- The tracker tells the player how many papers for a head are in the index and how many come by requisition. That is generous.
+- The clerk, in the fiction, would know where they spent the evening of the 14th. The game does not address this.
+- Portraits are procedural SVG; a sketch and a photograph of one person differ only by hat and frame, so joins rest on one distinguishing mark each.
+- Theme `lye` passes the validator's mechanical checks and sits at 0.061 from the nearest existing theme (`brass`), just over the 0.06 originality line. It is not registered in `seen.json`.

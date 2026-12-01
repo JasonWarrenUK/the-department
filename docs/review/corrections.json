@@ -1,0 +1,667 @@
+{
+	"ui:title": {
+		"status": "rebuilt",
+		"title": "Title screen",
+		"where": "The opening screen",
+		"original": "Department of Continuance · Ossmary on the Lye\nTallow, RY 31\nMost Private\nA deduction game of documents",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:intro": {
+		"status": "rebuilt",
+		"title": "How to play",
+		"where": "The page shown on opening a file, and from \"How to play\"",
+		"original": "## What you are doing\n**The Department is a deduction game.** You have a box of documents and a form (\"the Finding\") with gaps in it. You extract information from documents, storing those insights on \"slips\". Your whole job is to work out which slip belongs in each gap.\n\n## Play Area\n### Left\nFiling Cabinet\nThe documents you have read\n\n### Middle\nDesk\nThe document you're currently reading\n\n### Right\nToolkit\nThe Finding form, your Intray of new documents and various other tools\n\n### Bottom\nTray\nThe slips you've recorded so far\n\n## Game Loop\n1. **Read** a document.\n2. **Mark** what matters onto slips. Words with a dotted underline are people, places, posts, institutions and things; click one to drop it into your tray. Faces are marked the same way and can be pinned to the Board.\n3. **Fill** a gap in the Finding by choosing a slip.\n4. **Send the Finding up.** You'll get feedback on how close you are to the truth.\n5. **Fetch more documents** from the Registry when your desk runs dry.\n\nSometimes you'll realise that two slips refer to the same thing (e.g. an alias and a real name). You can link and/or combine faces and slips when you make these discoveries.\n\n## It Won't Be Easy...\nPeople write under cover names, lie, contradict one another and date things by two different calendars.\n\n## ...But Help is Available\nA tip at the top of the right-hand pane gives the next step until you have found your feet.\n\n\"Assistance\" allows you to see these instructions again, and also lets you ask Mr Tibbs (your more experienced and long-suffering colleague) for hints. He'll give you advice in three strengths in an increasingly curt tone.",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:coach:mark": {
+		"status": "rebuilt",
+		"title": "Next-step tip: mark",
+		"where": "The tip at the top of the Toolkit",
+		"original": "**Read the document on the Desk.**\nWords with a dotted underline can be marked; click one to file it in your Tray as a slip. Faces can be marked the same way, which pins them on the Board.",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:Title": {
+		"status": "rebuilt",
+		"title": "Title screen",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "The\nDepartment\nReopen the File\nOpen a New File\nOpen the File\nTerms of Employment\nDev Tools\nBurn your existing files?\nYes, the work is unsatisfactory\nNo, soldier on\nRecord of Employment\nFamily Name\nSAULT\nGiven name\nStyle\nMs Sault\nMr Sault\nCitizen Sault\nBegin Work\nReconsider",
+		"note": "I've used `---` to denote separation, not as something I want you to write",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:Frame": {
+		"status": "rebuilt",
+		"title": "Top bar and frame",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Lighting the mantle…\nThe Department\nConcordance\nDaily Log\nTerms of Employment\nConfigurance\n\"Next Step\" Tips\n\"Plain Lettering\" Option\nSound\nDev Tools\nBurn your files?\nErase all progress?\nYes, burn them\nNo, soldier on\nFiling Cabinet\nNext Step\nFindings countersigned\nUnresolved affairs",
+		"note": "I can't see where the \"Lighting the mantle...\" element appears in the game, give me context and ask me for a correction",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:PaperList": {
+		"status": "rebuilt",
+		"title": "Filing Cabinet",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Search for References\nState of Affairs\nReference",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:PaperPane": {
+		"status": "rebuilt",
+		"title": "Desk",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Mark Remaining Terms\nNote Selected Prose\nPin for Comparison\nPlain Lettering\nSelect a document\nMark every underlined term and face in this document\nSelect some words in the document first\nKeep this document in the Toolkit while you read another on the Desk",
+		"note": "Where/when does \"Choose a document from your Filing Cabinet.\" appear? I can't see any situation in which the desk is empty (though I believe it should start empty)",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:DocumentSheet": {
+		"status": "rebuilt",
+		"title": "A document on the Desk",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "(struck out and corrected in another hand to:\nPhysical Inspection\nDepartment docket\nNote in another hand:\nPinned.\nAttend to the Board",
+		"note": "Where/when do the following text elements appear?\n- \"(struck out and corrected in another hand to:\" appear?\n- \"Department docket\"\n- \"Note in another hand:\"",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:Tray": {
+		"status": "rebuilt",
+		"title": "Tray",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Settled by the Registrar:\nYou take this to be the same as\nnobody yet\nPencil in your own reasoning. It is written beside these words wherever they occur in the documents. A given name joined to a person is pencilled onto that person's slip until confirmed by a document or the Registry.\nSet Down\nTray\nEmpty\nPull Out the Tray\nPush In the Tray",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:Finding": {
+		"status": "rebuilt",
+		"title": "The Finding",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Countersigned\nSchedule A must be sent up before the next section is issued\nSend the Finding up to the Registrar\nAppeal to Mr Tibbs\nConfirmed by the Registrar",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:Help": {
+		"status": "rebuilt",
+		"title": "Help",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Assistance\nTerms of Employment\nAppeal to Mr Tibbs\nOn each matter, you may appeal to your erstwhile colleague for assistance. On each subject, he may issue escalating insights.",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:Dialogs": {
+		"status": "rebuilt",
+		"title": "Pop-ups",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Begin\nComprehension of Counter-Revolutionary Chronologies\nOn the Correct Usage of the Concordance Rule and Almanac\nSet Down the Rule\nDaily Log\nNo events of note\nClose the Log\nCountersigned\nIn red pencil, the Registrar has written...\nPlaced in your Intray:\nProceed\nReturned to you",
+		"note": "The daily log needs much greater padding",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:labels:DateBlank": {
+		"status": "accepted",
+		"title": "Date gaps",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "day …\nmonth …",
+		"updated": "2026-11-29T18:39:29.945Z"
+	},
+	"ui:labels:Messages": {
+		"status": "accepted",
+		"title": "Passing messages",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Face pinned to your board.\nAn established card is not altered by hand. If it is the same person, name the other card alike and the Registry will join them.\nThose two cannot be joined: it would run in a circle.",
+		"updated": "2026-11-29T18:39:56.944Z"
+	},
+	"ui:labels:Intray": {
+		"status": "rebuilt",
+		"title": "Intray",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Intray\nEmpty",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:templates:general": {
+		"status": "rebuilt",
+		"title": "Everywhere else",
+		"where": "Messages, counts and tooltips with values filled in as they are shown. One to a line, in order. Keep each {slot} exactly as written.",
+		"original": "Findings in the matter of the Unlit Lamp.\nMade by {given} Sault, Examining Clerk.\nSection {numeral}. {title}\nSection {numeral}\nDEPARTMENT OF CONTINUANCE\nCopied into your notebook\nBears on Section {sections}.\n{n} of {total} terms and faces marked.\n{n} of {total} terms marked.\nMarked as \"{slip}\"\nMark this: it shows more of the name than your \"{slip}\" slip yet says\nMark this as a slip in your tray\nConfirmed by the Registrar\nYour own identification\nPinned to your Board\nMark this face & pin it to your Board\n{n} terms or faces in this document are not yet marked\n{n} unmarked\n{n} of {total} documents contain \"{word}\".\n{n} of {total} documents found\n, {n} still in your Intray\n{n} more in the card index.\n{n} more by requisition.\n{n} as yet unattainable.\nFrom: {title}\nMarked in this document:\nMarked in these {n} documents:\nthe same as {name}.\nSearch the card index for \"{word}\"\n{title} {given} Sault, Examining Clerk\n{n} of {total} sections\n{n} of {total} sections countersigned\n{title} {given} Sault · {progress}\nOpening a new file destroys the one in progress: {progress}. This cannot be undone.\n{n} slip filed\n{n} slips filed\n{n} face pinned to your board\n{n} faces pinned to your board\n{what} from this document.\n & \n{what} is countersigned. The Registrar: {note}\nAdded to your Intray: {titles}.\nIntray ({n})\nFile \"{title}\" in your Filing Cabinet\n{n} more beneath.\n{kind} ({n})",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:tabs": {
+		"status": "rebuilt",
+		"title": "Toolkit tabs",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "Intray\nFinding\nSchedule A\nThe Registry\nBoard\nCompare\nNotebook\nAssistance",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:layouts": {
+		"status": "rebuilt",
+		"title": "Width buttons",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "Reading\nConsideration\nAnalysis",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:hintSteps": {
+		"status": "rebuilt",
+		"title": "Hint buttons",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "A small nudge?\nA little more, sir.\nJust explain it, Tibbs.",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:hintUnits": {
+		"status": "rebuilt",
+		"title": "Hint headings",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "Concerning the Reading Desk\nConcerning the Board of Interesting Parties\nConcerning the Recording of Movements",
+		"note": "These sections should appear before section-specific hint headings. Hint sections (such as \"How the desk works\") should be default collapsed once all hints are asked for",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:gapPrompts": {
+		"status": "rebuilt",
+		"title": "Prompts in empty gaps",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "person\ndescription\nlocation\nposition\nbody/house\nitem",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:emptyGap": {
+		"status": "rebuilt",
+		"title": "Messages when a gap has nothing to offer",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "No persons yet in your tray\nNo cover names or descriptions yet in your tray\nNo places yet in your tray\nNo posts yet in your tray\nNo bodies or houses yet in your tray\nNo items yet in your tray",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:terms:slipKinds": {
+		"status": "rebuilt",
+		"title": "Kinds of slip",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "Persons & Parties\nAliases & Descriptions\nLocations & Addresses\nPosts & Positions\nBodies & Houses\nItems & Ideas",
+		"updated": "2026-11-29T19:42:06.821Z"
+	},
+	"ui:explain:finding": {
+		"status": "rebuilt",
+		"title": "The Finding",
+		"where": "Explanation at the top of the finding tool",
+		"original": "The Finding is a form you need to complete. It has seven numbered sections. Each section is a few sentences with gaps, which you must fill with slips from your Tray.\n\nSend the Finding up when you want it checked. The Registrar confirms what is right and locks it, at least three gaps at a time, so a single gap cannot be found by trying every slip.\n\nWhen every gap in a section is confirmed, the section is countersigned and the next one is issued.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:explain:board": {
+		"status": "rebuilt",
+		"title": "The Board",
+		"where": "Explanation at the top of the board tool",
+		"original": "Each face you mark in a document is pinned here as a card. Fill the card's three gaps from your Tray: the person's **name**, their **post**, and the **place** they are to be found. If you believe two cards to represent the same person, they can be joined into one card.\n\nThe Registry checks a card once all three gaps are filled. If all three are right the card is stamped and that person's personal file is added to your Intray.\n\nYou can record connections between people using Strings. To tie one, press \"Declare Connection\" on a card, then choose the nature of the relationship on the other card. Strings are confirmed in threes; every three confirmed adds a cross-index sheet that you cannot get any other way.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:explain:registry": {
+		"status": "rebuilt",
+		"title": "The Registry",
+		"where": "Explanation at the top of the registry tool",
+		"original": "Whilst you will be handed some documents, most of the evidence is held in the Registry and needs to be asked for.\n\n### The Card Index\nHolds registers, lists, day books and files. Look up any word you have read: a surname, a street, an institution, a thing (a full name works too). Each document it finds is laid out as a card below the index. Click a card to add its document to your Intray. You can also click a slip in your Tray and look it up from there.\n\n### The Requisition Slip\nFetches the Department's own records: watch returns, examinations, opened post and seizure lists. You do not know their titles, so you describe the one you want with a record class along with a person, a place or a date. If several records fit, you'll need to add a detail.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:explain:compare": {
+		"status": "rebuilt",
+		"title": "Compare",
+		"where": "Explanation at the top of the compare tool",
+		"original": "Some documents are unsigned, and the question is who wrote or printed them. Often, the evidence is physical: the handwriting, the machine, the ink & the paper can all carry as much information as the words themselves.\n\nKeep one document here and read others on the Desk: press \"Pin for Comparison\" above a document, or select one here. Two documents with the same peculiarities probably came from the same origin.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:explain:notebook": {
+		"status": "rebuilt",
+		"title": "The Notebook",
+		"where": "Explanation at the top of the notebook tool",
+		"original": "Select words in any document and press \"Note Selected Prose\"; the passage is copied here with a link back and stays highlighted in the document.\n\n\"Inventory of Aliases\" lists cover names, descriptions, initials and given names that appear on their own. Your answer is then written beside those words in every document.\n\nYour links are in pencil. When the Finding itself states one of these identities and the Registrar confirms it, that one is written in ink.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:explain:intray": {
+		"status": "rebuilt",
+		"title": "The Intray",
+		"where": "Explanation at the top of the intray tool",
+		"original": "New documents pile up here. Click a document to file it in your Filing Cabinet and bring it to the Desk.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:coach:intray": {
+		"status": "rebuilt",
+		"title": "Next-step tip: intray",
+		"where": "The tip at the top of the Toolkit",
+		"original": "**Process your Intray.**\nClick documents from your Intray to file them in your Filing Cabinet and bring them to the Desk.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:coach:fill": {
+		"status": "rebuilt",
+		"title": "Next-step tip: fill",
+		"where": "The tip at the top of the Toolkit",
+		"original": "**Open the Finding**\nIt is a form with gaps; you can fill each gap with slips from your Tray.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:coach:send": {
+		"status": "rebuilt",
+		"title": "Next-step tip: send",
+		"where": "The tip at the top of the Toolkit",
+		"original": "**Send the Finding Up to the Registrar**\nThe Registrar will check your Finding and confirm (or deny) your conclusions.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:coach:finish": {
+		"status": "rebuilt",
+		"title": "Next-step tip: finish",
+		"where": "The tip at the top of the Toolkit",
+		"original": "",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:coach:registry": {
+		"status": "rebuilt",
+		"title": "Next-step tip: registry",
+		"where": "The tip at the top of the Toolkit",
+		"original": "**Open the Registry and Search the Card Index**\nFinding I is countersigned and new documents are in your Intray. From here on, much of the information you require has to be fetched.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:labels:Registry": {
+		"status": "rebuilt",
+		"title": "The Registry",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "The Card Index\nSearch for\nSearch\nTry the plainest form: one surname, one place, the name of a thing.\nUnreconciled Cards\nClick a card to add its document to your Intray.\nthis search\nWithdrawn to the Registrar's strongroom\nRequisition Slip\nParticulars may be left blank if necessary.\nRecord Class\nName or Alias\nany\nLocation\nDate\nSend the Slip Down\nReleased\nAlready Issued\nBe More Exact\nNothing held\nReturned\nYour slip\nThe index does have entries like it:",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:labels:Board": {
+		"status": "rebuilt",
+		"title": "The Board",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Tidy the Cards\nCancel\nEmpty\nEstablished\nDocument\nThe Registry will release no file on this subject.\nThat card…\nis the same person as this one\nDeclare Connection\nSeparate\nStrings\nNone tied\nConfirmed\nSever Connection",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:labels:Compare": {
+		"status": "rebuilt",
+		"title": "Compare",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Plain Lettering\nPinned for Comparison\nSelect a document…\nThis is the same document as on the Desk. Open a different one from your Filing Cabinet to compare the two.\nPoints in Common\nKeep in Notebook\nEmpty\nYour conclusions",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:labels:Notebook": {
+		"status": "rebuilt",
+		"title": "The Notebook",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "Inventory of Aliases\nEmpty\n(confirmed by the Registrar)\nthe same as…\nNotes\nFinish This Note\nYour own note\nStrike Out\na note of your own",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:labels:Concordance": {
+		"status": "rebuilt",
+		"title": "The concordance rule",
+		"where": "Buttons, headings, placeholders and short messages on this screen. One to a line: keep the lines in order.",
+		"original": "The Concordance Rule\nUse the Rule to align dates you believe are contemporaneous.\nThe Almanac\nOnce the Rule is set, pencil in a reading you trust. Dates the Registrar has confirmed are written in ink. Click a square to set the rule to that day.\naligns with\nPencilled.\nRub Out\nPencil This into the Almanac\nPencil in:\nChoose at least one strip to pencil in.\nFounders",
+		"note": "There should be a way for a player to pencil in concordance guesses that aren't total dates (e.g. they may know that something happened on a Kilnday, and be able to work out all the Kilndays, but not *which* Kilnday)",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:templates:rule": {
+		"status": "rebuilt",
+		"title": "The concordance rule",
+		"where": "Messages, counts and tooltips with values filled in as they are shown. One to a line, in order. Keep each {slot} exactly as written.",
+		"original": "{strip}. Drag or use the arrow keys\nSlide {strip} backwards\nSlide {strip} forwards\nAs currently set:\nInked into the Almanac, as per the Rule.\nInked into the Almanac as {entry}, but the Rule does not agree.\n(over your earlier entry, {entry})\n (ink)\n (your pencil)",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:templates:board": {
+		"status": "rebuilt",
+		"title": "The Board",
+		"where": "Messages, counts and tooltips with values filled in as they are shown. One to a line, in order. Keep each {slot} exactly as written.",
+		"original": "the unnamed card ({caption})\n{n} of {total} persons established.\n{n} of {total} connections confirmed.\nConnecting from\nOn the other card, choose how the two are connected.\n{relation} this one\nThe Registry establishes {names}. Added to your Intray: {titles}.\n Added from the cross-index: {titles}.\nThe Registry confirms {n} of your strings.",
+		"note": "- Where does \"the unnamed card ({caption})\" appear?",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:templates:registry": {
+		"status": "rebuilt",
+		"title": "The Registry",
+		"where": "Messages, counts and tooltips with values filled in as they are shown. One to a line, in order. Keep each {slot} exactly as written.",
+		"original": "You already have this one. \"{title}\" is open on the Desk.\nReleased. \"{title}\" is open on the Desk.\nThis could indicate {n} records and it is not the Registry's job to choose between them.\nthe date {date}\nNo {kind} is filed under {details}.\nEach detail is good on its own, but not in this combination.\nYou must specify at least one detail besides the class.\nNothing is filed under \"{word}\".\nFiled under \"{word}\": {n} added to the cards below.\nYou already have the record for \"{word}\".\nThe {n} terms you have previously looked up\nNothing found\nFound {n}\nCard index, \"{word}\": added {titles}.\nRequisition honoured: {title}.\n{asking}",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:templates:compare": {
+		"status": "rebuilt",
+		"title": "Compare",
+		"where": "Messages, counts and tooltips with values filled in as they are shown. One to a line, in order. Keep each {slot} exactly as written.",
+		"original": "Compared with \"{title}\": {remark}\nComparison copied to your notebook.",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:terms:strips": {
+		"status": "rebuilt",
+		"title": "Strips of the concordance rule",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "Weekdays\nDates\nDates (Old Reckoning)\nDays (Counter-Revolutionary)",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:terms:recordClasses": {
+		"status": "rebuilt",
+		"title": "Classes of record",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "Watch Return\nExamination\nOpened Post\nSeizure List",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"ui:terms:strings": {
+		"status": "rebuilt",
+		"title": "Kinds of string on the Board",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "is parent of/is child of\nis sibling of\nis grandparent of/is grandchild of\nis uncle or aunt of/is nephew or niece of\nis cousin of\nbetrothed to\npreviously betrothed to\nmarried to\npreviously married to\nemploys/employed by\nsupplies/supplied by\nlodges with\nshields/shielded by\ninforms on/informed on by\ncarries for/carried for by",
+		"note": "other kin relationships not represented here should have their own types, with appropriate bidirectional labels",
+		"updated": "2026-11-29T21:04:47.403Z"
+	},
+	"return:incomplete": {
+		"status": "rebuilt",
+		"title": "Return: incomplete",
+		"where": "Red pencil under a section sent up and not yet right",
+		"original": "Returned unprocessed. Kindly do not make demands of my time until you have more significant progress to report.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"return:near": {
+		"status": "rebuilt",
+		"title": "Return: near",
+		"where": "Red pencil under a section sent up and not yet right",
+		"original": "In the other particulars, one or two points seem founded on shaky logic.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"return:far": {
+		"status": "rebuilt",
+		"title": "Return: far",
+		"where": "Red pencil under a section sent up and not yet right",
+		"original": "As for the other particulars, this seems a fantastical concoction of the most base assumptions.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"return:unfilled": {
+		"status": "rebuilt",
+		"title": "Return: unfilled",
+		"where": "Red pencil under a section sent up and not yet right",
+		"original": "You have given me nothing else to consider thus far.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"section:s1": {
+		"status": "rebuilt",
+		"title": "Section I. The Instrument",
+		"where": "The form, with ____ for each gap",
+		"original": "The Instrument\n\nThe papers styled \"The Unlit Lamp\" are signed \"____\", an obvious alias. The sample we are aware of (taken on ____, upon ____, from the stall of ____, ____) claims to be the seventh edition. It is printed upon ____ paper, which is not publicly available for purchase.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"manner:0": {
+		"status": "rebuilt",
+		"title": "Mr Tibbs's manner 1",
+		"where": "Help, above the hints",
+		"original": "Mr Tibbs looks up from his own file and bears, for the moment, a kind look in his tired eyes.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"manner:1": {
+		"status": "rebuilt",
+		"title": "Mr Tibbs's manner 2",
+		"where": "Help, above the hints",
+		"original": "Mr Tibbs issues a whistling sigh through his admirable nose.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"manner:2": {
+		"status": "rebuilt",
+		"title": "Mr Tibbs's manner 3",
+		"where": "Help, above the hints",
+		"original": "Mr Tibbs puts down his pen with precise ceremony.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"manner:3": {
+		"status": "rebuilt",
+		"title": "Mr Tibbs's manner 4",
+		"where": "Help, above the hints",
+		"original": "Mr Tibbs observes that, in his day, clerks read the papers.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"manner:4": {
+		"status": "rebuilt",
+		"title": "Mr Tibbs's manner 5",
+		"where": "Help, above the hints",
+		"original": "Mr Tibbs says nothing for a significant while before asking what you require.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"manner:5": {
+		"status": "accepted",
+		"title": "Mr Tibbs's manner 6",
+		"where": "Help, above the hints",
+		"original": "Mr Tibbs has begun keeping a tally on his blotter. It is not a short tally.",
+		"updated": "2026-11-29T22:00:37.776Z"
+	},
+	"paper:minute": {
+		"status": "rebuilt",
+		"title": "Registrar's minute",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters, who are frightened by the things they have read, to this Department.\n\nMr Hask requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n!r O.P.",
+		"note": "[1] if we already have an established legal document/mechanism named in our worldbuilding, it should be inserted here. If not, work with me to name one.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"light:minute": {
+		"status": "rebuilt",
+		"title": "Registrar's minute: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typewritten on an apparently flawless machine. Initialled in red pencil.",
+		"updated": "2026-11-29T22:47:27.427Z"
+	},
+	"paper:measures-act-summary": {
+		"status": "rebuilt",
+		"title": "Measures and Days (Rationalisation) Act, RY 2",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# MEASURES AND DAYS (RATIONALISATION) ACT, RY 2\n\n## ON THE RATIONALISATION OF MEASURES\n\nAll weights, lengths and volumes used in trade to be reckoned henceforth in tens, according to the Schedule.\n\nThe pound, the yard and the pint to be retained in name and redefined in quantity.\n\nEvery scale, rod and vessel in public use to be surrendered for stamping within the year. An unstamped measure to have no standing in any bargain.\n\nThe coinage and the hours of the day to be excepted from this Act, pending the report of a Commission.\n\n## ON THE RATIONALISATION OF TIME\n\nOne week to be defined henceforth as a ten day period.\n\nEach month to now be constrained to an exact 30 days.\n\nA calendar year to consist of twelve months and conclude with the five Founders' Days.\n\n### ON THE TRANSITION TO RATIONAL TIME\n\nEvery public paper is to be dated by the Republican calendar. A paper that reaches any Department of the Republic dated otherwise is converted before it is filed, and its old date is marked OR.\n\nTo aid transition to modern thought, the old calendar is still permitted within private contexts for a temporary <!never-specified> period. <!though its use by government representatives is considered grounds for concern>\n\n### ON ADHERENCE TO RATIONAL TIME\n\nFine for an officer who dates a public paper by the old calendar: one shilling per infraction.\n\nFine for a printer who issues an almanac of the old calendar without the Republican calendar set beside it: five shillings, and the forme.\n\nFine for a trader found in possession of an unstamped measure: the measure, and its value again.\n\nFor the keeping of the seventh day as a day of rest in any public office: the day's pay of every person so resting.\n\nFor the ringing of a bell to mark a day of the old week: referred to the Diocese.",
+		"updated": "2026-11-29T23:00:10.814Z"
+	},
+	"light:measures-act-summary": {
+		"status": "rebuilt",
+		"title": "Index card: the Measures and Days (Rationalisation) Act: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw.",
+		"updated": "2026-11-29T22:47:27.428Z"
+	},
+	"paper:names-act-summary": {
+		"status": "rebuilt",
+		"title": "Names Act, RY 2",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# NAMES ACT, RY 4\n\n## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION\n\nA name of two parts joined to be held a name of the late Court.\n\nEvery house bearing such a name to be standardised to one part, and the standardisation to be entered in the Registry of Names.\n\nThe part retained to be chosen by the head of the house within thirty days of notice.\n\nIn default of choice, the registering officer to choose. <!generally chooses the shorter>\n\n## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED\n\nA person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. <!dangerous, because it invites obvious questions>\n\nA part so taken to pass to the children of that person and to no other member of the house.\n\n## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS\n\nFor the use of a struck part upon any paper: five shillings, and the paper.\n\nFor the engraving, painting or embroidering of a struck part upon any object: the object.\n\nFor the use of a struck part in speech: no penalty under this Act. <!officially>\n\n!p Old names standardised to date: 63\n!p New names resulting: 97\n!p Outstanding standardisations: 81",
+		"updated": "2026-11-29T23:38:38.173Z"
+	},
+	"light:names-act-summary": {
+		"status": "rebuilt",
+		"title": "Names Act, RY 2: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-11-29T23:38:38.174Z"
+	},
+	"paper:card-oath": {
+		"status": "rebuilt",
+		"title": "Oath to the Republic, RY 1",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# OATH TO THE REPUBLIC, RY 1\n\n## ON THE FORM OF THE OATH\n\n\"I hold to this Republic and to no other entity. I foreswear the shackles of counter-revolutionary thought<!undefined>, inequality of status<!loosely defined> and false veneration of outdated concepts.<!defined however it needed>\"\n\nThe Oath to be taken standing, bareheaded and aloud, before two witnesses who have themselves taken it.\n\n## ON THOSE REQUIRED TO SWEAR <!everyone>\n\nEvery person holding a public post.\n\nEvery person holding a licence to trade.\n\nEvery person holding a pulpit.\n\nEvery person in the employ of any of these, where that person handles paper, money or keys.\n\n### ON REFUSAL\n\nA person declining the Oath to be removed from post, trade or pulpit, without pension.\n\nA person so removed not to be employed <!at all> by any person who has sworn. <!exclusions observed for the printing trade, there being too few compositors>\n\n!p Declined despite official action: 210,235. Files available via requisition.\n!p Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.",
+		"updated": "2026-11-29T23:38:38.174Z"
+	},
+	"light:card-oath": {
+		"status": "rebuilt",
+		"title": "Oath to the Republic, RY 1: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-11-29T23:38:38.174Z"
+	},
+	"paper:card-constitution": {
+		"status": "rebuilt",
+		"title": "Index card: the Constitution of Year One",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# Registry Card: CONSTITUTION OF THE NEW ERA <!RY 1>\n\n## Articles\n\nOriginally Drafted: 77\n\nRepealed: none\n\nSuspended: none\n\nCurrently In Force: <~77> <!~79> <!83>\n\n## Copies\n\nHeld: 1 <!strongroom>\n\nManner of Access: It may be consulted on-premises <!chaperoned> upon submission of a Requisition Slip signed by the Registrar\n\nRestricted Uses: copying, reading aloud\n\n### Log of Access\n\nRequisitions Approved: 9 <!last approval dated RY 24>\n\n!p Printed copies recalled upon accession of the Emergency Authority\n\n!p 8,214 returned of 9,000 known print copies\n\n!p official commentary in sporadic circulation, latest 300-page edition recalled RY 30",
+		"updated": "2026-11-30T00:04:43.218Z"
+	},
+	"light:card-constitution": {
+		"status": "accepted",
+		"title": "Index card: the Constitution of Year One: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw.",
+		"updated": "2026-11-30T00:02:50.063Z"
+	},
+	"paper:card-instrument": {
+		"status": "rebuilt",
+		"title": "Index card: the Emergency Instrument",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# Registry Card: EMERGENCY INSTRUMENT\n\nThe instrument by which the Emergency Authority holds its powers while the war lasts.\n\nCanonical Form: manuscript, on vellum\n\nHeld by: the Emergency Council. This Department holds the cover. <!sent down for filing in error, as yet unnoticed>\n\nCopies: none.\n\nClauses: unspecified\n\nTerm: unspecified\n\n!p Persons permitted to read it: seven",
+		"updated": "2026-11-30T00:04:43.218Z"
+	},
+	"light:card-instrument": {
+		"status": "accepted",
+		"title": "Index card: the Emergency Instrument: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw.",
+		"updated": "2026-11-29T23:48:38.730Z"
+	},
+	"paper:card-authority": {
+		"status": "rebuilt",
+		"title": "Index card: the Emergency Authority",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# Registry Card: EMERGENCY AUTHORITY\n\nConstituted Under: Emergency Instrument\n\nActs Through: Emergency Council\n\nMembers: 7 <!names not registered>\n\nCorrespondence Address: none <!papers for the Authority to be left with the Under-Secretary>\n\nSee also: Prayer for the Emergency Authority",
+		"updated": "2026-11-30T00:04:43.218Z"
+	},
+	"light:card-authority": {
+		"status": "accepted",
+		"title": "Index card: the Emergency Authority: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. One line added in pencil.",
+		"updated": "2026-11-29T23:51:52.379Z"
+	},
+	"paper:form-of-prayer": {
+		"status": "rebuilt",
+		"title": "A Form of Prayer for the Emergency Authority",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# A Form of Prayer for the Emergency Authority\n\n## Diocese of Ossmary.\n\n**To be said at evensong in all churches and chapels of the Diocese, after the third collect**\n\nThat it may please thee to keep the Authority in its watch; to confound those who would blur its focus; and to grant it term according to thy will, who alone knowest the end of all things.\n\nBy order of the Bishop.\n\n!p annual tally required of compliant places of worship (to retain tax exemptions)",
+		"updated": "2026-11-30T03:32:08.359Z"
+	},
+	"light:form-of-prayer": {
+		"status": "accepted",
+		"title": "A Form of Prayer for the Emergency Authority: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Printed, one leaf. Annotated in pencil.",
+		"updated": "2026-11-30T03:31:37.921Z"
+	},
+	"paper:tibbs-note": {
+		"status": "rebuilt",
+		"title": "A word from the next desk",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "{given},\n\nAs this is your first file, allow me to impart a little friendly advice. I trust it shall not need repeating.\n\nNotice the names, places, posts and things in a document as you read. Mark each onto a slip, and place it into your tray. Use those slips to fill out forms.\n\nWhat something is written on, and with what, is the only evidence that never lies; remember this, it will come in useful.\n\nIf you are stuck, ask me. I will share my modest experience with you, though I must remind you I have my own tasks to be getting on with.\n\nI am also to remind all newcomers that stove coal is rationed by the scuttle and not by the heart.\n\n~ D. Tibbs, Senior Clerk",
+		"updated": "2026-11-30T03:43:52.438Z"
+	},
+	"light:tibbs-note": {
+		"status": "rebuilt",
+		"title": "A word from the next desk: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Handwritten on the back of a coal requisition (refused).",
+		"updated": "2026-11-30T03:43:52.440Z"
+	},
+	"paper:receipt": {
+		"status": "rebuilt",
+		"title": "Your receipt for the file",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "# Receipt of file\n\n21 Tallow, RY 31\n\nTo the Registrar,\n\nI have the honour to acknowledge the Lamp file, comprising:\n\n- one (1) printed pamphlet\n- one (1) constable's report\n- one (1) reference upward\n- one (1) almanac sheet\n\nI have signed for the same.\n\nI note for the record that I have no connexion with any party named in these documents, so far as they are yet known to me.\n\n~ {given} Sault, Examining Clerk",
+		"updated": "2026-11-30T03:55:16.172Z"
+	},
+	"light:receipt": {
+		"status": "accepted",
+		"title": "Your receipt for the file: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typewritten on a Department-pattern machine. The a strikes high; the w prints faint. Paper: Department copy-flimsy.",
+		"updated": "2026-11-30T03:54:38.479Z"
+	},
+	"paper:lamp7": {
+		"status": "rebuilt",
+		"title": "Unlit Lamp, Number Seven",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "# THE UNLIT LAMP #7\n\n**Free to all citizens.**\n\nCitizens: you were promised a Republic and handed a Duration.\n\nThirty-one years ago our mothers pulled a king out of his carriage on Bleed Bridge. His crime? We all know the answer: ruling without limit of time. Ask yourself what limit of time is set upon the Emergency Authority. Meanwhile, the Republic's sanctioned gazette distracts you with minor fluctuations in the price of tallow.\n\nThe bureaucrats tell us the lamps of the Republic are turned down only for as long as the war lasts. I have read the Emergency Instrument; it contains no clause by which the lamps are turned up again.\n\nA power with no term is a crown. It does not need the hat.\n\nI do not write for the old Court; let the pensioners of Canon Sump keep their miniatures and dribble into their beer for the old days. I write for the Constitution of Year One, which is still the law, and which no one has repealed because no one has needed to! Why repeal a law that cannot be read aloud?\n\nI am tired of the dark; are you?\n\n#8 will follow when the bells allow.\n\n~ WICK\n\n**Burn after reading or, if you have no coal, give to someone who can.**",
+		"updated": "2026-11-30T04:22:40.980Z"
+	},
+	"light:lamp7": {
+		"status": "rebuilt",
+		"title": "Unlit Lamp, Number Seven: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Printed on one side of a single sheet, since folded in four. Paper: Canon laid, with a bell in the watermark. Type: an old fount, much worn. The capital R is nicked at the foot wherever it occurs.",
+		"note": "What does \"fount\" mean in this context?",
+		"updated": "2026-11-30T04:22:40.982Z"
+	},
+	"paper:concordance": {
+		"status": "rebuilt",
+		"title": "A Concordance of the Days",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "# A CONCORDANCE OF THE DAYS\n## for the Thirty-first Year of the Republic.\n\n**One farthing.**\n\nThe Republican year has twelve months of thirty days, each of three ten-day weeks, and a final period of five Founders' Days.\n\nThe months are named after our land and our labours. They are Kindling, Rime, Thaw, Sowing, Fleece, Hay, Sheaf, Must, Tallow, Smoke, Slaughter & Dark.\n\nThe days of the week commemorate the implements and remnants of labour: Lampday, Inkday, Loomday, Kilnday, Tallyday, Saltday, Hookday, Bellday, Ashday, Idle; and so even the youngest child can know that the 1st, 11th and 21st of any month are Lampdays, and the 10th, 20th and 30th are Idle.\n\nFor those who still keep the old reckoning, we offer this aid and hope you will join the Republic in mind rather than merely body:\nthe 1st of Must fell on Saturday the 3rd of September, OR 1899;\nthe 1st of Tallow falls on Monday the 3rd of October, OR 1899;\nthe 1st of Smoke falls on Wednesday the 2nd of November, OR 1899.",
+		"updated": "2026-11-30T04:41:03.159Z"
+	},
+	"light:concordance": {
+		"status": "accepted",
+		"title": "A Concordance of the Days: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Printed on a cheap wove, with a licensed almanac-maker's name at the foot.",
+		"updated": "2026-11-30T04:40:35.826Z"
+	},
+	"paper:referral": {
+		"status": "rebuilt",
+		"title": "Reference upward from the Committee of Letters",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "# REFERENCE UPWARDS\n\n## Committee of Letters\n\n8 Tallow, RY 31\n\nThe Committee, having read the printed paper styled the Unlit Lamp #7, finds that it falls outside the approved bounds of public letters and is a matter for enquiry (not correction).\n\nThe Committee has not seen #1 to #6, and is satisfied it does not need to.\n\nThe paper is referred to the Department of Continuance.\n\nSigned for the Committee by the member sitting:\n\n~g C. Thackaberry, Dean of Law",
+		"updated": "2026-11-30T04:41:03.160Z"
+	},
+	"light:referral": {
+		"status": "accepted",
+		"title": "Reference upward from the Committee of Letters: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typewritten on a machine of another pattern than the Department's. Signed in green ink, in a fine old round hand.",
+		"updated": "2026-11-30T04:35:10.243Z"
+	},
+	"paper:lanyard": {
+		"status": "rebuilt",
+		"title": "Constable Lanyard's report",
+		"where": "Paper, filed under \"The Lamp file\"",
+		"original": "# Report of Constable H. Lanyard\n## Bridge Watch\n\nFriday the 7th of October, 1899\n\nAt about a quarter past four, being on my beat upon Bleed Bridge, I had occasion to lift the almanac sheets on the stall of Phineas Loake, bookseller, it coming on to rain and him not by, and found under them eleven copies of a printed paper called the Unlit Lamp, the seventh of that name.\n\nLoake on returning said they were left with him and he could not say by who. I said that was a great many to be left. He said people leave things on bridges. I took him in charge and the papers with him.\n\nI have drawn him on the sheet as is required. He has the one eye.\n\nAs I have stated before, I date this by the calendar I was taught and the Department may make of it what it likes.\n\n~ H. Lanyard, Constable of the Bridge Watch",
+		"updated": "2026-11-30T04:48:57.815Z"
+	},
+	"light:lanyard": {
+		"status": "accepted",
+		"title": "Constable Lanyard's report: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Handwritten in pencil, a heavy fist. Paper: Watch issue, blue-lined. Dated by the old reckoning.",
+		"updated": "2026-11-30T04:48:34.476Z"
+	},
+	"paper:card-lamp": {
+		"status": "rebuilt",
+		"title": "Unlit Lamp",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: UNLIT LAMP, THE\n\nDescription: printed paper, one sheet, distributed without charge\n\nImprint: none\n\nSigned: WICK\n\n## Numbers\n\nHeld: #7 <!with the Lamp file, at present out to a clerk>\n\nNot Held: #1, #2, #3, #4, #5, #6\n\nReported: #3, #5\n\nReferred By: Committee of Letters <!has declined to see the earlier numbers>\n\n!p #3 reported by a constable of the Watch; admitted to reading it twice\n\n!p #5 reported by a ratepayer; wished to know when #6 was due",
+		"updated": "2026-11-30T13:31:52.444Z"
+	},
+	"light:card-lamp": {
+		"status": "accepted",
+		"title": "Unlit Lamp: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-11-30T13:22:15.456Z"
+	},
+	"paper:card-court": {
+		"status": "rebuilt",
+		"title": "Pensioners of the Old Court",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: OLD COURT, PENSIONERS OF\n\nEligibility: held place under the late King; took the Oath\n\nPensioned: RY 1, at half\n\nLiving: 61\n\nResident at Canon Sump: 58 <!kept in one quarter, to be counted>\n\nPayment: quarterly, in person <!home visits for infirm><!department summons for recalcitrants>\n\nNames: standardised under the Names Act <!both halves in use at table>",
+		"updated": "2026-11-30T13:31:52.445Z"
+	},
+	"light:card-court": {
+		"status": "accepted",
+		"title": "Pensioners of the Old Court: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-11-30T13:30:41.103Z"
+	},
+	"paper:allocation": {
+		"status": "rebuilt",
+		"title": "Diocesan stationery allocation",
+		"where": "Paper, filed under \"Registers and lists\"",
+		"original": "# Allocation of Bell-Marked Canon Laid for the Michaelmas Quarter, 1899\n## Diocese of Ossmary. Stationery Office\n\nIn accordance with the Injunction Touching the Paper of the Diocese, 1797, this paper continues to be made for the Diocese alone, and is issued to parishes for hymn sheets and notices, by the ream, upon the signature of the incumbent or his curate. It is not for sale to laity; Crown wove may be had of any stationer.\n\nTo the Cathedral of St Osmar, Canon Sump, 20 reams. Congregation 900.\n\nTo St Brannoc by the Retorts, 4 reams. Congregation 310.\n\nTo St Audrey, Scrivel Hook, 3 reams. Congregation 260.\n\nTo St Vane's chapel, in the Liberty, 6 reams. Congregation 40.\n\nDrawn for St Vane's by the curate, Fr A. Penhallow, on behalf of the incumbent, Fr L. Eade.",
+		"note": "[1] an ecclesiastical edict from before the revolution\n[2] create a fictional incumbent and all relevant records; the joke about 90 and asleep can appear there",
+		"updated": "2026-11-30T15:43:13.671Z"
+	},
+	"light:allocation": {
+		"status": "rebuilt",
+		"title": "Diocesan stationery allocation: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Handwritten in a trained round hand, black ink. Paper: Canon laid, bell mark. Dated by the Ecclesiastical calendar.",
+		"note": "The ecclesiastical calendar can be an extra layer to the calendar puzzle, relevant in a later finding, and accompanied by new concordance tools",
+		"updated": "2026-11-30T15:43:13.671Z"
+	},
+	"paper:faculty-lists": {
+		"status": "corrected",
+		"title": "Faculty of Law: teaching officers returned",
+		"where": "Paper, filed under \"Registers and lists\"",
+		"original": "# Faculty of Law: Teaching Officers Returned, RY 22 to RY 31\n## Registry, Department of Continuance\n\nCompiled from the returns made each Kindling by the Quillet. The first and the last are entered in full; between them, a return is entered only where it differs from the one before.\n\n### RY 22\n\nTHACKABERRY, C., Professor, Dean of Law.\nTOLLADAY, H., Professor of Canon Law.\nVARLEY, J., Mr, Lecturer in Civil Law.\nVETCH, J., Mr, Reader in Conveyances.\nLectureship in Jurisprudence: vacant.\n\n### RY 23\n\nEntered: AMBROSE, H., Dr, Lecturer in Jurisprudence.\n\n### RY 24\n\nNo change.\n\n### RY 25\n\nNot returned: VARLEY, J.\nLectureship in Civil Law: vacant.\n\n### RY 26 to RY 30\n\nNo change.\n\n### RY 31\n\nTHACKABERRY, C., Professor, Dean of Law.\nTOLLADAY, H., Professor of Canon Law.\nAMBROSE, H., Dr, Lecturer in Jurisprudence.\nVETCH, J., Mr, Reader in Conveyances.\nLectureship in Civil Law: vacant.\n\n!p In the University's own copies for RY 22 to RY 24 Varley's name is not struck through. It is cut out, and the hole has been neatly backed with paper.",
+		"text": "# Faculty of Law: Teaching Officers Returned, RY 22 to RY 31\n## Registry, Department of Continuance\n\nCompiled from the returns made each Kindling by the Quillet. The first and the last are entered in full; between them, a return is entered only where it differs from the one before.\n\n### RY 22\n\nTHACKABERRY, C., Professor, Dean of Law.\nTOLLADAY, H., Professor of Canon Law.\nVARLEY, J., Mr, Lecturer in Civil Law.\nVETCH, J., Mr, Reader in Conveyances.\nLectureship in Jurisprudence: vacant.\n\n### RY 23\n\nEntered: AMBROSE, H., Dr, Lecturer in Jurisprudence.\n\n### RY 24\n\nNo change.\n\n### RY 25\n\nNot returned: VARLEY, J.\nLectureship in Civil Law: vacant.\n\n### RY 26\n\nNo change.\n\n### RY 27\n\nNo change.\n\n### RY 28\n\nNo change.\n\n### RY 29\n\nNo change.\n\n### RY 30\n\nNo change.\n\n### RY 31\n\nNo change\n\n!p In the University's own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.",
+		"updated": "2026-11-30T22:27:12.737Z"
+	},
+	"light:faculty-lists": {
+		"status": "accepted",
+		"title": "Faculty of Law: teaching officers returned: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-11-30T22:27:20.354Z"
+	}
+}

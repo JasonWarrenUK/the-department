@@ -1,0 +1,33 @@
+{
+	"$schema": "clod-theme/target@1",
+	"family": "lye",
+	"target": "html",
+	"extends": "lye.json",
+	"rationale": {
+		"mapping_notes": "Palette, type and shape are copied from the core by scripts/emit-theme.ts. The only addition is 'hands': six handwriting stacks for in-game documents, each a different writer's hand, loaded from Google Fonts with a system cursive fallback. 'foreign-machine' is a second typewriter face, for papers typed outside the Department."
+	},
+	"html": {
+		"hands": {
+			"upright": "'La Belle Aurore', 'Bradley Hand', cursive",
+			"court": "'Pinyon Script', 'Snell Roundhand', cursive",
+			"rough": "'Homemade Apple', 'Bradley Hand', cursive",
+			"scrawl": "'Reenie Beanie', 'Bradley Hand', cursive",
+			"neat": "'Caveat', 'Bradley Hand', cursive",
+			"block": "'Patrick Hand SC', 'Bradley Hand', cursive",
+			"foreign-machine": "'Special Elite', 'Courier Prime', ui-monospace, monospace"
+		},
+		"google_fonts": [
+			"IM+Fell+English:ital@0;1",
+			"Spectral:ital,wght@0,400;0,600;1,400",
+			"Courier+Prime:wght@400;700",
+			"La+Belle+Aurore",
+			"Pinyon+Script",
+			"Homemade+Apple",
+			"Reenie+Beanie",
+			"Caveat:wght@500",
+			"Patrick+Hand+SC",
+			"Special+Elite"
+		],
+		"theme_switch": "data-theme attribute on :root plus prefers-color-scheme fallback"
+	}
+}

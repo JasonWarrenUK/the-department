@@ -1,0 +1,390 @@
+{
+	"about": "Who wrote each document and each annotation on it, so that a joke, an aside or a turn of phrase can be checked against the person or body who would have had to write it. Not shown in the game. `byPrefix` covers documents built in runs; an entry under `documents` takes precedence.",
+	"authors": {
+		"pell": {
+			"who": "Octavia Pell, Registrar",
+			"wit": "None of her own making. Contempt and amusement are carried by elaborate courtesy at length; never an epigram. Her red pencil is signed O.P."
+		},
+		"tibbs": {
+			"who": "Dunmow Tibbs, Senior Clerk",
+			"wit": "Modest and put-upon. Jokes only against his own circumstances (coal, workload). A maxim is allowed."
+		},
+		"clerk": {
+			"who": "The player's clerk, Sault",
+			"wit": "None. Exact and formal; spells `shew` and `connexion`."
+		},
+		"ambrose": {
+			"who": "Dr Hesper Ambrose, writing as Wick, W. or H.A.",
+			"wit": "Combative and scornful in print: questions, exclamations, one aphorism at most. Quieter and wry in private letters and marginal comments."
+		},
+		"lanyard": {
+			"who": "Constable Hob Lanyard, Bridge Watch",
+			"wit": "Deadpan and stubborn. Reports what was said; any humour is in the plain record of an exchange and in his refusal of the new calendar."
+		},
+		"almanac-maker": {
+			"who": "A licensed almanac-maker",
+			"wit": "None. Sells the Republic's line and admonishes the reader."
+		},
+		"committee": {
+			"who": "Committee of Letters, speaking as itself",
+			"wit": "Dry institutional understatement. Gives a justification, never a feeling."
+		},
+		"thackaberry": {
+			"who": "Prof. Cornelius Thackaberry, Dean of Law, also Uncle",
+			"wit": "Urbane old-Court drollery, at his own and the Committee's expense. Ampersands, Latin dates, `the Duration`."
+		},
+		"hask": {
+			"who": "Barnaby Hask, Examiner",
+			"wit": "None intended. Curt, suspicious, certain. What reads as funny is his conviction. His notes are signed H., in purple copying-pencil."
+		},
+		"examinee": {
+			"who": "A person under examination, taken down verbatim by Hask",
+			"wit": "Each answers in their own character: Loake evasive, Crake blunt, Nell pert, Marl proud, Fenn sardonic, Thrupp flat."
+		},
+		"gribble": {
+			"who": "Amos Gribble, watcher, Post 4",
+			"wit": "Grumbles, chiefly about the weather and the loft. Unintended."
+		},
+		"scrape": {
+			"who": "Ottoline Scrape, watcher, Post 7",
+			"wit": "Exact and dry. One level observation at most (the pigeons, the bell)."
+		},
+		"door-porter": {
+			"who": "The porter of the side door, Chancery Row",
+			"wit": "Terse entries with an opinion slipped in (`he says`, `which is to be looked into`)."
+		},
+		"housekeeper": {
+			"who": "The housekeeper of Mantle Court",
+			"wit": "Nosy and plain. Records what she disapproves of."
+		},
+		"penhallow": {
+			"who": "Fr Aldous Penhallow, also the Verger",
+			"wit": "Grave, with an edge. Says hard things about the Church plainly."
+		},
+		"quode": {
+			"who": "Silas Quode, Porter of the Quillet, also LINNET",
+			"wit": "None intended. Literal, thorough, in capitals. Funny only by exactness."
+		},
+		"thrupp": {
+			"who": "Abigail Thrupp, lodging-house keeper",
+			"wit": "Flat and unsentimental (`not out, as ever`)."
+		},
+		"landlord": {
+			"who": "The landlord of the Ram and Retort",
+			"wit": "Resentful of the Department; contradicts his customers in the record."
+		},
+		"diocese-stationery": {
+			"who": "Diocesan Stationery Office",
+			"wit": "None. A clerk allocating paper does not joke on the allocation."
+		},
+		"diocese-list": {
+			"who": "The compiler of the Diocesan clergy list",
+			"wit": "Records the Bishop's displeasure and the clergy's failings drily and as fact (`does not forget the other prayers`, `did not have him woken`)."
+		},
+		"church-old": {
+			"who": "The Church, before the Republic (hymns, the Injunction of 1797)",
+			"wit": "None. Older, plainer idiom."
+		},
+		"diocese-under-state": {
+			"who": "The Bishop's office, writing what the state approves",
+			"wit": "None. The state's euphemism leaks in."
+		},
+		"licensing-office": {
+			"who": "The Licensing Office",
+			"wit": "None. Descriptions of persons, flatly."
+		},
+		"discharge-officer": {
+			"who": "The officer who discharged the King's Printing Office, Year One",
+			"wit": "Reports what was said to him, including what makes the Republic look foolish (`twice, to be safe`)."
+		},
+		"university": {
+			"who": "The Quillet's own rolls and returns",
+			"wit": "None."
+		},
+		"war-office": {
+			"who": "The War Office, speaking as itself",
+			"wit": "None. Gives a justification, never a feeling."
+		},
+		"registry-form": {
+			"who": "The Registry, on its cards, forms, registers and compilations",
+			"wit": "None of its own in the typed text. Whatever is candid is in pencil."
+		},
+		"registry-pencil": {
+			"who": "The insider who annotates Registry cards and laws in pencil",
+			"wit": "Clipped and candid: an aside on the gap between text and practice, or a glimpse of how compliance is secured. Never gossip about a person."
+		},
+		"department-files": {
+			"who": "The Department's file-keepers: personal files, standing instructions, the Establishment book, rolls, the cross-index",
+			"wit": "Dry and epigrammatic at the subject's expense; an institution amused by what it knows."
+		},
+		"watch-serjeant": {
+			"who": "A serjeant of the Bridge Watch",
+			"wit": "Fond of his constable, and it shows through the form."
+		},
+		"mender": {
+			"who": "The mender of writing machines, formerly in a Court household",
+			"wit": "Gentle and observant. Records what officers said to him; given names only."
+		},
+		"republic-law": {
+			"who": "The Republic, in the text of its laws",
+			"wit": "None. Drafted straight, managerial and self-flattering."
+		},
+		"bishop-office": {
+			"who": "The Bishop, to his own clergy (Paschal Letters, the Kalendar, the Paschal Canon)",
+			"wit": "None. Plain older idiom, in provisions and declarations."
+		}
+	},
+	"documents": {
+		"minute": {
+			"body": "pell",
+			"red": "pell"
+		},
+		"tibbs-note": {
+			"body": "tibbs"
+		},
+		"receipt": {
+			"body": "clerk"
+		},
+		"lamp7": {
+			"body": "ambrose"
+		},
+		"lanyard": {
+			"body": "lanyard"
+		},
+		"concordance": {
+			"body": "almanac-maker"
+		},
+		"referral": {
+			"body": "committee"
+		},
+		"hask-schedule": {
+			"body": "hask",
+			"correction": "hask"
+		},
+		"post4-faces": {
+			"body": "gribble"
+		},
+		"post7-faces": {
+			"body": "scrape"
+		},
+		"hask-memo": {
+			"body": "hask",
+			"red": "pell"
+		},
+		"signing-out": {
+			"body": "door-porter"
+		},
+		"latch-book": {
+			"body": "housekeeper"
+		},
+		"gribble-statement": {
+			"body": "gribble"
+		},
+		"unsigned-note": {
+			"body": "tibbs"
+		},
+		"watch-4-14": {
+			"body": "gribble",
+			"violet": "hask"
+		},
+		"watch-4-12": {
+			"body": "gribble"
+		},
+		"watch-7-14": {
+			"body": "scrape"
+		},
+		"exam-loake": {
+			"body": "examinee",
+			"violet": "hask"
+		},
+		"exam-crake": {
+			"body": "examinee"
+		},
+		"exam-nell": {
+			"body": "examinee",
+			"violet": "hask"
+		},
+		"exam-marl": {
+			"body": "examinee"
+		},
+		"exam-fenn": {
+			"body": "examinee"
+		},
+		"exam-thrupp": {
+			"body": "examinee"
+		},
+		"seized-yard": {
+			"body": "hask"
+		},
+		"fair-copy": {
+			"body": "ambrose"
+		},
+		"seized-crypt": {
+			"body": "hask"
+		},
+		"seized-thrupps": {
+			"body": "hask"
+		},
+		"essay": {
+			"body": "ambrose"
+		},
+		"post-wick": {
+			"body": "ambrose"
+		},
+		"post-verger": {
+			"body": "penhallow"
+		},
+		"post-uncle": {
+			"body": "thackaberry"
+		},
+		"allocation": {
+			"body": "diocese-stationery"
+		},
+		"paper-injunction": {
+			"body": "church-old"
+		},
+		"clergy-list": {
+			"body": "diocese-list",
+			"pencil": "registry-pencil"
+		},
+		"hymn-sheet": {
+			"body": "church-old"
+		},
+		"licence-register": {
+			"body": "licensing-office"
+		},
+		"pension-list": {
+			"body": "discharge-officer"
+		},
+		"matriculation": {
+			"body": "university"
+		},
+		"defaulter": {
+			"body": "war-office"
+		},
+		"door-book": {
+			"body": "thrupp"
+		},
+		"faculty-lists": {
+			"body": "registry-form",
+			"pencil": "registry-pencil"
+		},
+		"committee-minute": {
+			"body": "thackaberry"
+		},
+		"garrick-file": {
+			"body": "hask"
+		},
+		"lodge-book": {
+			"body": "quode"
+		},
+		"payments": {
+			"body": "department-files"
+		},
+		"linnet-report": {
+			"body": "quode"
+		},
+		"varley-removal": {
+			"body": "department-files"
+		},
+		"denunciation": {
+			"body": "clerk"
+		},
+		"machine-register": {
+			"body": "department-files"
+		},
+		"names-register": {
+			"body": "registry-form",
+			"violet": "hask"
+		},
+		"bridge-book": {
+			"body": "lanyard"
+		},
+		"slate": {
+			"body": "landlord"
+		},
+		"staff-hask": {
+			"body": "department-files",
+			"red": "pell"
+		},
+		"staff-pell": {
+			"body": "department-files",
+			"red": "pell"
+		},
+		"staff-sault": {
+			"body": "department-files"
+		},
+		"staff-tibbs": {
+			"body": "department-files"
+		},
+		"watchers-roll": {
+			"body": "department-files"
+		},
+		"watch-conduct": {
+			"body": "watch-serjeant"
+		},
+		"circulation": {
+			"body": "department-files"
+		},
+		"names-act-summary": {
+			"body": "republic-law",
+			"pencil": "registry-pencil"
+		},
+		"measures-act-summary": {
+			"body": "republic-law",
+			"pencil": "registry-pencil"
+		},
+		"card-oath": {
+			"body": "republic-law",
+			"pencil": "registry-pencil"
+		},
+		"form-of-prayer": {
+			"body": "diocese-under-state",
+			"pencil": "registry-pencil"
+		},
+		"augurs": {
+			"body": "department-files"
+		},
+		"standing-orders": {
+			"body": "department-files"
+		},
+		"names-registry": {
+			"body": "registry-form",
+			"pencil": "registry-pencil"
+		},
+		"kalendar": {
+			"body": "bishop-office"
+		},
+		"paschal-canon": {
+			"body": "bishop-office"
+		},
+		"paschal-letter": {
+			"body": "bishop-office",
+			"pencil": "registry-pencil"
+		}
+	},
+	"byPrefix": {
+		"card-": {
+			"body": "registry-form",
+			"pencil": "registry-pencil",
+			"correction": "registry-pencil"
+		},
+		"names-": {
+			"body": "registry-form",
+			"pencil": "registry-pencil"
+		},
+		"service-": {
+			"body": "mender"
+		},
+		"issue-": {
+			"body": "registry-form"
+		},
+		"file-": {
+			"body": "department-files"
+		},
+		"cross-": {
+			"body": "department-files",
+			"pencil": "registry-pencil"
+		}
+	}
+}

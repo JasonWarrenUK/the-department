@@ -1,0 +1,298 @@
+{
+	"$schema": "clod-theme/core@1",
+	"family": "lye",
+	"version": 1,
+	"rationale": {
+		"mood": "A clerk's desk under a gas mantle: sour green-white light on ledger paper, violet copying-ink and one red pencil. Bureaucratic, close and slightly ill.",
+		"inspiration": "The greenish glow of an incandescent gas mantle, carbon-copy flimsies, aniline violet copying-pencil and the river Lye of the game's capital.",
+		"anchor_reason": "Mantle green (B8C76A) is the colour gaslight actually throws; it reads as light on the dark desk and darkens to an olive ink that holds on paper.",
+		"rule_bent": "The second accent sits a full half-turn away (violet against yellow-green) where a split-complement would be safer, because copying-ink violet is a material fact of the setting.",
+		"rejected": [
+			{
+				"palette": "brass and oxblood on walnut",
+				"why": "that is steampunk furniture; the world document asks for gas and chemistry over cogs and leather"
+			},
+			{
+				"palette": "sepia monochrome",
+				"why": "the default costume of every period document game, and it leaves the red pencil and the violet ink nothing to stand against"
+			}
+		]
+	},
+	"anchor": {
+		"name": "mantle",
+		"hex": "#B8C76A",
+		"oklch": [
+			0.79,
+			0.12,
+			115
+		]
+	},
+	"palette": {
+		"ink": {
+			"light": "#18201A",
+			"dark": "#E3EAD8",
+			"role": "primary text"
+		},
+		"ink-muted": {
+			"light": "#465244",
+			"dark": "#9CA893",
+			"role": "secondary text, captions, pencil"
+		},
+		"surface": {
+			"light": "#DDE5CC",
+			"dark": "#0E1A12",
+			"role": "desk and page background"
+		},
+		"surface-raised": {
+			"light": "#F3F7E6",
+			"dark": "#172619",
+			"role": "paper, cards, panels"
+		},
+		"line": {
+			"light": "#B9C3A6",
+			"dark": "#324034",
+			"role": "rules, borders, ledger lines"
+		},
+		"accent": {
+			"light": "#55600F",
+			"dark": "#B8C76A",
+			"role": "gaslight: actions, slips, selection"
+		},
+		"accent-ink": {
+			"light": "#FAFCE8",
+			"dark": "#181B08",
+			"role": "text placed on accent"
+		},
+		"accent-2": {
+			"light": "#5B3F8C",
+			"dark": "#B49AE0",
+			"role": "copying-ink violet: notes, glosses, second hands"
+		},
+		"ok": {
+			"light": "#2F6B3A",
+			"dark": "#7DBF86",
+			"role": "countersigned, established"
+		},
+		"warn": {
+			"light": "#855A00",
+			"dark": "#DDAA45",
+			"role": "caution, withdrawn, pending"
+		},
+		"danger": {
+			"light": "#A8321F",
+			"dark": "#E57262",
+			"role": "red pencil, returned, stamps"
+		},
+		"info": {
+			"light": "#2E63A0",
+			"dark": "#74A7DE",
+			"role": "neutral notice, blue-lined issue paper"
+		}
+	},
+	"gradient": {
+		"light": [
+			"#5E6A12",
+			"#2C6670",
+			"#5B3F8C"
+		],
+		"dark": [
+			"#B8C76A",
+			"#7CC2C4",
+			"#B49AE0"
+		]
+	},
+	"typography": {
+		"display": {
+			"family": "IM Fell English",
+			"fallback": "Georgia, serif",
+			"weight": 400
+		},
+		"body": {
+			"family": "Spectral",
+			"fallback": "Georgia, serif",
+			"weight": 400
+		},
+		"mono": {
+			"family": "Courier Prime",
+			"fallback": "ui-monospace, monospace",
+			"weight": 400
+		},
+		"scale": {
+			"base_px": 17,
+			"ratio": 1.2,
+			"line_height": 1.55
+		}
+	},
+	"shape": {
+		"radius_px": {
+			"sm": 2,
+			"md": 3,
+			"lg": 6
+		},
+		"shadow": {
+			"blur_px": 18,
+			"offset_y_px": 6,
+			"opacity": 0.35
+		},
+		"space_px": {
+			"unit": 8
+		}
+	},
+	"contrast": {
+		"light": [
+			{
+				"fg": "ink",
+				"bg": "surface",
+				"level": "AA",
+				"ratio": 12.82
+			},
+			{
+				"fg": "ink",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 15.28
+			},
+			{
+				"fg": "ink-muted",
+				"bg": "surface",
+				"level": "AA",
+				"ratio": 6.33
+			},
+			{
+				"fg": "ink-muted",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 7.55
+			},
+			{
+				"fg": "accent",
+				"bg": "surface",
+				"level": "AA",
+				"ratio": 5.27
+			},
+			{
+				"fg": "accent",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 6.28
+			},
+			{
+				"fg": "accent-2",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 7.6
+			},
+			{
+				"fg": "accent-ink",
+				"bg": "accent",
+				"level": "AA",
+				"ratio": 6.57
+			},
+			{
+				"fg": "ok",
+				"bg": "surface-raised",
+				"level": "AA-large",
+				"ratio": 5.86
+			},
+			{
+				"fg": "warn",
+				"bg": "surface-raised",
+				"level": "AA-large",
+				"ratio": 5.57
+			},
+			{
+				"fg": "danger",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 6.13
+			},
+			{
+				"fg": "info",
+				"bg": "surface-raised",
+				"level": "AA-large",
+				"ratio": 5.65
+			}
+		],
+		"dark": [
+			{
+				"fg": "ink",
+				"bg": "surface",
+				"level": "AA",
+				"ratio": 14.49
+			},
+			{
+				"fg": "ink",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 12.82
+			},
+			{
+				"fg": "ink-muted",
+				"bg": "surface",
+				"level": "AA",
+				"ratio": 7.18
+			},
+			{
+				"fg": "ink-muted",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 6.35
+			},
+			{
+				"fg": "accent",
+				"bg": "surface",
+				"level": "AA",
+				"ratio": 9.71
+			},
+			{
+				"fg": "accent",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 8.6
+			},
+			{
+				"fg": "accent-2",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 6.51
+			},
+			{
+				"fg": "accent-ink",
+				"bg": "accent",
+				"level": "AA",
+				"ratio": 9.52
+			},
+			{
+				"fg": "ok",
+				"bg": "surface-raised",
+				"level": "AA-large",
+				"ratio": 7.28
+			},
+			{
+				"fg": "warn",
+				"bg": "surface-raised",
+				"level": "AA-large",
+				"ratio": 7.46
+			},
+			{
+				"fg": "danger",
+				"bg": "surface-raised",
+				"level": "AA",
+				"ratio": 5.21
+			},
+			{
+				"fg": "info",
+				"bg": "surface-raised",
+				"level": "AA-large",
+				"ratio": 6.27
+			}
+		]
+	},
+	"provenance": {
+		"seed": "mood words: gaslight, ledger paper, carbon copies, stamp inks, copying-ink violet",
+		"derived_from": null,
+		"created": "2026-11-28",
+		"updated": null,
+		"tool": "hand-authored to theme-conventions (theme-factory skill not available in session)"
+	}
+}

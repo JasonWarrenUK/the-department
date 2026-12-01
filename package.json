@@ -1,0 +1,27 @@
+{
+	"name": "the-department",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"theme": "bun scripts/emit-theme.ts"
+	},
+	"dependencies": {
+		"svelte": "^5.53.7"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^3.0.10",
+		"@sveltejs/kit": "^2.53.4",
+		"@sveltejs/vite-plugin-svelte": "^6.2.4",
+		"@types/node": "^26.6.5",
+		"svelte-check": "^4.7.6",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.1",
+		"vitest": "^5.0.3"
+	}
+}
