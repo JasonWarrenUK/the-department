@@ -262,7 +262,7 @@
 
 	/* What the clerk has only pencilled in: a guess, not yet settled. */
 	.slip .pencil {
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-clerk);
 		font-size: 1.15em;
 		line-height: 1;
 		color: var(--ink-muted);

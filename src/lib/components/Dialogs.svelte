@@ -242,7 +242,7 @@
 		position: absolute;
 		left: 0;
 		color: var(--danger);
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-registrar);
 		font-size: 1.5em;
 		line-height: 1.2;
 	}

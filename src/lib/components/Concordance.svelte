@@ -492,7 +492,7 @@
 	}
 
 	.square.pencil .entry {
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-clerk);
 		font-size: 0.72rem;
 		color: var(--ink-muted);
 	}

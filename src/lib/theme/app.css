@@ -127,7 +127,7 @@ select.blank option {
 
 .red-pencil {
 	color: var(--danger);
-	font-family: var(--font-hand-neat);
+	font-family: var(--font-hand-registrar);
 	font-size: 1.3em;
 	line-height: 1.25;
 }
@@ -147,6 +147,11 @@ select.blank option {
 }
 
 /* A typewriter whose o has clogged: the counter of the letter prints solid. */
+.flaw-leans {
+	display: inline-block;
+	transform: skewX(-14deg);
+}
+
 .flaw-filled {
 	background: radial-gradient(ellipse 0.17em 0.19em at 50% 52%, currentcolor 80%, transparent 86%);
 }

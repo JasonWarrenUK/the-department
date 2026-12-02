@@ -111,7 +111,7 @@
 
 	.tick {
 		color: var(--danger);
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-registrar);
 		font-size: 1.3em;
 		margin-right: 4px;
 	}

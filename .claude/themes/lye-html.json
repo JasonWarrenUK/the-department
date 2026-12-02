@@ -4,7 +4,7 @@
 	"target": "html",
 	"extends": "lye.json",
 	"rationale": {
-		"mapping_notes": "Palette, type and shape are copied from the core by scripts/emit-theme.ts. The only addition is 'hands': six handwriting stacks for in-game documents, each a different writer's hand, loaded from Google Fonts with a system cursive fallback. 'foreign-machine' is a second typewriter face, for papers typed outside the Department."
+		"mapping_notes": "Palette, type and shape are copied from the core by scripts/emit-theme.ts. The only addition is 'hands': one handwriting stack for each writer, never shared between two ('clerk' is the player's own hand), loaded from Google Fonts with a system cursive fallback. 'foreign-machine' is a second typewriter face, for papers typed outside the Department."
 	},
 	"html": {
 		"hands": {
@@ -12,8 +12,21 @@
 			"court": "'Pinyon Script', 'Snell Roundhand', cursive",
 			"rough": "'Homemade Apple', 'Bradley Hand', cursive",
 			"scrawl": "'Reenie Beanie', 'Bradley Hand', cursive",
-			"neat": "'Caveat', 'Bradley Hand', cursive",
+			"neat": "'Marck Script', 'Bradley Hand', cursive",
 			"block": "'Patrick Hand SC', 'Bradley Hand', cursive",
+			"level": "'Handlee', 'Bradley Hand', cursive",
+			"copybook": "'Edu SA Beginner', 'Bradley Hand', cursive",
+			"careful": "'Architects Daughter', 'Bradley Hand', cursive",
+			"fist": "'Covered By Your Grace', 'Bradley Hand', cursive",
+			"sloping": "'Nothing You Could Do', 'Bradley Hand', cursive",
+			"crabbed": "'Gloria Hallelujah', 'Bradley Hand', cursive",
+			"blunt": "'Kalam', 'Bradley Hand', cursive",
+			"round": "'Petit Formal Script', 'Snell Roundhand', cursive",
+			"backhand": "'Cedarville Cursive', 'Bradley Hand', cursive",
+			"registrar": "'Rochester', 'Snell Roundhand', cursive",
+			"clipped": "'Shadows Into Light', 'Bradley Hand', cursive",
+			"counter": "'Bad Script', 'Bradley Hand', cursive",
+			"clerk": "'Caveat', 'Bradley Hand', cursive",
 			"foreign-machine": "'Special Elite', 'Courier Prime', ui-monospace, monospace"
 		},
 		"google_fonts": [
@@ -26,6 +39,19 @@
 			"Reenie+Beanie",
 			"Caveat:wght@500",
 			"Patrick+Hand+SC",
+			"Marck+Script",
+			"Handlee",
+			"Edu+SA+Beginner",
+			"Architects+Daughter",
+			"Covered+By+Your+Grace",
+			"Nothing+You+Could+Do",
+			"Gloria+Hallelujah",
+			"Kalam",
+			"Petit+Formal+Script",
+			"Cedarville+Cursive",
+			"Rochester",
+			"Shadows+Into+Light",
+			"Bad+Script",
 			"Special+Elite"
 		],
 		"theme_switch": "data-theme attribute on :root plus prefers-color-scheme fallback"

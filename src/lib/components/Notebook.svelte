@@ -101,7 +101,7 @@
 
 	blockquote {
 		margin: 0 0 var(--space);
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-clerk);
 		font-size: 1.2em;
 		line-height: 1.3;
 		color: var(--accent-2);

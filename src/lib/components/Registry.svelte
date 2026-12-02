@@ -392,7 +392,7 @@
 
 	.returned-slip .word {
 		margin-top: var(--space);
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-counter);
 		font-size: 1.25rem;
 		line-height: 1.3;
 		color: var(--accent-2);
