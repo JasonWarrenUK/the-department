@@ -4,6 +4,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 const CORRECTIONS = 'docs/review/corrections.json';
+const AUTHORS = '/docs/SPOILERS-authors.ts';
 
 /**
  * While the dev server runs, the writing review page saves corrections to a
@@ -34,6 +35,14 @@ function reviewDesk(): Plugin {
 					return;
 				}
 				response.end(existsSync(CORRECTIONS) ? readFileSync(CORRECTIONS, 'utf8') : '{}');
+			});
+			// The private register of authors, for the review to show who wrote what with. Only what the review reads is sent: what only the designer knows (`private`) and the notes on voice (`wit`, `markers`) are not. It is not part of the built game.
+			server.middlewares.use('/__authors', (_request, response) => {
+				response.setHeader('Content-Type', 'application/json');
+				server
+					.ssrLoadModule(AUTHORS)
+					.then((module) => response.end(JSON.stringify(module.REGISTER, (key, value) => (['private', 'wit', 'markers'].includes(key) ? undefined : value))))
+					.catch(() => response.end('{}'));
 			});
 		}
 	};

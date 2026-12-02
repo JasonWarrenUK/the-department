@@ -190,6 +190,7 @@ export const SLIPS: Slip[] = [
 		'licensing-office': 'Licensing Office',
 		'stationery-office': 'Diocesan Stationery Office',
 		registry: 'Registry',
+		'supplementary-registration': 'Sub-Department of Supplementary Registration',
 		republic: 'Republic',
 		'old-court': 'old Court',
 		church: 'Church',

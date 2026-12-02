@@ -25,6 +25,7 @@ export const RECORD_CLASSES: Record<RecordClass, string> = UI_TEXT.terms.recordC
 export const FACE_FLAWS: Record<string, Record<string, string>> = {
 	'machine-14': { a: 'flaw-high', w: 'flaw-faint' },
 	'machine-9': { o: 'flaw-filled' },
+	'machine-11': { T: 'flaw-leans' },
 	'machine-17': { '.': 'flaw-skip' },
 	'fount-crake': { R: 'flaw-nicked' },
 	upright: { e: '=ε', '7': 'flaw-crossed' },

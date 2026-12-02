@@ -45,6 +45,8 @@ export interface CaseDocument {
 	stock?: string;
 	/** What has been done to the sheet: torn, cut, stained, pinned and so on. */
 	wear?: string[];
+	/** Who has added to the sheet since it was written, by their ids in `annotators.ts`. A mark is the first one's unless it is numbered. */
+	annotators?: string[];
 	/** What it is written with, where that is not plain black ink or type. */
 	medium?: string;
 	/** What the paper shows when held to the light. */
