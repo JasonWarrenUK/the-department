@@ -14,12 +14,14 @@ export type Segment =
 	| { type: 'text'; text: string }
 	/** `raw` is the text as written in the markup, before the clerk's name is filled in. */
 	| { type: 'slip'; slip: string; text: string; raw: string }
-	/** Words struck through, with what was written in their place by a second hand. */
-	| { type: 'correction'; struck: string; text: string }
-	/** Words added between the lines by a second hand, striking nothing out. */
-	| { type: 'insert'; text: string; struck?: boolean }
+	/** Words struck through, with what was written in their place. `by` is which of the document's annotators did it, from 1. */
+	| { type: 'correction'; struck: string; text: string; by: number }
+	/** Words added between the lines by an annotator, striking nothing out. */
+	| { type: 'insert'; text: string; struck?: boolean; by: number }
 	/** A raised mark in the text that refers to a note at the foot of the sheet. */
-	| { type: 'footnote'; mark: string };
+	| { type: 'footnote'; mark: string }
+	/** Words blacked out by the Department, so that not even the clerk may read them. */
+	| { type: 'redaction' };
 
 /**
  * How a footnote is marked depends on how the sheet was made. A typewriter
@@ -40,6 +42,25 @@ export const FOOTNOTE_STYLES: Record<DocumentForm, { mark: (n: number) => string
 	hand: { mark: (n) => '*'.repeat(n) }
 };
 
+/** An annotation in another hand, and where it stands in the body: block, line and segment, each counted from 0. */
+export interface Annotation {
+	key: string;
+	text: string;
+	struck: boolean;
+	by: number;
+}
+
+export const annotationKey = (block: number, line: number, segment: number): string => `${block}.${line}.${segment}`;
+
+/** Every annotation in a parsed body, in the order a reader comes to them. */
+export function annotationsIn(blocks: Block[]): Annotation[] {
+	return blocks.flatMap((block, b) =>
+		block.lines.flatMap((line, l) =>
+			line.segments.flatMap((segment, s) => (segment.type === 'insert' ? [{ key: annotationKey(b, l, s), text: segment.text, struck: !!segment.struck, by: segment.by }] : []))
+		)
+	);
+}
+
 /** What a footnote mark, as written in the paper, looks like on a sheet of this form. A mark that is not a number is left as written. */
 export function footnoteMark(form: DocumentForm, mark: string): string {
 	const number = Number(mark);
@@ -50,12 +71,9 @@ export interface Line {
 	kind: 'plain' | 'signature' | 'margin' | 'footnote';
 	/** For a note at the foot of the sheet: the mark it answers to. */
 	mark?: string;
-	/**
-	 * For a note in another hand: violet copying-pencil, red pencil or plain
-	 * pencil. For a signature: 'green' when signed in green ink. For a plain
-	 * line: 'ink' when it is in ink on a sheet otherwise in pencil.
-	 */
-	tone?: 'violet' | 'red' | 'pencil' | 'green' | 'ink' | 'strong' | 'item' | 'omission';
+	/** Which of the document's annotators wrote the line, from 1. Absent where the author did. */
+	by?: number;
+	tone?: 'strong' | 'item' | 'omission' | 'inline';
 	segments: Segment[];
 }
 
@@ -63,6 +81,27 @@ export interface Block {
 	type: 'h1' | 'h2' | 'h3' | 'p';
 	lines: Line[];
 }
+
+/**
+ * Everything the parser can produce, named. The writing review shows Jason a list of the marks he can use
+ * (`src/lib/review/syntax.ts`), and a test holds that list to this one, so a new kind of mark cannot be
+ * added to the parser without the list being told. Adding a value to any of the unions above fails to
+ * compile until it is named here.
+ */
+export const PARSED = {
+	segments: ['text', 'slip', 'correction', 'insert', 'footnote', 'redaction'],
+	kinds: ['plain', 'signature', 'margin', 'footnote'],
+	tones: ['strong', 'item', 'omission', 'inline'],
+	blocks: ['h1', 'h2', 'h3', 'p']
+} as const satisfies { segments: readonly Segment['type'][]; kinds: readonly Line['kind'][]; tones: readonly NonNullable<Line['tone']>[]; blocks: readonly Block['type'][] };
+
+type Unnamed = [
+	Exclude<Segment['type'], (typeof PARSED.segments)[number]>,
+	Exclude<Line['kind'], (typeof PARSED.kinds)[number]>,
+	Exclude<NonNullable<Line['tone']>, (typeof PARSED.tones)[number]>,
+	Exclude<Block['type'], (typeof PARSED.blocks)[number]>
+];
+export const PARSED_IS_COMPLETE: Unnamed extends [never, never, never, never] ? true : never = true;
 
 export function playerTokens(given: string, gender: Gender): PlayerTokens {
 	const name = given.trim() || 'A.';
@@ -99,11 +138,16 @@ const SLIP_PATTERN = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
 /**
  * `{{struck=>written}}` is a correction, and `{{struck=>}}` strikes words out and writes nothing.
  * `{{+added}}` is an annotation that strikes nothing out; `{{+~added}}` is one that was itself struck out afterwards.
+ * Either may begin `@2 ` to say it is the second annotator's. Nothing here says what it is written with: that follows
+ * from who the annotator is (`annotators.ts`).
  */
 const CORRECTION_PATTERN = /\{\{\+([^}]*)\}\}|\{\{([^=}]*)=>([^}]*)\}\}/g;
 
-/** `[^1]` in a line of text is a raised mark; the space before it is dropped so that it stands against the word. */
-const NOTE_MARK_PATTERN = /\s*\[\^([A-Za-z0-9]+)\]/g;
+/**
+ * In a line of text, `[^1]` is a raised mark (the space before it is dropped so that it stands against the word)
+ * and `{redacted}` is a bar of black ink over words the Department has struck from the copy.
+ */
+const NOTE_MARK_PATTERN = /\s*\[\^([A-Za-z0-9]+)\]|\{redacted\}/g;
 /** A line that begins `[^1] ` is the note itself, which is set small at the foot of the sheet. */
 const NOTE_PATTERN = /^\[\^([A-Za-z0-9]+)\]\s+(.*)$/;
 
@@ -114,7 +158,7 @@ function textSegments(text: string, tokens: PlayerTokens): Segment[] {
 	for (const match of text.matchAll(NOTE_MARK_PATTERN)) {
 		const start = match.index ?? 0;
 		if (start > cursor) segments.push({ type: 'text', text: fillTokens(text.slice(cursor, start), tokens) });
-		segments.push({ type: 'footnote', mark: match[1] });
+		segments.push(match[1] === undefined ? { type: 'redaction' } : { type: 'footnote', mark: match[1] });
 		cursor = start + match[0].length;
 	}
 	if (cursor < text.length) segments.push({ type: 'text', text: fillTokens(text.slice(cursor), tokens) });
@@ -136,6 +180,18 @@ function parseSlips(line: string, tokens: PlayerTokens): Segment[] {
 	return segments;
 }
 
+/** Which annotator an addition belongs to: the first, unless it begins with another's number. */
+export function whose(text: string): { text: string; by: number } {
+	const numbered = /^@(\d+) /.exec(text);
+	return numbered ? { text: text.slice(numbered[0].length), by: Number(numbered[1]) } : { text, by: 1 };
+}
+
+/** A line that an annotator wrote: a note (`!`), a signature (`~@1`) or a line in among the author's (`^@2`). */
+export function addedLine(raw: string): { mark: '!' | '~' | '^'; by: number; text: string } | undefined {
+	const added = /^([!^])(?:@(\d+))? (.*)$/.exec(raw) ?? /^(~)@(\d+) (.*)$/.exec(raw);
+	return added ? { mark: added[1] as '!' | '~' | '^', by: Number(added[2] ?? 1), text: added[3] } : undefined;
+}
+
 /**
  * Splits one line of markup into plain text, markable slips and corrections.
  * "{{struck=>written}}" is a correction in a second hand.
@@ -146,8 +202,13 @@ export function parseSegments(line: string, tokens: PlayerTokens): Segment[] {
 	for (const match of line.matchAll(CORRECTION_PATTERN)) {
 		const start = match.index ?? 0;
 		segments.push(...parseSlips(line.slice(cursor, start), tokens));
-		if (match[1] !== undefined) segments.push(match[1].startsWith('~') ? { type: 'insert', text: match[1].slice(1), struck: true } : { type: 'insert', text: match[1] });
-		else segments.push({ type: 'correction', struck: match[2], text: match[3] });
+		if (match[1] !== undefined) {
+			const struck = match[1].startsWith('~');
+			segments.push({ type: 'insert', ...whose(struck ? match[1].slice(1) : match[1]), ...(struck ? { struck } : {}) });
+		} else {
+			const { text: words, by } = whose(match[2]);
+			segments.push({ type: 'correction', struck: words, text: match[3], by });
+		}
 		cursor = start + match[0].length;
 	}
 	segments.push(...parseSlips(line.slice(cursor), tokens));
@@ -156,8 +217,7 @@ export function parseSegments(line: string, tokens: PlayerTokens): Segment[] {
 
 /**
  * Parses a document body. Blank lines separate blocks; "# " and "## " open
- * headings; a line starting "~ " is a signature; "! ", "!r " and "!p " open a note in another hand
- * (violet copying-pencil, red pencil, plain pencil).
+ * headings; a line starting "~ " is a signature; "! " opens an annotator's note.
  */
 export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 	const blocks: Block[] = [];
@@ -169,23 +229,19 @@ export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 		};
 		for (const raw of chunk.split('\n').map((line) => line.trim())) {
 			if (!raw) continue;
+			const added = addedLine(raw);
 			const heading = /^(#{1,3}) (.*)$/.exec(raw);
 			if (heading) {
 				flush();
 				const level = (['h1', 'h2', 'h3'] as const)[heading[1].length - 1];
 				blocks.push({ type: level, lines: [{ kind: 'plain', segments: parseSegments(heading[2], tokens) }] });
-			} else if (raw.startsWith('~g ')) {
-				paragraph.push({ kind: 'signature', tone: 'green', segments: parseSegments(raw.slice(3), tokens) });
-			} else if (raw.startsWith('^ ')) {
-				paragraph.push({ kind: 'plain', tone: 'ink', segments: parseSegments(raw.slice(2), tokens) });
+			} else if (added) {
+				const segments = parseSegments(added.text, tokens);
+				if (added.mark === '!') paragraph.push({ kind: 'margin', by: added.by, segments });
+				else if (added.mark === '~') paragraph.push({ kind: 'signature', by: added.by, segments });
+				else paragraph.push({ kind: 'plain', tone: 'inline', by: added.by, segments });
 			} else if (raw.startsWith('~ ')) {
 				paragraph.push({ kind: 'signature', segments: parseSegments(raw.slice(2), tokens) });
-			} else if (raw.startsWith('!r ')) {
-				paragraph.push({ kind: 'margin', tone: 'red', segments: parseSegments(raw.slice(3), tokens) });
-			} else if (raw.startsWith('!p ')) {
-				paragraph.push({ kind: 'margin', tone: 'pencil', segments: parseSegments(raw.slice(3), tokens) });
-			} else if (raw.startsWith('! ')) {
-				paragraph.push({ kind: 'margin', tone: 'violet', segments: parseSegments(raw.slice(2), tokens) });
 			} else if (NOTE_PATTERN.test(raw)) {
 				const [, mark, note] = NOTE_PATTERN.exec(raw) as RegExpExecArray;
 				paragraph.push({ kind: 'footnote', mark, segments: parseSegments(note, tokens) });

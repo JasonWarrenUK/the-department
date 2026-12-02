@@ -255,11 +255,23 @@ describe('the Registry', () => {
 		expect(nothing).toEqual([]);
 	});
 
+	it('finds something for every slip that is not a mystery, from the word its look-up button asks for', () => {
+		// A cover name, a description, a set of initials or a loose given name is something the clerk is meant to work out, so the index holds nothing under it.
+		const nothing = SLIPS.filter((slip) => slip.kind !== 'alias')
+			.filter((slip) => {
+				const result = logic.searchIndex(fixtures.startedSave(), logic.slipHead(slip.kind, slipLabel(slip.id, fixtures.tokens, 0)));
+				return result.found.length + result.withdrawn.length === 0;
+			})
+			.map((slip) => slip.id);
+		expect(nothing).toEqual([]);
+	});
+
 	it('finds the same cards from a slip as from the plain word typed', () => {
 		const ids = (term: string): string[] => logic.searchIndex(fixtures.startedSave(), term).found.map((document) => document.id);
 		expect(ids(logic.slipHead('person', 'Crake (Nell)'))).toEqual(ids('crake'));
 		expect(ids(logic.slipHead('body', 'the house of Garrick-Thorne'))).toEqual(ids('garrick'));
-		expect(ids(logic.slipHead('place', 'No. 9 Chancery Row'))).toEqual([]);
+		// Only its own card: the bare "No. 9" does not turn up the register of machines.
+		expect(ids(logic.slipHead('place', 'No. 9 Chancery Row'))).toEqual(['card-chancery-row']);
 		expect(ids('No. 9')).toEqual(['service-9', 'issue-9']);
 		// The fuller head wins: asking for one machine by number does not also bring the register of them all.
 		expect(ids('Machine No. 9')).toEqual(['service-9', 'issue-9']);

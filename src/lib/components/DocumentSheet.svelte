@@ -4,7 +4,8 @@
 	import { DOCUMENT_BY_ID, FACE_FLAWS, LIKENESS_BY_ID, SLIP_BY_ID } from '$lib/case/content';
 	import { game } from '$lib/game/game.svelte';
 	import { isMarked, isPinned } from '$lib/game/logic';
-	import { applyFlaws, footnoteMark, parseBody, parseSegments, type Segment } from '$lib/game/markup';
+	import { ANNOTATORS } from '$lib/case/content/annotators';
+	import { annotationsIn, applyFlaws, footnoteMark, parseBody, parseSegments, type Segment } from '$lib/game/markup';
 	import Portrait from './Portrait.svelte';
 
 	interface Props {
@@ -27,6 +28,40 @@
 	const flaws = $derived(FACE_FLAWS[document.face]);
 	let sheet = $state<HTMLElement>();
 
+	/** How an addition is drawn: by who added it, never by its mark. */
+	const drawn = (by: number | undefined): string => {
+		const annotator = by === undefined ? undefined : ANNOTATORS[document.annotators?.[by - 1] ?? ''];
+		return annotator ? `by-${annotator.colour} lettering-${annotator.lettering}${annotator.backhand ? ' backhand' : ''}` : '';
+	};
+
+	/**
+	 * Annotations in another hand that ran out of room where they stand, by where that is. The typist left no
+	 * room for what was added later, so each is declared as a note at the foot, in the annotator's own hand.
+	 */
+	let spilled = $state<string[]>([]);
+	const declared = $derived(annotationsIn(blocks).filter((annotation) => spilled.includes(annotation.key)));
+	/** The annotator counts asterisks, as anyone writing by hand does. */
+	const pencilMark = (key: string): string => '*'.repeat(declared.findIndex((annotation) => annotation.key === key) + 1);
+
+	// Room is measured afresh for each paper, and again when the sheet changes width or its fonts arrive.
+	$effect(() => {
+		void documentId;
+		spilled = [];
+	});
+	$effect(() => {
+		if (!sheet) return;
+		let width = sheet.clientWidth;
+		const watcher = new ResizeObserver(() => {
+			if (sheet && sheet.clientWidth !== width) {
+				width = sheet.clientWidth;
+				spilled = [];
+			}
+		});
+		watcher.observe(sheet);
+		void window.document.fonts?.ready.then(() => (spilled = []));
+		return () => watcher.disconnect();
+	});
+
 	/**
 	 * Finds room for an annotation, which takes none of its own so that the
 	 * typed text does not move. One between two words is written above the
@@ -40,7 +75,14 @@
 	const closes = (segments: Segment[], index: number): boolean =>
 		segments.slice(index + 1).every((later) => later.type === 'insert' || (later.type === 'text' && !later.text.trim()));
 
-	function settle(node: HTMLElement, trailing: boolean): { update: (next: boolean) => void; destroy: () => void } | undefined {
+	interface Settling {
+		trailing: boolean;
+		/** Where the annotation stands, so that it can be declared as a note at the foot if there is no room for it. */
+		key?: string;
+	}
+
+	function settle(node: HTMLElement, options: Settling): { update: (next: Settling) => void; destroy: () => void } | undefined {
+		let trailing = options.trailing;
 		const line = node.closest<HTMLElement>('.line, .head, .subhead, .minor');
 		const anchor = node.parentElement;
 		if (!line || !anchor) return undefined;
@@ -89,7 +131,12 @@
 				inRow(within.width - breadth(), clear, size);
 				return;
 			}
-			// Too long even so: each is folded to the width of the line. Only the first can have the clear space.
+			// Too long even so. The typing left no room for it, and an annotator would not write over what follows: a mark goes in the line and the note at the foot.
+			if (options.key !== undefined) {
+				if (!spilled.includes(options.key)) spilled = [...spilled, options.key];
+				return;
+			}
+			// Where there is no place to declare it, each is folded to the width of the line. Only the first can have the clear space.
 			run.forEach((each, order) => {
 				const level = order === 0 ? clear : `top: ${at.bottom - within.top - 4}px;`;
 				each.style.cssText = `white-space: normal; left: 0; width: 100%; text-align: right; ${level}`;
@@ -103,8 +150,8 @@
 		const root = node.closest('.sheet');
 		if (root) sheetWatcher.observe(root, { attributes: true, attributeFilter: ['class'] });
 		return {
-			update: (next: boolean) => {
-				trailing = next;
+			update: (next: Settling) => {
+				trailing = next.trailing;
 				place();
 			},
 			destroy: () => {
@@ -147,7 +194,7 @@
 	});
 </script>
 
-{#snippet inline(segments: Segment[], faults: Record<string, string> | undefined)}
+{#snippet inline(segments: Segment[], faults: Record<string, string> | undefined, at?: string)}
 	{#each segments as segment, index (index)}
 		{#if segment.type === 'slip' && inert}
 			{#each applyFlaws(segment.text, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}
@@ -172,10 +219,16 @@
 				}}
 			>{#each applyFlaws(segment.text, faults) as chunk, part (part)}<span class={chunk.flaw}>{chunk.text}</span>{/each}</span>{#if gloss}<span class="gloss" class:inked={gloss.inked} title={gloss.inked ? UI_TEXT.templates.glossInk : UI_TEXT.templates.glossPencil}>&nbsp;[{gloss.text}]</span>{/if}
 		{:else if segment.type === 'correction'}
-			<span class="fix"><span class="struck">{#each applyFlaws(segment.struck, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}</span>{#if segment.text}<span class="other-hand"> {UI_TEXT.labels.DocumentSheet.struckOutAndCorrectedInAnother} </span><span class="written">{segment.text}</span><span class="other-hand">) </span>{:else}<span class="other-hand"> {UI_TEXT.labels.DocumentSheet.struckOut} </span>{/if}</span>
+			<span class="fix {drawn(segment.by)}"><span class="struck">{#each applyFlaws(segment.struck, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}</span>{#if segment.text}<span class="other-hand"> {UI_TEXT.labels.DocumentSheet.struckOutAndCorrectedInAnother} </span><span class="written">{segment.text}</span><span class="other-hand">) </span>{:else}<span class="other-hand"> {UI_TEXT.labels.DocumentSheet.struckOut} </span>{/if}</span>
 		{:else if segment.type === 'insert'}
-			<span class="note-anchor" class:trailing={closes(segments, index)}><span class="other-hand"> {segment.struck ? UI_TEXT.labels.DocumentSheet.addedAndStruckOut : UI_TEXT.labels.DocumentSheet.addedInAnotherHand} </span><span class="inserted" class:cancelled={segment.struck} use:settle={closes(segments, index)}>{segment.text}</span><span class="other-hand">) </span></span>
+			{@const key = at === undefined ? undefined : `${at}.${index}`}
+			{#if key !== undefined && !plain && spilled.includes(key)}
+				<sup class="note-mark pencilled {drawn(segment.by)}">{pencilMark(key)}</sup>
+			{:else}
+				<span class="note-anchor" class:trailing={closes(segments, index)}><span class="other-hand"> {segment.struck ? UI_TEXT.labels.DocumentSheet.addedAndStruckOut : UI_TEXT.labels.DocumentSheet.addedInAnotherHand} </span><span class="inserted {drawn(segment.by)}" class:cancelled={segment.struck} use:settle={{ trailing: closes(segments, index), key }}>{segment.text}</span><span class="other-hand">) </span></span>
+			{/if}
 		{:else if segment.type === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, segment.mark)}</sup>
+		{:else if segment.type === 'redaction'}<span class="redacted" role="img" aria-label="redacted"></span>
 		{:else}
 			{#each applyFlaws(segment.text, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}
 		{/if}
@@ -195,11 +248,11 @@
 	{#key documentId}
 	{#each blocks as block, index (index)}
 		{#if block.type === 'h1'}
-			<h2 class="head">{@render inline(block.lines[0].segments, flaws)}</h2>
+			<h2 class="head">{@render inline(block.lines[0].segments, flaws, `${index}.0`)}</h2>
 		{:else if block.type === 'h2'}
-			<h3 class="subhead">{@render inline(block.lines[0].segments, flaws)}</h3>
+			<h3 class="subhead">{@render inline(block.lines[0].segments, flaws, `${index}.0`)}</h3>
 		{:else if block.type === 'h3'}
-			<h4 class="minor">{@render inline(block.lines[0].segments, flaws)}</h4>
+			<h4 class="minor">{@render inline(block.lines[0].segments, flaws, `${index}.0`)}</h4>
 		{:else}
 			{@const note = block.lines[0].kind === 'footnote'}
 			<!-- The notes stand together at the foot, the first under a rule drawn as the sheet would have it: typed, ruled by the printer or stroked in with the pen. -->
@@ -208,11 +261,18 @@
 			{/if}
 			<p class:note>
 				{#each block.lines as line, row (row)}
-					<span class="line {line.kind} {line.tone ?? ''}">{#if line.kind === 'margin'}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, flaws)}</span>
+					<span class="line {line.kind} {line.tone ?? ''} {drawn(line.by)}">{#if line.kind === 'margin'}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
 				{/each}
 			</p>
 		{/if}
 	{/each}
+	<!-- What the annotator had no room for in the line, declared here in pencil, under a stroke of the pen. -->
+	{#if declared.length > 0 && !plain}
+		<div class="note-rule pencilled {drawn(declared[0].by)}" aria-hidden="true"></div>
+		{#each declared as annotation, rank (annotation.key)}
+			<p class="note pencilled"><span class="line margin {drawn(annotation.by)}"><span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span><sup class="note-mark pencilled">{'*'.repeat(rank + 1)}</sup>{' '}<span class:cancelled={annotation.struck}>{annotation.text}</span></span></p>
+		{/each}
+	{/if}
 	{/key}
 
 	{#if document.likenesses}
@@ -586,6 +646,26 @@
 		transform-origin: left;
 	}
 
+	/* What an annotator had no room for in the line: an asterisk counted in pencil, and the note under a stroke of the pen. */
+	.note-mark.pencilled {
+		top: 0.1em;
+		font-family: var(--lettering);
+		font-size: 1.5em;
+		color: var(--added);
+	}
+
+	.note-rule.pencilled {
+		width: 5em;
+		border-top: 2px solid var(--added);
+		border-radius: 2px;
+		transform: rotate(-1.5deg);
+		transform-origin: left;
+	}
+
+	p.note.pencilled .cancelled {
+		text-decoration: line-through;
+	}
+
 	/* On ruled paper the notes keep the size of the rules, and the rule above them takes one whole rule, so that the lines do not drift off them. */
 	:is(.stock-watch-blue, .stock-foolscap, .stock-ledger) p.note {
 		font-size: 1em;
@@ -596,6 +676,17 @@
 		height: var(--rule);
 		margin: 0;
 		line-height: var(--rule);
+	}
+
+	/* Words the Department has blacked out: a bar of ink laid over the copy by hand, a little off the level. */
+	.redacted {
+		display: inline-block;
+		width: 4.5em;
+		height: 0.95em;
+		vertical-align: -0.12em;
+		background: var(--ink);
+		border-radius: 1px;
+		transform: rotate(-0.6deg);
 	}
 
 	/* A line written in ink on a sheet that is otherwise in pencil. */
@@ -620,23 +711,79 @@
 		text-decoration: none;
 	}
 
-	.line.plain.ink {
-		color: var(--ink);
+	.line.plain.inline {
+		font-family: var(--lettering);
+		font-size: calc(1.3rem * var(--fit));
+		color: var(--added);
 		text-shadow: none;
 		letter-spacing: 0.01em;
 	}
 
-	.line.signature.green {
-		font-family: var(--font-hand-court);
-		font-size: 1.9rem;
-		line-height: 1.2;
-		color: var(--ok);
+	/* What an annotator writes with (`annotators.ts`). Every addition takes its colour, lettering and slope from these. */
+	.by-violet {
+		--added: var(--accent-2);
 	}
 
-	/* A word struck out and corrected in copying-pencil by a second, backward hand. */
+	.by-red {
+		--added: var(--danger);
+	}
+
+	.by-graphite {
+		--added: var(--ink-muted);
+	}
+
+	.by-green {
+		--added: var(--ok);
+	}
+
+	.by-black {
+		--added: var(--ink);
+	}
+
+	.line.signature.by-green,
+	.line.signature.by-violet,
+	.line.signature.by-red,
+	.line.signature.by-graphite,
+	.line.signature.by-black {
+		color: var(--added);
+	}
+
+	/* The font of each annotator's hand, and how large it has to be set to look the same size as the others. */
+	.lettering-backhand {
+		--lettering: var(--font-hand-backhand);
+		--fit: 1;
+	}
+
+	.lettering-registrar {
+		--lettering: var(--font-hand-registrar);
+		--fit: 1;
+	}
+
+	.lettering-clipped {
+		--lettering: var(--font-hand-clipped);
+		--fit: 0.95;
+	}
+
+	.lettering-court {
+		--lettering: var(--font-hand-court);
+		--fit: 1.4;
+	}
+
+	.lettering-scrawl {
+		--lettering: var(--font-hand-scrawl);
+		--fit: 1.15;
+	}
+
+	.line.signature[class*='lettering-'] {
+		font-family: var(--lettering);
+		font-size: calc(1.35rem * var(--fit));
+		line-height: 1.2;
+	}
+
+	/* A word struck out and corrected by an annotator. */
 	.struck {
 		text-decoration: line-through;
-		text-decoration-color: var(--accent-2);
+		text-decoration-color: var(--added);
 		text-decoration-thickness: 2px;
 	}
 
@@ -659,10 +806,10 @@
 		left: 0;
 		bottom: 82%;
 		white-space: nowrap;
-		font-family: var(--font-hand-neat);
-		font-size: 1.1rem;
+		font-family: var(--lettering);
+		font-size: calc(1.1rem * var(--fit));
 		line-height: 0.95;
-		color: var(--ink-muted);
+		color: var(--added);
 		/* A pencilled word on a heading keeps its own lettering. */
 		text-transform: none;
 		font-weight: 400;
@@ -701,14 +848,18 @@
 		left: 0;
 		bottom: 62%;
 		white-space: nowrap;
-		font-family: var(--font-hand-neat);
-		font-size: 1.2rem;
+		font-family: var(--lettering);
+		font-size: calc(1.2rem * var(--fit));
 		line-height: 1;
-		color: var(--accent-2);
-		transform: skewX(var(--backhand));
+		color: var(--added);
 		transform-origin: left bottom;
 		text-transform: none;
 		letter-spacing: normal;
+	}
+
+	.backhand .written,
+	.inserted.backhand {
+		transform: skewX(var(--backhand));
 	}
 
 	.face-machine-committee {
@@ -758,25 +909,18 @@
 	}
 
 	.line.margin {
-		font-family: var(--font-hand-neat);
-		font-size: 1.3rem;
+		font-family: var(--lettering);
+		font-size: calc(1.3rem * var(--fit));
+		color: var(--added);
 		line-height: 1.3;
 		letter-spacing: normal;
 		text-transform: none;
 	}
 
-	.line.margin.violet {
-		color: var(--accent-2);
+	.line.plain.inline.backhand,
+	.line.margin.backhand {
 		transform: skewX(var(--backhand));
 		transform-origin: left;
-	}
-
-	.line.margin.red {
-		color: var(--danger);
-	}
-
-	.line.margin.pencil {
-		color: var(--ink-muted);
 	}
 
 	.other-hand {
@@ -822,14 +966,54 @@
 		color: var(--accent-2);
 	}
 
-	.face-court,
 	.face-court-green {
 		font-family: var(--font-hand-court);
 		font-size: 1.45em;
+		color: var(--ok);
 	}
 
-	.face-court-green {
-		color: var(--ok);
+	.face-round {
+		font-family: var(--font-hand-round);
+		font-size: 1.05em;
+		line-height: 1.7;
+	}
+
+	.face-level {
+		font-family: var(--font-hand-level);
+		font-size: 0.98em;
+	}
+
+	.face-copybook {
+		font-family: var(--font-hand-copybook);
+		font-size: 1.15em;
+	}
+
+	.face-careful {
+		font-family: var(--font-hand-careful);
+		font-size: 1.05em;
+	}
+
+	.face-fist {
+		font-family: var(--font-hand-fist);
+		font-size: 1.4em;
+	}
+
+	.face-sloping {
+		font-family: var(--font-hand-sloping);
+		font-size: 1.1em;
+		line-height: 1.6;
+	}
+
+	.face-crabbed {
+		font-family: var(--font-hand-crabbed);
+		font-size: 0.95em;
+		line-height: 1.9;
+	}
+
+	.face-blunt {
+		font-family: var(--font-hand-blunt);
+		font-size: 1.1em;
+		line-height: 1.6;
 	}
 
 	.face-rough {
@@ -875,7 +1059,13 @@
 		transform: none;
 	}
 
-	.sheet.plain .line.signature.green,
+	.sheet.plain .line.plain.inline {
+		font-family: var(--font-body);
+		font-size: 1rem;
+		transform: none;
+	}
+
+	.sheet.plain .line.signature[class*='lettering-'],
 	.sheet.plain .written {
 		font-family: var(--font-body);
 		font-size: 1rem;
@@ -930,7 +1120,7 @@
 	}
 
 	.gloss {
-		font-family: var(--font-hand-neat);
+		font-family: var(--font-hand-clerk);
 		color: var(--accent-2);
 		font-size: 1.05rem;
 		line-height: 0;

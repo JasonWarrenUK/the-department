@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/markup';
-import { footnoteMark, parseBody, slipsIn } from './markup';
+import { annotationsIn, footnoteMark, parseBody, slipsIn } from './markup';
 
 describe('footnotes in a paper', () => {
 	const blocks = parseBody(fixtures.footnoted, fixtures.tokens);
@@ -64,5 +64,52 @@ describe('what an extract leaves out', () => {
 	it('keeps a line between double asterisks as a heavy rubric, and a plain clause plain', () => {
 		expect(lines[2].tone).toBe('strong');
 		expect(lines[0].tone).toBeUndefined();
+	});
+});
+
+describe('words the Department has blacked out', () => {
+	const blocks = parseBody(fixtures.redacted, fixtures.tokens);
+
+	it('sets a bar of black ink where `{redacted}` stands, and keeps the words around it', () => {
+		expect(blocks[0].lines[0].segments).toEqual([
+			{ type: 'text', text: 'Inspection restricted to ' },
+			{ type: 'redaction' },
+			{ type: 'text', text: ', and (c) ' },
+			{ type: 'redaction' },
+			{ type: 'text', text: '.' }
+		]);
+	});
+
+	it('leaves a pencilled tally alone, which is not a redaction', () => {
+		expect(blocks[1].lines[0].segments.map((segment) => segment.type)).toEqual(['text', 'insert']);
+	});
+});
+
+describe('annotations by where they stand', () => {
+	it('lists each annotation in reading order with its block, line and segment', () => {
+		expect(annotationsIn(parseBody(fixtures.redacted, fixtures.tokens))).toEqual([{ key: '1.0.1', text: 'RY 30: 212 filed', struck: false, by: 1 }]);
+	});
+
+	it('says which have been struck out', () => {
+		expect(annotationsIn(parseBody(fixtures.struckAnnotation, fixtures.tokens))).toEqual([{ key: '0.0.1', text: 'to be burned', struck: true, by: 1 }]);
+	});
+});
+
+describe('a sheet with more than one annotator', () => {
+	const segments = parseBody(fixtures.twoAnnotators, fixtures.tokens)[0].lines[0].segments;
+
+	it('gives each correction to its annotator, the first unless it is numbered, and drops the number', () => {
+		expect(segments.flatMap((segment) => (segment.type === 'correction' ? [[segment.struck, segment.text, segment.by]] : []))).toEqual([
+			['9', '7', 1],
+			['12', '13', 2],
+			['4', '', 2]
+		]);
+	});
+
+	it('does the same for words put in', () => {
+		expect(segments.flatMap((segment) => (segment.type === 'insert' ? [[segment.text, segment.by, !!segment.struck]] : []))).toEqual([
+			['put in', 1, false],
+			['put in and struck', 2, true]
+		]);
 	});
 });

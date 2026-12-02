@@ -21,7 +21,7 @@ import {
 } from '$lib/case/content';
 import { OLD_STRIP_DAYS, REPUBLICAN_DAYS, TRUE_OFFSET, republicanIndex, sameDate, weekdayOf } from '$lib/case/calendar';
 import type { Blank, CaseDocument, RecordClass, RepublicanDate, Section, SlipKind, StringType } from '$lib/case/types';
-import { marksIn, type Gender } from './markup';
+import { marksIn, slipLabel, type Gender, type PlayerTokens } from './markup';
 
 export interface Card {
 	id: string;
@@ -417,7 +417,7 @@ function headAnswers(query: string, head: string): boolean {
 function plain(markup: string): string {
 	return markup
 		.replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, '$1')
-		.replace(/\{\{\+~?([^}]*)\}\}/g, '$1')
+		.replace(/\{\{\+~?(?:@\d+ )?([^}]*)\}\}/g, '$1')
 		.replace(/\{\{[^=}]*=>([^}]*)\}\}/g, '$1');
 }
 
@@ -925,6 +925,15 @@ export function identify(save: Save, aliasId: string): Identification | undefine
  */
 export function pencilledGiven(save: Save, personId: string): string | undefined {
 	return save.slips.find((id) => id.startsWith('g-') && identify(save, id)?.is === personId);
+}
+
+/** What a slip says in the clerk's own tray: as much of a name as they have marked, and a given name they have joined to it pencilled on, in their own hand, with a query. */
+export function slipLabelFor(save: Save, tokens: PlayerTokens, slipId: string): string {
+	const level = knownLevel(save, slipId);
+	const base = slipLabel(slipId, tokens, level);
+	if (SLIP_BY_ID[slipId]?.kind !== 'person' || level >= 2) return base;
+	const given = pencilledGiven(save, slipId);
+	return given ? `${slipLabel(slipId, tokens, 0)}, ${slipLabel(given, tokens)}?` : base;
 }
 
 export function addNote(save: Save, text: string, documentId?: string): void {

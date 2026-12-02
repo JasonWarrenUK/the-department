@@ -96,12 +96,7 @@ class Game {
 	}
 
 	label(slipId: string): string {
-		const level = logic.knownLevel(this.save, slipId);
-		const base = slipLabel(slipId, this.tokens, level);
-		if (SLIP_BY_ID[slipId]?.kind !== 'person' || level >= 2) return base;
-		// A given name the clerk has joined to this person is written on the slip, in the clerk's own pencil.
-		const given = logic.pencilledGiven(this.save, slipId);
-		return given ? `${slipLabel(slipId, this.tokens, 0)}, ${slipLabel(given, this.tokens)}?` : base;
+		return logic.slipLabelFor(this.save, this.tokens, slipId);
 	}
 
 	slipsOfKind(kind: string): string[] {

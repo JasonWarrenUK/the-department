@@ -20,3 +20,14 @@ export const extract = `6. An officer is deemed to have read it.
 *Clauses 7, 7a & 8 omitted; summaries may be requisitioned*
 
 **To be read aloud**`;
+
+/** An instruction with two words of its own blacked out, and a tally pencilled at the end of a line. */
+export const redacted = `Inspection restricted to {redacted}, and (c) {redacted}.
+
+Files to be compared {{+RY 30: 212 filed}}`;
+
+/** A line with an annotation that was afterwards struck out. */
+export const struckAnnotation = 'Files {{+~to be burned}}';
+
+/** One sheet with two annotators: corrections and words added by each. */
+export const twoAnnotators = 'Figures {{9=>7}} and {{@2 12=>13}} and {{@2 4=>}}, {{+put in}} and {{+~@2 put in and struck}}.';
