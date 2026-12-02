@@ -311,8 +311,8 @@ const DIOCESE_STATIONERY: Author = {
 
 const DIOCESE_LIST: Author = {
 	who: "The compiler of the Diocesan clergy list",
-	wit: "Records the Bishop's displeasure and the clergy's failings drily and as fact (`does not forget the other prayers`, `did not have him woken`).",
-	markers: ["SURNAME, Given name. Post.", "ordination year and a physical description (Lean; dark)", "twice admonished; the Bishop notes", "a dry record of what a clergyman did not do"],
+	wit: "Records the Bishop's displeasure and the clergy's failings drily and as fact (`does not forget the other prayers`).",
+	markers: ["a heading for each clergyman (SURNAME, Given name), then one for Other Posts", "dates by quarter days and a bare year, never by the Republic's", "ordination and a physical description (Lean; dark)", "twice admonished; the Bishop notes", "a dry record of what a clergyman did not do"],
 	printed: { own: "fount-plain" },
 };
 
@@ -376,8 +376,9 @@ const DEPARTMENT_FILES: Author = {
 	who: "The Department's file-keepers: personal files, standing instructions, the Establishment book, rolls, the cross-index",
 	institution: "registry",
 	wit: "Dry and epigrammatic at the subject's expense; an institution amused by what it knows.",
-	markers: ["Establishment book; Roll of watchers; Quarterly return", "counts and rates stated flatly (Files opened: 214. Files closed: 9.)", "dry wit at the subject's expense", "Resolved: that ...", "typed on Machine No. 3"],
+	markers: ["Establishment book; Roll of watchers; Quarterly return", "an Establishment book entry is one field to a line (Conduct, Leave taken, Illness, Address), with no remark in the typed text", "dry wit at the subject's expense elsewhere", "Resolved: that ...", "typed on Machine No. 3"],
 	typed: { own: "machine-3" },
+	handAnnotated: ANNOTATORS['department-files'],
 };
 
 const WATCH_SERJEANT: Author = {

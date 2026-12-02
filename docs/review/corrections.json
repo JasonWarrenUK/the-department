@@ -447,10 +447,10 @@
 	},
 	"paper:names-act-summary": {
 		"status": "rebuilt",
-		"title": "Names Act, RY 2",
+		"title": "Edict of Nomenclatorial Parity, RY 2",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# NAMES ACT, RY 4\n\n## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION\n\nA name of two parts joined to be held a name of the late Court.\n\nEvery house bearing such a name to be standardised to one part, and the standardisation to be entered in the Registry of Names.\n\nThe part retained to be chosen by the head of the house within thirty days of notice.\n\nIn default of choice, the registering officer to choose. <!generally chooses the shorter>\n\n## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED\n\nA person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. <!dangerous, because it invites obvious questions>\n\nA part so taken to pass to the children of that person and to no other member of the house.\n\n## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS\n\nFor the use of a struck part upon any paper: five shillings, and the paper.\n\nFor the engraving, painting or embroidering of a struck part upon any object: the object.\n\nFor the use of a struck part in speech: no penalty under this Act. <!officially>\n\n! Old names standardised to date: 63\n! New names resulting: 97\n! Outstanding standardisations: 81",
-		"updated": "2026-12-02T14:56:39.000Z",
+		"original": "# EDICT OF NOMENCLATORIAL PARITY, RY 4\n\n## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION\n\nA name of two parts joined to be held a name of the late Court.\n\nEvery house bearing such a name to be standardised to one part, and the standardisation to be entered in the Nomenclatorial Register.\n\nThe part retained to be chosen by the head of the house within thirty days of notice.\n\nIn default of choice, the registering officer to choose. <!generally chooses the shorter>\n\n## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED\n\nA person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. <!dangerous, because it invites obvious questions>\n\nA part so taken to pass to the children of that person and to no other member of the house.\n\n## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS\n\nFor the use of a struck part upon any paper: five shillings, and the paper.\n\nFor the engraving, painting or embroidering of a struck part upon any object: the object.\n\nFor the use of a struck part in speech: no penalty under this Edict. <!officially>\n\n! Old names standardised to date: 63\n! New names resulting: 97\n! Outstanding standardisations: 81",
+		"updated": "2026-12-02T18:08:36.211Z",
 		"known": {
 			"Author": "The Republic",
 			"Made by": "The Registry's stationery",
@@ -459,10 +459,10 @@
 	},
 	"light:names-act-summary": {
 		"status": "rebuilt",
-		"title": "Names Act, RY 2: held to the light",
+		"title": "Edict of Nomenclatorial Parity, RY 2: held to the light",
 		"where": "The note above a paper saying what it is made of",
 		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
-		"updated": "2026-11-29T23:38:38.174Z"
+		"updated": "2026-12-02T17:55:09.319Z"
 	},
 	"paper:card-oath": {
 		"status": "rebuilt",
@@ -686,8 +686,8 @@
 		"status": "rebuilt",
 		"title": "Pensioners of the Old Court",
 		"where": "Paper, filed under \"Registry cards\"",
-		"original": "# Registry Card: OLD COURT, PENSIONERS OF\n\nEligibility: held place under the late King; took the Oath\n\nPensioned: RY 1, at half\n\nLiving: 61\n\nResident at Canon Sump: 58 <!kept in one quarter, to be counted>\n\nPayment: quarterly, in person <!home visits for infirm><!department summons for recalcitrants>\n\nNames: standardised under the Names Act <!both halves in use at table>",
-		"updated": "2026-11-30T13:31:52.445Z",
+		"original": "# Registry Card: OLD COURT, PENSIONERS OF\n\nEligibility: held place under the late King; took the Oath\n\nPensioned: RY 1, at half\n\nLiving: 61\n\nResident at Canon Sump: 58 <!kept in one quarter, to be counted>\n\nPayment: quarterly, in person <!home visits for infirm><!department summons for recalcitrants>\n\nNames: standardised under the Edict of Nomenclatorial Parity <!both halves in use at table>",
+		"updated": "2026-12-02T17:55:09.319Z",
 		"known": {
 			"Author": "The Registry",
 			"Annotator 1": "The Registry's pencil"
@@ -850,16 +850,15 @@
 		"updated": "2026-12-02T15:23:14.000Z"
 	},
 	"paper:garrick-file": {
-		"status": "rebuilt",
+		"status": "accepted",
 		"title": "Standing file: the house of Garrick",
 		"where": "Paper, filed under \"Standing files\"",
-		"original": "# Standing File: The House of Citizen Euphemia Garrick, Canon Sump\n\n3 Tallow, RY 31\n\nMinute by Mr Hask.\n\nI am satisfied that this address is the locus of the \"Lamp\" affair. Euphemia Garrick, formerly Garrick-Thorne, keeper of a salon, receives on Thursdays the whole unburied Court: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to \"absent friends\", which, though the least of their crimes, almost certainly falls afoul of the Treason (Clarification) Act <![^1]>.\n\nAmong her habitual guests is a Dean of the Quillet, stout and white-bearded. It is said he comes \"for the cards\". <![^2]>\n\nIt is obvious that any paper which attacks the Authority must come from those who lost their privileges due to the formation of the Republic. The most pressing matter, now, is the question of finding the press. I have looked in the cellar of Garrick's house. <![^3]> It has wine in it.\n\nThe engraving attached shows the hostess, and beside her a learned gentleman of the Quillet.\n\n! [^1] specifically the provisions regarding \"treason by toast\"\n\n! [^2] contradictory accounts have been ascertained about which card game is played\n\n! [^3] wine cellar only\n\n~@1 O.P.",
-		"note": "annotations by the registrar",
-		"keepUnreviewed": true,
+		"original": "# Standing File: The House of Citizen Euphemia Garrick, Canon Sump\n\n3 Tallow, RY 31\n\nMinute by Mr Hask.\n\nI am satisfied that this address is the locus of the \"Lamp\" affair. Euphemia Garrick, formerly Garrick-Thorne, keeper of a salon, receives on Thursdays the whole unburied Court: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to \"absent friends\", which, though the least of their crimes, almost certainly falls afoul of the Treason Against the People Act (Clarifying Annexe) <![^1]>.\n\nAmong her habitual guests is a Dean of the Quillet, stout and white-bearded. It is said he comes \"for the cards\". <![^2]>\n\nIt is obvious that any paper which attacks the Authority must come from those who lost their privileges due to the formation of the Republic. The most pressing matter, now, is the question of finding the press. I have looked in the cellar of Garrick's house. <![^3]> It has wine in it.\n\nThe engraving attached shows the hostess, and beside her a learned gentleman of the Quillet.\n\n! [^1] specifically the provisions regarding \"treason by toast\"\n\n! [^2] contradictory accounts have been ascertained about which card game is played\n\n! [^3] wine cellar only\n\n~@1 O.P.",
 		"known": {
-			"Author": "Hask, B."
+			"Author": "Hask, B.",
+			"Annotator 1": "Pell, O."
 		},
-		"updated": "2026-12-02T17:04:43.256Z"
+		"updated": "2026-12-02T18:03:23.562Z"
 	},
 	"light:garrick-file": {
 		"status": "accepted",
@@ -867,5 +866,150 @@
 		"where": "The note above a paper saying what it is made of",
 		"original": "Typewritten. The o is filled. Pinned to it: an engraving cut from a society sheet, the Ossmary Looking-Glass, titled \"Citizen G__k's Thursday\".",
 		"updated": "2026-12-02T17:02:07.770Z"
+	},
+	"hint:h-start:0": {
+		"status": "accepted",
+		"title": "How the desk works: step 1",
+		"where": "An appeal to Mr Tibbs. Three wordings, one to a line: courteous (early), brisk, curt (after many hints).",
+		"original": "Allow me to suggest that you read whatever is on your Desk and mark the names, places, posts and things in it. Each one you mark becomes a slip in your tray.\nRead the documents on your Desk. Mark the names, places, posts and things in them; marked terms become slips in your tray.\nRead. Mark the names, places, posts and things. They become slips.",
+		"updated": "2026-12-02T18:04:10.193Z"
+	},
+	"hint:h-start:1": {
+		"status": "accepted",
+		"title": "How the desk works: step 2",
+		"where": "An appeal to Mr Tibbs. Three wordings, one to a line: courteous (early), brisk, curt (after many hints).",
+		"original": "The Finding takes slips and nothing else, I am afraid. Open it, choose a gap and give it a slip of the right kind; send it up once you have filled what you can.\nThe Finding takes slips. Open it, choose a gap and give it a slip of the right kind. Send it up when the gaps are filled.\nSlips go in the gaps of the Finding. Then send it up.",
+		"updated": "2026-12-02T18:06:04.703Z"
+	},
+	"hint:h-start:2": {
+		"status": "rebuilt",
+		"title": "How the desk works: step 3",
+		"where": "An appeal to Mr Tibbs. Three wordings, one to a line: courteous (early), brisk, curt (after many hints).",
+		"original": "You may find the Card Index in the Registry obliging: you can query any term, be it a surname, a street or a thing such as a paper stock. I should also look at the physical particulars of each document.\nThe Card Index in the Registry can be queried using any term: a surname, a street, a thing such as a paper stock. Look at what each document is made of.\nThe Card Index: search for a word. And look at each document.",
+		"updated": "2026-12-02T18:08:36.211Z"
+	},
+	"paper:staff-hask": {
+		"status": "rebuilt",
+		"title": "Establishment book: Hask",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Establishment book\n## Department of Continuance\n\nHASK, B.. Entered RY 11, watcher. Examiner, RY 26.\n\nConduct: {redacted}\n\nLeave taken: none.\n\nIllness: none.\n\nAddress: none on file <!Is believed to lodge somewhere.>\n\n! Has held in turn that the bread queues of Year 27 were got up by the old Court; that the gas failures of Year 29 were; and, in a minute since withdrawn, that the fog is. O.P.",
+		"known": {
+			"Author": "The Department's file-keepers: personal files",
+			"Annotator 1": "Pell, O."
+		},
+		"updated": "2026-12-02T21:58:08.989Z"
+	},
+	"light:staff-hask": {
+		"status": "rebuilt",
+		"title": "Establishment book: Hask: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-02T21:10:59.000Z"
+	},
+	"paper:staff-pell": {
+		"status": "rebuilt",
+		"title": "Establishment book: Pell",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Establishment book\n## Department of Continuance\n\nPELL, O.. Registrar. Entered: {redacted}\n\nConduct: {redacted}\n\nLeave taken: {redacted}\n\nIllness: {redacted}\n\nAddress: {redacted}\n\n! Further details available at the discretion of the Registrar. O.P.",
+		"known": {
+			"Author": "The Department's file-keepers: personal files",
+			"Annotator 1": "Pell, O."
+		},
+		"updated": "2026-12-02T21:14:05.000Z"
+	},
+	"light:staff-pell": {
+		"status": "rebuilt",
+		"title": "Establishment book: Pell: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-02T21:10:59.000Z"
+	},
+	"paper:staff-sault": {
+		"status": "rebuilt",
+		"title": "Establishment book: Sault",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Establishment book\n## Department of Continuance\n\nSAULT, {given}. Entered RY 23, Copyist. Examining Clerk, RY 29.\n\nNext of kin: none declared.\n\nAddress: not on file\n\nConduct: {redacted}\n\nLeave taken: none.\n\nIllness: none.\n\nOpinions: none on file.\n\n! RY 30: Spells in the old way",
+		"known": {
+			"Author": "The Department's file-keepers: personal files"
+		},
+		"updated": "2026-12-02T21:10:59.000Z"
+	},
+	"light:staff-sault": {
+		"status": "rebuilt",
+		"title": "Establishment book: Sault: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-02T21:10:59.000Z"
+	},
+	"paper:staff-tibbs": {
+		"status": "accepted",
+		"title": "Stove coal: enquiry",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Stove coal. Enquiry, Tallow quarter\n## Department of Continuance\n\nAllowance to the clerks' room: one scuttle a day from 1 Smoke to 30 Rime. <!Note that inclement weather does not imply coal allocation prior to 1 Smoke>\n\n### Requisitions Out of Season, by Party<![^1]>\n\n**Mr D. Tibbs, Senior Clerk**: 9/0\n\n**Mr A. Gribble, Watcher**: 3/0\n\n**Mr B. Hask, Examiner**: 2/0\n\n**The Registry**: 1/1\n\n### Observations\n\nThe scuttle of the clerks' room has been found full on four mornings when no coal was issued. Mr Tibbs states that it is the same coal each morning and that he is careful with it.\n\nResolved: that the scuttle be looked into.\n\n! [^1] requisitions made/requisitions granted",
+		"known": {
+			"Author": "The Department's file-keepers: personal files",
+			"Annotator 1": "The Department's file-keepers: personal files"
+		},
+		"updated": "2026-12-02T22:09:45.634Z"
+	},
+	"light:staff-tibbs": {
+		"status": "accepted",
+		"title": "Stove coal: enquiry: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typed without flaw.",
+		"updated": "2026-12-02T21:56:46.809Z"
+	},
+	"paper:watch-conduct": {
+		"status": "rebuilt",
+		"title": "Bridge Watch conduct sheet: Lanyard",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Conduct sheet\n## Bridge Watch\n\nLANYARD, Hob. Constable of the Bridge Watch since Year 9.\n\nBeat: Bleed Bridge, both footways.\n\n### Service Record\n\nFined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. Pays the shilling. Dates as before.\n\nHas pulled eleven persons out of the Lye. Asked nothing for it. Was given a certificate, dated by the Republican calendar, which he has not hung.\n\n### Injunctions & Recommendations\n\nIs encouraged to improve his illustrative skills in order that his likenesses of persons are more consistently recognisable.",
+		"known": {
+			"Author": "A serjeant of the Bridge Watch",
+			"Made by": "The Registry's stationery"
+		},
+		"updated": "2026-12-02T21:58:08.990Z"
+	},
+	"light:watch-conduct": {
+		"status": "accepted",
+		"title": "Bridge Watch conduct sheet: Lanyard: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw, of the Watch's own sheet.",
+		"updated": "2026-12-02T21:38:52.146Z"
+	},
+	"paper:circulation": {
+		"status": "rebuilt",
+		"title": "Quarterly return: circulation",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Quarterly return. Circulation\n## Department of Continuance\n\nOne copy, sealed, to Mr Bellwether, Under-Secretary and current member of the Committee of Letters.\n\nReturned each quarter since Year 27, marked \"Seen\".[^1]\n\n! Mr Bellwether has twice asked in writing what the Department is for.\n\n[^1] The last four came back with the seal unbroken.",
+		"known": {
+			"Author": "The Department's file-keepers: personal files"
+		},
+		"updated": "2026-12-02T22:32:36.926Z"
+	},
+	"light:circulation": {
+		"status": "accepted",
+		"title": "Quarterly return: circulation: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typed without flaw.",
+		"updated": "2026-12-02T21:56:49.659Z"
+	},
+	"paper:clergy-list": {
+		"status": "accepted",
+		"title": "Diocesan clergy list",
+		"where": "Paper, filed under \"Registers and lists\"",
+		"original": "# Diocesan Clergy List, Michaelmas Quarter, 1899\n\n## EADE, Lemuel\n\nIncumbent of St Vane's, in the Liberty of that name. Ordained before the Lady Day Quarter, 1869. Ninety years of age; white; bearded; very deaf. Keeps the chapel house.\n\nHas taken no service since the Christmas Quarter, 1894. Was presented to the Bishop at the Visitations of the Midsummer Quarter, 1895 and the Michaelmas Quarter, 1897. <!was asleep on both occasions>\n\n## PENHALLOW, Aldous\n\nCurate of St Vane's. Ordained in the Michaelmas Quarter, 1890. Lean; dark; a port-wine mark at the left temple. Lodges in the chapel house.\n\nTwice admonished, in the Christmas Quarter, 1897 and the Midsummer Quarter, 1898, for omitting the Prayer for the Emergency Authority. <!says he forgot>\n\nThe Bishop notes that he does not forget the other prayers.\n\n## Other Posts\n\nSt Vane's keeps no verger, sexton or clerk.\n\n! The Liberty of St Vane is old sanctuary ground. The Watch enters it by courtesy only.",
+		"known": {
+			"Author": "The compiler of the Diocesan clergy list",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-02T22:38:34.020Z"
+	},
+	"light:clergy-list": {
+		"status": "accepted",
+		"title": "Diocesan clergy list (extract): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Printed. Annotated in the margin in pencil.",
+		"updated": "2026-12-02T22:31:40.613Z"
 	}
 }
