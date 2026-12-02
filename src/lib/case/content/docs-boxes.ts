@@ -4,6 +4,7 @@ import type { CaseDocument } from '../types';
 export const BOX_DOCUMENTS: CaseDocument[] = [
 	{
 		id: 'minute',
+		annotators: ['pell'],
 		title: "Registrar's minute",
 		shelf: 'The Lamp file',
 		form: 'typed',
@@ -29,7 +30,7 @@ You are, of course, required to ensure your records adhere to the modern calenda
 
 ~ [[pell|O. Pell]], [[registrar|Registrar]]
 
-!r [[d-op|O.P.]]`
+! [[d-op|O.P.]]`
 	},
 	{
 		id: 'tibbs-note',
@@ -122,7 +123,7 @@ I am tired of the dark; are you?
 		title: "Constable Lanyard's report",
 		shelf: 'The Lamp file',
 		form: 'hand',
-		face: 'rough',
+		face: 'fist',
 		stock: 'watch-blue',
 		medium: 'pencil-soft',
 		source: { type: 'box', box: 0 },
@@ -172,6 +173,7 @@ the 1st of Smoke falls on Wednesday the 2nd of November, OR 1899.`
 	},
 	{
 		id: 'referral',
+		annotators: ['thackaberry'],
 		title: 'Reference upwards from the Committee of Letters',
 		shelf: 'The Lamp file',
 		form: 'typed',
@@ -193,11 +195,12 @@ The paper is referred to the [[department|Department of Continuance]].
 
 Signed for the Committee by the member sitting:
 
-~g [[thackaberry|C. Thackaberry]], [[dean|Dean of Law]]`
+~@1 [[thackaberry|C. Thackaberry]], [[dean|Dean of Law]]`
 	},
 	// Box 1: sent down when the first head is countersigned.
 	{
 		id: 'hask-schedule',
+		annotators: ['hask'],
 		title: "Mr Hask's schedule of returns",
 		shelf: "Mr Hask's returns",
 		form: 'typed',
@@ -258,7 +261,7 @@ C. Young fellow, fair, soldier's coat too big for him. Scar on the cheek, left.
 		title: "Post 7: persons noted at St Vane's",
 		shelf: "Mr Hask's returns",
 		form: 'hand',
-		face: 'neat',
+		face: 'level',
 		source: { type: 'box', box: 1 },
 		heads: ['s2', 's3', 's4', 's6', 's7'],
 		likenesses: ['lk-e', 'lk-d', 'lk-f', 'lk-t', 'lk-o', 'lk-c2'],
@@ -285,6 +288,7 @@ F. As [[hask|Mr Hask]] directed. Greatcoat, hat pulled down, muffler. Face not g
 	// Box 3: Mr Hask's own papers, taken from him when the sixth head is countersigned.
 	{
 		id: 'hask-memo',
+		annotators: ['pell'],
 		title: 'Most private: Mr Hask to the Registrar',
 		shelf: 'Documents taken from Mr Hask',
 		form: 'typed',
@@ -308,14 +312,14 @@ I have put [[gribble|Gribble]] on F from the day of opening.
 
 ~ [[hask|B. Hask]], [[examiner|Examiner]]
 
-!r Leave is given, with some reluctance. I should prefer that the Findings themselves be allowed to serve as the test. [[d-op|O.P.]]`
+! Leave is given, with some reluctance. I should prefer that the Findings themselves be allowed to serve as the test. [[d-op|O.P.]]`
 	},
 	{
 		id: 'signing-out',
 		title: 'Chancery Row signing-out book',
 		shelf: 'Documents taken from Mr Hask',
 		form: 'hand',
-		face: 'neat',
+		face: 'copybook',
 		stock: 'ledger',
 		wear: ['penknife'],
 		source: { type: 'box', box: 3 },

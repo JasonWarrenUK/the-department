@@ -7,9 +7,9 @@ export const INDEX_DOCUMENTS: CaseDocument[] = [
 		title: 'Diocesan stationery allocation',
 		shelf: 'Registers and lists',
 		form: 'hand',
-		face: 'court',
+		face: 'round',
 		stock: 'canon-laid',
-		source: { type: 'index', terms: ['canon laid', 'bell watermark', 'diocesan stationery', 'stationery office', 'diocese', 'crown wove', 'cathedral', 'st osmar', 'st brannoc', 'st audrey'] },
+		source: { type: 'index', terms: ['canon laid', 'bell watermark', 'diocesan stationery', 'stationery office', 'diocese', 'diocese of ossmary', 'crown wove', 'cathedral', 'st osmar', 'st brannoc', 'st audrey', 'st audrey, scrivel hook'] },
 		heads: ['s2'],
 		particulars: "Handwritten in a trained round hand, black ink. Paper: Canon laid, bell mark. Dated by the Ecclesiastical calendar.",
 		body: `# Allocation of Bell-Marked [[canon-laid|Canon Laid]] for the Michaelmas Quarter, 1899
@@ -146,6 +146,7 @@ VIII. The moveable feasts are hung upon Easter Day as [[kalendar|the Kalendar]] 
 	},
 	{
 		id: 'paschal-letter',
+		annotators: ['registry-pencil'],
 		title: 'Paschal Letter, 1897',
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -170,10 +171,11 @@ Ascension Day falls upon the 14th of May; Whitsunday upon the 24th; Trinity Sund
 
 The alms of Easter Day are for the fabric of [[cathedral|the Cathedral]].
 
-!p No Letter supplied since. The Diocese holds that a Paschal Letter is read and not sent.`
+! No Letter supplied since. The Diocese holds that a Paschal Letter is read and not sent.`
 	},
 	{
 		id: 'clergy-list',
+		annotators: ['registry-pencil'],
 		title: 'Diocesan clergy list (extract)',
 		shelf: 'Registers and lists',
 		form: 'print',
@@ -193,7 +195,7 @@ Twice admonished, in Years 29 and 30, for omitting the [[prayer|Prayer for the E
 
 [[st-vanes|St Vane's]] keeps no verger, sexton or clerk. [[d-curate|The curate]] does the work of all three.
 
-!p The Liberty of St Vane is old sanctuary ground. [[the-watch|The Watch]] enters it by courtesy only.`
+! The Liberty of St Vane is old sanctuary ground. [[the-watch|The Watch]] enters it by courtesy only.`
 	},
 	{
 		id: 'hymn-sheet',
@@ -298,7 +300,7 @@ Believed to go about in the army greatcoat of a brother, since deceased at the f
 		title: "Thrupp's licence and door-book",
 		shelf: 'Day books',
 		form: 'hand',
-		face: 'rough',
+		face: 'crabbed',
 		source: { type: 'index', terms: ['thrupp', 'coyle', 'sump stairs', "thrupp's", 'lodging-house', 'lodging house'] },
 		heads: ['s3', 's4'],
 		particulars: "The licence is a printed form. The door-book leaves are handwritten in ink, a rough hand, and dated by the old reckoning.",
@@ -316,6 +318,7 @@ Monday 17th October. Miss Orrin out with satchel 8, heavy. Mr Fenn abed till noo
 	},
 	{
 		id: 'faculty-lists',
+		annotators: ['registry-pencil'],
 		title: 'Faculty of Law: teaching officers returned',
 		shelf: 'Registers and lists',
 		form: 'typed',
@@ -373,7 +376,7 @@ No change.
 
 No change.
 
-!p In [[university|the University]]'s own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.`
+! In [[university|the University]]'s own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.`
 	},
 	{
 		id: 'committee-minute',
@@ -556,6 +559,7 @@ Ask for either by the number of the machine.`
 	},
 	{
 		id: 'names-register',
+		annotators: ['hask'],
 		title: "Registry of Names: Sault (entry 4417)",
 		shelf: 'Registry of Names',
 		form: 'typed',
@@ -596,7 +600,7 @@ RY 19. The daughter Hesper takes by deed the part AMBROSE, "being my mother's an
 		title: 'Bridge Watch day book',
 		shelf: 'Day books',
 		form: 'hand',
-		face: 'rough',
+		face: 'fist',
 		stock: 'watch-blue',
 		medium: 'pencil-soft',
 		source: { type: 'index', terms: ['bleed bridge', 'bridge watch', 'loake', 'lanyard'] },
@@ -609,9 +613,9 @@ RY 19. The daughter Hesper takes by deed the part AMBROSE, "being my mother's an
 
 6 o'clock. Lamps lit. [[loakes-stall|Loake's stall]] kept by his nephew, [[loake|Loake]] being with the Department.
 
-7 o'clock. [[d-girl|A red-haired girl with a handcart]], covered, crossing to [[liberty|the Liberty]]. Hymn sheets for [[st-vanes|St Vane's]], she said, and turned back the cloth to show the top ones. Passed. At the same hour [[d-clerkly|a clerkly party in a Department greatcoat]] at Loake's stall, buying almanac sheets. The nephew says a regular.
+7 o'clock. [[d-girl|A red-haired girl with a handcart]], covered, crossing to [[liberty|the Liberty]]. Hymn sheets for [[st-vanes|St Vane's]], she said, and turned back the cloth to show them. Passed. At the same hour [[d-clerkly|a clerkly party in a Department greatcoat]] at Loake's stall, buying almanac sheets. The nephew says a regular.
 
-8 o'clock. Fog off [[lye|the Lye]]. Nothing but the [[gas-augur|gas-augurs]] going home.
+8 o'clock. Fog off [[lye|the Lye]]. [[gas-augur|Gas-augurs]] going home as per usual.
 
 9 o'clock. Nothing.
 
@@ -624,7 +628,7 @@ RY 19. The daughter Hesper takes by deed the part AMBROSE, "being my mother's an
 		title: 'Slate of the Ram and Retort',
 		shelf: 'Day books',
 		form: 'hand',
-		face: 'rough',
+		face: 'blunt',
 		source: { type: 'index', terms: ['ram and retort', 'the ram and retort', 'ram & retort', 'the ram'] },
 		heads: ['s4'],
 		particulars: "Handwritten in ink, a rough hand. Dated by the old reckoning.",
@@ -642,6 +646,7 @@ A [[gas-augur|gas-augur]], name not given. Offered to pay in prophecy. Refused.`
 	// The Department's own people, and those who answer to it. None of these bears on a section of the Finding.
 	{
 		id: 'staff-hask',
+		annotators: ['pell'],
 		title: 'Establishment book: Hask',
 		shelf: 'The establishment',
 		form: 'typed',
@@ -660,10 +665,11 @@ Has held in turn that the bread queues of Year 27 were got up by [[old-court|the
 
 Leave taken in twenty years: none. Illness: none. Is believed to lodge somewhere.
 
-!r It has been my experience that Mr Hask reliably finds whatever he has set out to look for. Some care should therefore be taken over what he is asked to look for. [[d-op|O.P.]]`
+! It has been my experience that Mr Hask reliably finds whatever he has set out to look for. Some care should therefore be taken over what he is asked to look for. [[d-op|O.P.]]`
 	},
 	{
 		id: 'staff-pell',
+		annotators: ['pell'],
 		title: 'Establishment book: Pell',
 		shelf: 'The establishment',
 		form: 'typed',
@@ -684,7 +690,7 @@ Leave: no entry.
 
 The page is ruled for a good deal more.
 
-!r I would remind whoever has ruled this page that the Establishment book is kept by the Registrar. [[d-op|O.P.]]`
+! I would remind whoever has ruled this page that the Establishment book is kept by the Registrar. [[d-op|O.P.]]`
 	},
 	{
 		id: 'staff-sault',
@@ -789,6 +795,7 @@ Mr Bellwether has twice asked in writing what the Department is for. He was sent
 	// Laws, instruments and other things the papers speak of. None of these bears on a section of the Finding.
 	{
 		id: 'card-constitution',
+		annotators: ['registry-pencil'],
 		title: "Constitution of the New Era",
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -820,14 +827,15 @@ Restricted Uses: copying, reading aloud
 
 Requisitions Approved: 9 {{+last approval dated RY 24}}
 
-!p Printed copies recalled upon accession of the [[emergency-authority|Emergency Authority]]
+! Printed copies recalled upon accession of the [[emergency-authority|Emergency Authority]]
 
-!p 8,214 returned of 9,000 known print copies
+! 8,214 returned of 9,000 known print copies
 
-!p official commentary in sporadic circulation, latest 300-page edition recalled RY 30`
+! official commentary in sporadic circulation, latest 300-page edition recalled RY 30`
 	},
 	{
 		id: 'card-instrument',
+		annotators: ['registry-pencil'],
 		title: "Emergency Instrument",
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -849,10 +857,11 @@ Clauses: unspecified
 
 Term: unspecified
 
-!p Persons permitted to read it: seven`
+! Persons permitted to read it: seven`
 	},
 	{
 		id: 'card-authority',
+		annotators: ['registry-pencil'],
 		title: "Emergency Authority",
 		shelf: 'Registry cards',
 		form: 'typed',
@@ -874,6 +883,7 @@ See also: [[prayer|Prayer for the Emergency Authority]]`
 	},
 	{
 		id: 'names-act-summary',
+		annotators: ['registry-pencil'],
 		title: "Names Act, RY 4",
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -907,12 +917,13 @@ For the engraving, painting or embroidering of a struck part upon any object: th
 
 For the use of a struck part in speech: no penalty under this Act. {{+officially}}
 
-!p Old names standardised to date: 63
-!p New names resulting: 97
-!p Outstanding standardisations: 81`
+! Old names standardised to date: 63
+! New names resulting: 97
+! Outstanding standardisations: 81`
 	},
 	{
 		id: 'card-oath',
+		annotators: ['registry-pencil'],
 		title: "Oath to the Republic, RY 1",
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -944,11 +955,12 @@ A person declining the Oath to be removed from post, trade or pulpit, without pe
 
 A person so removed not to be employed {{+at all}} by any person who has sworn. {{+exclusions observed for the printing trade, there being too few compositors}}
 
-!p Declined despite official action: 210,235. Files available via requisition.
-!p Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.`
+! Declined despite official action: 210,235. Files available via requisition.
+! Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.`
 	},
 	{
 		id: 'card-medal',
+		annotators: ['registry-pencil'],
 		title: "Barricade Medal",
 		shelf: 'Registry cards',
 		form: 'typed',
@@ -984,6 +996,7 @@ Worn on Founders' Days: not counted {{+fewer each year}}`
 	},
 	{
 		id: 'form-of-prayer',
+		annotators: ['registry-pencil'],
 		title: "A Form of Prayer for the Emergency Authority",
 		shelf: 'Laws and instruments',
 		form: 'print',
@@ -1001,10 +1014,11 @@ That it may please thee to keep the Authority in its watch; to confound those wh
 
 By order of the [[bishop|Bishop]].
 
-!p annual tally required of compliant places of worship (to retain tax exemptions)`
+! annual tally required of compliant places of worship (to retain tax exemptions)`
 	},
 	{
 		id: 'card-proclamation',
+		annotators: ['registry-pencil'],
 		title: "Last Royal Proclamation",
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -1040,6 +1054,7 @@ Restricted Uses: none {{+framing is noted}}`
 	},
 	{
 		id: 'card-lamp',
+		annotators: ['registry-pencil'],
 		title: "Unlit Lamp",
 		shelf: 'Registry cards',
 		form: 'typed',
@@ -1065,12 +1080,13 @@ Reported: #3, #5
 
 Referred By: [[committee-of-letters|Committee of Letters]] {{+has declined to see the earlier numbers}}
 
-!p #3 reported by a constable of [[the-watch|the Watch]]; admitted to reading it twice
+! #3 reported by a constable of [[the-watch|the Watch]]; admitted to reading it twice
 
-!p #5 reported by a ratepayer; wished to know when #6 was due`
+! #5 reported by a ratepayer; wished to know when #6 was due`
 	},
 	{
 		id: 'card-battalion',
+		annotators: ['registry-pencil'],
 		title: "Seventh Labour Battalion",
 		shelf: 'Registry cards',
 		form: 'typed',
@@ -1096,6 +1112,7 @@ Deaths on File: entered singly {{+on each person's notice of removal}}`
 	},
 	{
 		id: 'augurs',
+		annotators: ['registry-pencil'],
 		title: "Standing instruction: gas-augurs",
 		shelf: 'Laws and instruments',
 		form: 'typed',
@@ -1103,25 +1120,36 @@ Deaths on File: entered singly {{+on each person's notice of removal}}`
 		source: { type: 'index', terms: ['gas augur', 'gas augurs', 'augur', 'augurs', 'augury', 'retorts', 'prophecy'] },
 		heads: [],
 		particulars: "Typed without flaw.",
-		body: `# Standing instruction as to [[gas-augur|gas-augurs]]
+		body: `# Standing Instruction as to [[gas-augur|Gas-Augurs]]
 ## [[department|Department of Continuance]]
 
-Gas-augurs read the flame at [[retorts|the Retorts]] and are found wherever there is a mantle. They hold no licence, no office being willing to say what the licence would be for.
+At all times, to (i) read the flame at [[retorts|the Retorts]] and (ii) be present wherever there is a mantle.
 
-A prophecy is to be taken down, dated and filed. It is never to be put in a Finding.
+For no reason to be required to display a licence, inspection of such being restricted to {redacted}.
 
-The file is compared with events each Founders' Day. For Year 30: prophecies filed, 212. Borne out, 9. Borne out in a manner nobody had foreseen, 40. Not yet due, the rest.
+On ascertainment of a prophecy, to (i) make a dated written verbatim copy and (ii) file said copy, ensuring that (iii) said copy is never quoted in other formats including, but not limited to, (a) Findings, (b) Index Cards, (c) {redacted}.
 
-An augur who foretells the fall of the Authority is to be taken up. An augur who foretells its continuance is to be thanked, and his name kept.
+At each first Founders' Day, files to be compared with events {{+RY 30: prophecies filed, 212. Borne out, 9. Borne out misleadingly, 40. Contradicted, 4. Contradicted catastrophically, 1.}}
+
+### Regarding Prophecies Concerning the [[emergency-authority|Emergency Authority]]
+
+In the event that an augur foretells the fall of the Authority, said augur to be taken up.
+
+In the event that an augur foretells its continuance, said augur is to be thanked and their name kept on file.
+
+### Exclusions & Caveats
 
 Reading by coal fire, candle or tallow lamp is not augury within this instruction and is not to be filed.
 
-No augur is to be paid by this Department in money. No officer is to accept payment from an augur in kind.
+No augur is to be paid by this Department in money.
+
+No officer is to accept payment from an augur in kind.
 
 An officer who lodges in the same house as an augur is to say so.`
 	},
 	{
 		id: 'card-court',
+		annotators: ['registry-pencil'],
 		title: "Pensioners of the Old Court",
 		shelf: 'Registry cards',
 		form: 'typed',
@@ -1195,7 +1223,7 @@ Names: standardised under the [[names-act|Names Act]] {{+both halves in use at t
 
 14. These Orders take effect on the date of their issue and are to be treated as having been in force since the first infraction committed under them.
 
-[^1] Where a "fact" not contained within the Registry is asserted by documentation, said documentation is to be investigated by { insert subdepartment of Department of Continuance }
+[^1] Where a "fact" not contained within the Registry is asserted by documentation, said documentation is to be investigated by the [[supplementary-registration|Sub-Department of Supplementary Registration]].
 
 [^2] This clause includes (but is not limited to) withdrawals and requisitions of records generated under this clause.
 
@@ -1203,13 +1231,402 @@ Names: standardised under the [[names-act|Names Act]] {{+both halves in use at t
 
 [^4] An infraction that cannot be graded is a category two infraction.`
 	},
+	// Cards for the things a slip can name that no other paper is filed under, so that every slip that is not a mystery has something to find. None of these bears on a section of the Finding, and none names a person.
+	{
+		id: 'card-sub-registration',
+		annotators: ['registry-pencil'],
+		title: 'Sub-Department of Supplementary Registration',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['sub-department of supplementary registration', 'sub-department', 'supplementary registration'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[supplementary-registration|SUB-DEPARTMENT OF SUPPLEMENTARY REGISTRATION]] {{+RY 20}}
+
+## Duty
+
+Attached To: [[department|Department of Continuance]]
+
+Investigates: documentation asserting a fact the [[registry|Registry]] does not hold
+
+Outcome: the fact is entered in the Registry {{+to be reviewed}}
+
+## Establishment
+
+Officers: 1 {{+on loan from the Registry}}
+
+Premises: none {{+uses the Registry's}}
+
+## Business
+
+Referred: 212
+
+Entered: 4 {{+all four asserted by the Registry}}`
+	},
+	{
+		id: 'card-quillet-posts',
+		annotators: ['registry-pencil'],
+		title: 'Quillet: posts',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['posts of the quillet', 'professor of canon law', 'lecturer in civil law', 'lecturer in jurisprudence', 'reader in conveyances', 'student of law', 'student of natural philosophy'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[quillet|QUILLET]], POSTS OF
+
+## Teaching
+
+[[canon-law-prof|Professor of Canon Law]]: 1 chair
+
+[[lect-civil|Lecturer in Civil Law]]: 1 place
+
+[[lect-juris|Lecturer in Jurisprudence]]: 1 place
+
+[[reader-conveyances|Reader in Conveyances]]: 1 place {{+unpaid in the long vacation}}
+
+Oath Required: all teaching posts
+
+## Study
+
+[[student-law|Student of Law]]: matriculated by the [[faculty-of-law|Faculty of Law]]
+
+[[student-natphil|Student of Natural Philosophy]]: matriculated by the [[university|University]] {{+a third on scholarship}}
+
+Called to the Colours: from the class of Year 27 {{+fewer return than are called}}`
+	},
+	{
+		id: 'card-press-trades',
+		annotators: ['registry-pencil'],
+		title: 'Press trades',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['press trades', 'master printer', 'press-hand', 'pressman', 'compositor', 'reader for the press', 'proof-reader'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: PRESS TRADES
+
+## Licence
+
+Issued By: [[licensing-office|Licensing Office]]
+
+Held By: the [[master-printer|master printer]] {{+one press to a licence}}
+
+Matter Licensed: sacred; handbills; bills of mortality; other {{+nobody holds a licence for other}}
+
+## Hands
+
+Licensed: none
+
+[[press-hand|Press-Hand]]: assists at the press
+
+[[pressman|Pressman]]: works the press
+
+[[compositor|Compositor]]: sets the type
+
+[[proof-reader|Reader for the Press]]: reads the proofs
+
+## Oath
+
+Required Of: the master and every hand who handles copy`
+	},
+	{
+		id: 'card-booksellers',
+		annotators: ['registry-pencil'],
+		title: 'Booksellers',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['bookseller', 'booksellers'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[bookseller|BOOKSELLERS]]
+
+## Licence
+
+Issued By: [[licensing-office|Licensing Office]]
+
+Kinds: shop; stall
+
+## Stalls
+
+Licensed: 41
+
+On [[bleed-bridge|Bleed Bridge]]: 9 {{+the Watch counts 12}}`
+	},
+	{
+		id: 'card-salons',
+		annotators: ['registry-pencil'],
+		title: 'Salons',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['salon', 'salons', 'keeper of a salon'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[salon|SALON]], KEEPERS OF
+
+## Licence
+
+Required: none {{+one has been proposed}}
+
+## Custom
+
+Receives: by invitation, on a fixed day
+
+Guests Entered: none {{+by the host}}
+
+Kept Chiefly By: persons of the [[old-court|old Court]]`
+	},
+	{
+		id: 'card-copyist',
+		annotators: ['registry-pencil'],
+		title: 'Copyist',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['copyist', 'copyists'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[copyist|COPYIST]]
+
+## Grade
+
+Employed In: the copyists' room, [[department|Department of Continuance]]
+
+Duties: fair copies for the file
+
+Entry By: examination
+
+Promoted To: [[examining-clerk|Examining Clerk]] {{+in practice after six years}}`
+	},
+	{
+		id: 'card-precentor',
+		annotators: ['registry-pencil'],
+		title: 'Canon Precentor',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['canon precentor', 'precentor'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[canon-precentor|CANON PRECENTOR]]
+
+## Office
+
+Of: [[cathedral|Cathedral of St Osmar]]
+
+Appointed By: the [[bishop|Bishop]]
+
+Duties: the choir; the order of service
+
+Sits On: [[committee-of-letters|Committee of Letters]] {{+for the Church}}`
+	},
+	{
+		id: 'card-night-porter',
+		annotators: ['registry-pencil'],
+		title: 'Night porter',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['night porter'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[night-porter|NIGHT PORTER]]
+
+## Post
+
+Of: [[chancery-row|No. 9 Chancery Row]]
+
+Hours: 19.00 to 07.00
+
+Duties: the side door
+
+Reports To: the [[senior-clerk|Senior Clerk]] {{+reports nothing}}`
+	},
+	{
+		id: 'card-housekeeper',
+		annotators: ['registry-pencil'],
+		title: 'Housekeeper',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['housekeeper'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[housekeeper|HOUSEKEEPER]]
+
+## Post
+
+Of: a lodging house or court {{+one to a house}}
+
+Paid By: the landlord
+
+Keeps: the night-latch book
+
+Produced To: the [[the-watch|Watch]], on demand`
+	},
+	{
+		id: 'card-actuary',
+		annotators: ['registry-pencil'],
+		title: 'Actuary',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['actuary'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[actuary|ACTUARY]]
+
+## Post
+
+Employed By: the ministries of [[scrivel-hook|Scrivel Hook]]
+
+Computes: pensions; annuities; bread allowances
+
+Tables Kept: 14 {{+the war is not tabulated}}`
+	},
+	{
+		id: 'card-chancery-row',
+		annotators: ['registry-pencil'],
+		title: 'Chancery Row',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['chancery row', 'no. 9 chancery row'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[chancery-row|CHANCERY ROW]]
+
+## Situation
+
+Quarter: [[scrivel-hook|Scrivel Hook]]
+
+No. 9: [[department|Department of Continuance]]
+
+## Entrances
+
+Front: callers {{+by appointment}}
+
+Side: officers {{+signed in and out}}`
+	},
+	{
+		id: 'card-mantle-court',
+		annotators: ['registry-pencil'],
+		title: 'Mantle Court',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['mantle court'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[mantle-court|MANTLE COURT]]
+
+## Situation
+
+Quarter: [[scrivel-hook|Scrivel Hook]]
+
+Use: lodgings for clerks of the Republic
+
+## Keeping
+
+Housekeeper: 1
+
+Night-Latch: set at 22.00 {{+residents hold keys}}`
+	},
+	{
+		id: 'card-scrivel-hook',
+		annotators: ['registry-pencil'],
+		title: 'Scrivel Hook',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['scrivel hook'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[scrivel-hook|SCRIVEL HOOK]]
+
+## Quarter
+
+Of: [[ossmary|Ossmary]]
+
+Contains: [[chancery-row|Chancery Row]]; [[mantle-court|Mantle Court]]; the ministries
+
+Ministries: 7 {{+8 by the Registry's reckoning}}`
+	},
+	{
+		id: 'card-ossmary',
+		annotators: ['registry-pencil'],
+		title: 'Ossmary',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['ossmary'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[ossmary|OSSMARY]]
+
+## City
+
+Capital Of: [[republic|the Republic]]
+
+Standing On: [[lye|the Lye]]
+
+Quarters: [[tallowdrip|Tallowdrip]]; [[retorts|the Retorts]]; [[canon-sump|Canon Sump]]; [[scrivel-hook|Scrivel Hook]]; [[quillet|the Quillet]]; [[liberty|St Vane's Liberty]] {{+the Liberty is counted by courtesy}}`
+	},
+	{
+		id: 'card-lye',
+		annotators: ['registry-pencil'],
+		title: 'Lye',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['lye'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[lye|LYE]]
+
+## River
+
+Flows Through: [[ossmary|Ossmary]]
+
+Crossings Named: [[bleed-bridge|Bleed Bridge]] {{+the others are numbered}}
+
+Persons Recovered, Year 30: 31 {{+by the Watch}}`
+	},
+	{
+		id: 'card-watch',
+		annotators: ['registry-pencil'],
+		title: 'Watch',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['watch', 'city watch'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[the-watch|WATCH]]
+
+## Constitution
+
+Divisions: [[bridge-watch|Bridge Watch]]; others not returned
+
+Officers: [[constable|constables]]; serjeants
+
+Enters [[liberty|St Vane's Liberty]]: by courtesy only
+
+## Distinct From
+
+[[watcher|Watchers]]: officers of this Department {{+often mistaken for it}}`
+	},
 	// Writing machines: for each, the mender's service sheet and the Registry's issue card.
 	{
 		id: 'service-3',
 		title: 'Service sheet: Machine No. 3',
 		shelf: 'Writing machines',
 		form: 'hand',
-		face: 'neat',
+		face: 'careful',
 		source: { type: 'index', terms: ['machine no. 3', 'machine 3', 'no. 3', 'service sheet', 'service sheets', 'mender'] },
 		heads: [],
 		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
@@ -1246,7 +1663,7 @@ Fair copies of other officers' documents are made for the file on this machine a
 		title: 'Service sheet: Machine No. 9',
 		shelf: 'Writing machines',
 		form: 'hand',
-		face: 'neat',
+		face: 'careful',
 		source: { type: 'index', terms: ['machine no. 9', 'machine 9', 'no. 9', 'service sheet', 'service sheets', 'mender'] },
 		heads: [],
 		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
@@ -1281,7 +1698,7 @@ Not since reassigned.`
 		title: 'Service sheet: Machine No. 11',
 		shelf: 'Writing machines',
 		form: 'hand',
-		face: 'neat',
+		face: 'careful',
 		source: { type: 'index', terms: ['machine no. 11', 'machine 11', 'no. 11', 'service sheet', 'service sheets', 'mender'] },
 		heads: [],
 		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
@@ -1320,7 +1737,7 @@ Not since reassigned.`
 		title: 'Service sheet: Machine No. 14',
 		shelf: 'Writing machines',
 		form: 'hand',
-		face: 'neat',
+		face: 'careful',
 		source: { type: 'index', terms: ['machine no. 14', 'machine 14', 'no. 14', 'service sheet', 'service sheets', 'mender'] },
 		heads: ['s5'],
 		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
@@ -1357,7 +1774,7 @@ Not since reassigned. No other officer has signed for this machine.`
 		title: 'Service sheet: Machine No. 17',
 		shelf: 'Writing machines',
 		form: 'hand',
-		face: 'neat',
+		face: 'careful',
 		source: { type: 'index', terms: ['machine no. 17', 'machine 17', 'no. 17', 'service sheet', 'service sheets', 'mender'] },
 		heads: [],
 		particulars: "Handwritten in ink, a careful hand. Officers are written of by given name only.",
@@ -1393,6 +1810,7 @@ Kept in the cupboard of the clerks' room. The cupboard has one key, which is on 
 	},
 	{
 		id: 'measures-act-summary',
+		annotators: ['registry-pencil'],
 		title: "Measures and Days (Rationalisation) Act, RY 2",
 		shelf: 'Laws and instruments',
 		form: 'typed',

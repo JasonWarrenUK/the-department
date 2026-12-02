@@ -38,13 +38,14 @@ function entry(house: HouseEntry): CaseDocument {
 		`Struck Off: ${house.struck ?? 'none'}`
 	];
 	const body = [`# Registry of Names: Entry ${house.number}\n## House of ${house.house}`, ...fields, ...(house.more ? [house.more] : [])].join('\n\n');
-	const pencilled = body.includes('{{+') || body.includes('!p ');
+	const pencilled = body.includes('{{+') || body.includes('! ');
 	return {
 		id: `names-${house.surname}`,
 		title: `Registry of Names: ${capital(house.surname)} (entry ${house.number})`,
 		shelf: 'Registry of Names',
 		form: 'typed',
 		face: 'machine-3',
+		...(pencilled ? { annotators: ['registry-pencil'] } : {}),
 		source: { type: 'index', terms: [house.surname, String(house.number), `entry ${house.number}`] },
 		heads: [],
 		particulars: `A Registry copy, typed without flaw.${pencilled ? ' Annotated in pencil.' : ''}`,
@@ -55,6 +56,7 @@ function entry(house: HouseEntry): CaseDocument {
 export const NAMES_DOCUMENTS: CaseDocument[] = [
 	{
 		id: 'names-registry',
+		annotators: ['registry-pencil'],
 		title: 'Registry of Names',
 		shelf: 'Registry of Names',
 		form: 'typed',
@@ -90,7 +92,7 @@ Open To: officers of this Department {{+and to the house itself, on application;
 	entry({ surname: "marl", number: 7740, house: "[[house-marl|MARL]]", quarter: "[[tallowdrip|Tallowdrip]]", sworn: "no {{+declined, RY 1; file opened}}", persons: "1" }),
 	entry({ surname: "penhallow", number: 8102, house: "[[house-penhallow|PENHALLOW]]", quarter: "[[liberty|St Vane's Liberty]]", entered: "RY 22 {{+transferred from another division}}", persons: "1" }),
 	entry({ surname: "thackaberry", number: 1582, house: "[[thackaberry-lisle|THACKABERRY-LISLE]]", quarter: "[[canon-sump|Canon Sump]] {{+house let since RY 6}}", standardised: "RY 9, under the [[names-act|Names Act]], to THACKABERRY {{+chose the longer}}", sworn: "yes {{+promptly}}", persons: "1", more: "### Of the House at Standardisation\n\nThe head. No others entered." }),
-	entry({ surname: "fenn", number: 6035, house: "[[house-fenn|FENN]]", quarter: "[[retorts|the Retorts]]", persons: "4", struck: "1 {{+at the front, RY 30}}", more: "!p One of the house in default, RY 31." }),
+	entry({ surname: "fenn", number: 6035, house: "[[house-fenn|FENN]]", quarter: "[[retorts|the Retorts]]", persons: "4", struck: "1 {{+at the front, RY 30}}", more: "! One of the house in default, RY 31." }),
 	entry({ surname: "orrin", number: 6871, house: "[[house-orrin|ORRIN]]", quarter: "[[retorts|the Retorts]]", persons: "5 {{+one an augur, unlicensed}}" }),
 	entry({ surname: "quode", number: 3920, house: "[[house-quode|QUODE]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "2" }),
 	entry({ surname: "loake", number: 512, house: "[[house-loake|LOAKE]]", quarter: "[[liberty|St Vane's Liberty]]", persons: "6", struck: "2 {{+both at the front}}" }),

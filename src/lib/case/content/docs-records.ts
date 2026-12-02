@@ -7,6 +7,7 @@ const WICK_HAND = 'Handwritten, an upright hand, quick but exact. The e is made 
 export const RECORD_DOCUMENTS: CaseDocument[] = [
 	{
 		id: 'watch-4-14',
+		annotators: ['hask', 'gribble'],
 		title: 'Post 4 return, 14 Tallow',
 		shelf: 'Watch returns',
 		form: 'hand',
@@ -25,9 +26,9 @@ export const RECORD_DOCUMENTS: CaseDocument[] = [
 19.00 A and C within. Press stopped.
 19.15 C out by the yard door with a parcel in brown paper.
 19.30 A within. Rain.
-^ 20.00 A within. C still in the yard, smoking.
-^ 20.30 Nothing.
-^ 21.00 A within. Put out the shop lamp.
+^@2 20.00 A within. C still in the yard, smoking.
+^@2 20.30 Nothing.
+^@2 21.00 A within. Put out the shop lamp.
 ! 21.00 [[sub-f|Subject F]] at the yard door. Spoke with A. Went away quickly.
 21.30 Nothing.
 21.50 B in by the yard door with the handcart, empty.
@@ -62,7 +63,7 @@ I am to say also that the loft leaks.
 		title: 'Post 7 return, 14 Tallow',
 		shelf: 'Watch returns',
 		form: 'hand',
-		face: 'neat',
+		face: 'level',
 		source: { type: 'record', recordClass: 'watch', keys: ['st-vanes', 'scrape', 'sub-b', 'sub-d', 'sub-e', 'sub-f'], date: { month: 9, day: 14 } },
 		heads: ['s3', 's4', 's6', 's7'],
 		particulars: 'Handwritten in ink throughout, small and level. No line added or amended.',
@@ -89,6 +90,7 @@ I am to say also that the loft leaks.
 	},
 	{
 		id: 'exam-loake',
+		annotators: ['hask'],
 		title: 'Examination of Phineas Loake',
 		shelf: 'Examinations',
 		form: 'typed',
@@ -146,6 +148,7 @@ A. A man who makes candles.`
 	},
 	{
 		id: 'exam-nell',
+		annotators: ['hask'],
 		title: 'Examination of Eleanor Crake',
 		shelf: 'Examinations',
 		form: 'typed',
@@ -390,7 +393,7 @@ I think often of [[g-jonas|Jonas]] this month. It was in October, by the old cou
 		title: 'Opened post: the Verger to the Chandler',
 		shelf: 'Opened post',
 		form: 'hand',
-		face: 'rough',
+		face: 'sloping',
 		stock: 'canon-laid',
 		wear: ['torn-top'],
 		source: { type: 'record', recordClass: 'post', keys: ['verger', 'chandler', 'st-vanes'], date: { month: 9, day: 6 } },
@@ -437,7 +440,7 @@ Burn this. You will not; you keep everything.
 	}
 ];
 
-const PERSONAL = 'A personal file of the Department, typed without flaw. Brought up from the strongroom.';
+const PERSONAL = 'Typed without flaw.';
 
 const personalFile = (person: string, name: string, heads: string[], body: string): CaseDocument => ({
 	id: `file-${person}`,
@@ -448,7 +451,7 @@ const personalFile = (person: string, name: string, heads: string[], body: strin
 	source: { type: 'personal', person },
 	heads,
 	particulars: PERSONAL,
-	body: `# Personal file. ${name}\n\n${body}`
+	body: `# ${name}\n\n${body}`
 });
 
 const crossSheet = (strings: number, heads: string[], body: string): CaseDocument => ({
@@ -457,6 +460,7 @@ const crossSheet = (strings: number, heads: string[], body: string): CaseDocumen
 	shelf: 'Cross-index sheets',
 	form: 'typed',
 	face: 'machine-3',
+	...(/^! /m.test(body) ? { annotators: ['registry-pencil'] } : {}),
 	source: { type: 'cross', strings },
 	heads,
 	particulars: 'Typed without flaw. A sheet from the cross-index.',
@@ -497,49 +501,49 @@ The eleven connections now confirmed on your board were drawn from the index onc
 
 He then drew a twelfth card, which you have not asked for and which is not released to clerks.
 
-!p [[registry|The Registry]] does not comment on what its officers ask of it.`)
+! [[registry|The Registry]] does not comment on what its officers ask of it.`)
 ];
 
 /** Personal files, released in threes as persons are established on the board. */
 export const PERSONAL_DOCUMENTS: CaseDocument[] = [
-	personalFile('loake', 'LOAKE, Phineas', [], `Bookseller, [[bleed-bridge|Bleed Bridge]]. Lost the eye in Year One, on which side he has never satisfactorily said.
+	personalFile('loake', 'LOAKE, Phineas', [], `Bookseller, [[bleed-bridge|Bleed Bridge]]. Lost eye in Year One, circumstances unconfirmed.
 
-Sells almanacs, ballads, concordances and whatever is put under them. Holds no opinions. Holds stock.`),
-	personalFile('crake', 'CRAKE, Josiah', ['s2'], `Master printer, [[tallowdrip|Tallowdrip]]. Fought at the [[bleed-bridge|Bleed Bridge]] barricade in Year One. Has since voted, when there were votes.
+Sells almanacs, ballads, concordances and other miscellany. Holds stock.`),
+	personalFile('crake', 'CRAKE, Josiah', ['s2'], `Master printer, [[tallowdrip|Tallowdrip]]. Fought at the [[bleed-bridge|Bleed Bridge]] barricade in Year One. Has voted in every election held.
 
 In Year 30 was heard to say in [[ram-retort|the Ram and Retort]] that he had not pulled down one carriage to be run over by another.
 
-Not a Court man. Worse: a believer.`),
+Not of the [[old-court|old Court]]. A believer in [[republic|the Republic]].`),
 	personalFile('nell', 'CRAKE, Eleanor, called Nell', ['s3'], `Press-hand at the yard in [[tallowdrip|Tallowdrip]]. Born Year 12. No opinions on file.
 
-Carries. Was taught her letters by [[d-curate|the curate]] of [[st-vanes|St Vane's]], and has been observed not to need them.`),
-	personalFile('marl', 'MARL, Ezekiel', ['s2'], `Compositor. Declined the [[oath|Oath]] in Year One. Has set type for [[republic|the Republic]] for thirty years without once agreeing with it.
+Carries. Was taught her letters by [[d-curate|the curate]] of [[st-vanes|St Vane's]].`),
+	personalFile('marl', 'MARL, Ezekiel', ['s2'], `Compositor. Declined the [[oath|Oath]] in Year One. Has set type for [[republic|the Republic]] for thirty years.
 
-Keeps a proclamation. Harmless, which is to say he had never before been asked to do harm.`),
+Keeps a proclamation. Assessed harmless.`),
 	personalFile('fenn', 'FENN, Tobias', ['s3'], `[[student-law|Student of Law]]; defaulter. Brother killed at the front, Year 30.
 
-Does not appear to hold opinions. Holds a grudge, which travels further. Carries for money. Will talk. Recommend he be allowed to.`),
-	personalFile('penhallow', 'PENHALLOW, Aldous', ['s2'], `Curate of [[st-vanes|St Vane's]]. Believes. This is unusual and has been remarked on by his superiors.
+No opinions recorded. Holds a grudge. Carries for money. Will talk. Recommend he be allowed to.`),
+	personalFile('penhallow', 'PENHALLOW, Aldous', ['s2'], `Curate of [[st-vanes|St Vane's]]. Devout. Remarked on by his superiors.
 
 Is understood to hold that [[church|the Church]]'s blessing of the Authority is void, "having been given to three governments running".
 
-Protected by [[liberty|the Liberty]] and by the [[bishop|Bishop]]'s dislike of scandal.`),
+Resident in [[liberty|the Liberty]]. The [[bishop|Bishop]] has not proceeded beyond admonition.`),
 	personalFile('ambrose', 'AMBROSE, Hesper, Dr', ['s6'], `[[lect-juris|Lecturer in Jurisprudence]], [[quillet|the Quillet]]. Appointed Year 22 on [[d-dean|the Dean]]'s nomination.
 
 Formerly SAULT: see the [[names-register|Registry of Names]], entry 4417.
 
-In Year 24 applied for leave to marry a lecturer of the same Faculty. The application lapsed upon his removal from it. She has not since applied for anything.
+In Year 24 applied for leave to marry a lecturer of the same Faculty. The application lapsed upon his removal from it. No further application on file.
 
-Lectures on the law of emergencies, historically, with the approved commentary, and is said to read the commentary aloud in a particular voice.`),
+Lectures on the law of emergencies, historically, with the approved commentary.`),
 	personalFile('thrupp', 'THRUPP, Abigail', [], `Lodging-house keeper, [[sump-stairs|Sump Stairs]]. Widow of a Watch serjeant.
 
-Knows everything in her house and volunteers none of it. No politics beyond the rent.`),
-	personalFile('orrin', 'ORRIN, Maud', ['s3'], `[[student-natphil|Student of Natural Philosophy]], on a scholarship. Of [[retorts|the Retorts]]: father a retort-man, mother reads the flame for pennies.
+Answers questions put to her; volunteers nothing. No political opinions recorded.`),
+	personalFile('orrin', 'ORRIN, Maud', ['s3'], `[[student-natphil|Student of Natural Philosophy]], on a scholarship. Of [[retorts|the Retorts]]: father a retort-man, mother a [[gas-augur|gas-augur]].
 
-Believes in combustion. Has been heard to say that a society, like a gas, takes the shape of whatever contains it.`),
+Studies combustion. Has been heard to say that a society, like a gas, takes the shape of whatever contains it.`),
 	personalFile('thackaberry', 'THACKABERRY, Cornelius, Professor', ['s5'], `[[dean|Dean of Law]]. Formerly [[thackaberry-lisle|THACKABERRY-LISLE]]; standardised Year Nine. Tutor in law to the late King's nephews. Took the [[oath|Oath]] promptly.
 
-Sits on the [[committee-of-letters|Committee of Letters]], where he is valued for finding nothing.
+Sits on the [[committee-of-letters|Committee of Letters]].
 
 Dines at [[canon-sump|Canon Sump]] on Thursdays. Taught both [[ambrose|Ambrose]] and [[varley|Varley]], and stood sponsor for Ambrose's appointment.`),
 	personalFile('varley', 'VARLEY, Jonas', ['s5', 's6'], `[[lect-civil|Lecturer in Civil Law]]. File closed Year 25.
@@ -547,12 +551,12 @@ Dines at [[canon-sump|Canon Sump]] on Thursdays. Taught both [[ambrose|Ambrose]]
 Reopened Year 31 by [[hask|Mr Hask]], who has drawn one document from it and returned it: the information received.`),
 	personalFile('quode', 'QUODE, Silas', ['s5'], `Porter of [[quillet|the Quillet]] since Year 14. On the informants' list since Year 20.
 
-Thorough; unimaginative. Writes everything in capitals because, he says, nobody argues with capitals.
+Thorough. Writes everything in capitals; says nobody argues with capitals.
 
-Believes he is unsuspected. He is correct only as regards the Faculty.`),
+Unsuspected by the Faculty.`),
 	personalFile('garrick', 'GARRICK, Euphemia', ['s5'], `Formerly [[garrick-thorne|GARRICK-THORNE]]. Receives.
 
-The Department has entered her cellar twice. She holds no opinion she could spell and is in no danger of printing one.
+The Department has entered her cellar twice. Assessed no danger to [[republic|the Republic]].
 
-[[hask|Mr Hask]] dissents from this view.`)
+[[hask|Mr Hask]] dissents from this assessment.`)
 ];

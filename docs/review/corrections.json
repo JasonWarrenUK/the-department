@@ -411,9 +411,9 @@
 		"status": "rebuilt",
 		"title": "Registrar's minute",
 		"where": "Paper, filed under \"The Lamp file\"",
-		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters, who are frightened by the things they have read, to this Department.\n\nMr Hask requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n!r O.P.",
+		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters, who are frightened by the things they have read, to this Department.\n\nMr Hask requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
 		"note": "[1] if we already have an established legal document/mechanism named in our worldbuilding, it should be inserted here. If not, work with me to name one.",
-		"updated": "2026-11-29T22:19:21.813Z"
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:minute": {
 		"status": "rebuilt",
@@ -440,8 +440,8 @@
 		"status": "rebuilt",
 		"title": "Names Act, RY 2",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# NAMES ACT, RY 4\n\n## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION\n\nA name of two parts joined to be held a name of the late Court.\n\nEvery house bearing such a name to be standardised to one part, and the standardisation to be entered in the Registry of Names.\n\nThe part retained to be chosen by the head of the house within thirty days of notice.\n\nIn default of choice, the registering officer to choose. <!generally chooses the shorter>\n\n## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED\n\nA person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. <!dangerous, because it invites obvious questions>\n\nA part so taken to pass to the children of that person and to no other member of the house.\n\n## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS\n\nFor the use of a struck part upon any paper: five shillings, and the paper.\n\nFor the engraving, painting or embroidering of a struck part upon any object: the object.\n\nFor the use of a struck part in speech: no penalty under this Act. <!officially>\n\n!p Old names standardised to date: 63\n!p New names resulting: 97\n!p Outstanding standardisations: 81",
-		"updated": "2026-11-29T23:38:38.173Z"
+		"original": "# NAMES ACT, RY 4\n\n## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION\n\nA name of two parts joined to be held a name of the late Court.\n\nEvery house bearing such a name to be standardised to one part, and the standardisation to be entered in the Registry of Names.\n\nThe part retained to be chosen by the head of the house within thirty days of notice.\n\nIn default of choice, the registering officer to choose. <!generally chooses the shorter>\n\n## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED\n\nA person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. <!dangerous, because it invites obvious questions>\n\nA part so taken to pass to the children of that person and to no other member of the house.\n\n## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS\n\nFor the use of a struck part upon any paper: five shillings, and the paper.\n\nFor the engraving, painting or embroidering of a struck part upon any object: the object.\n\nFor the use of a struck part in speech: no penalty under this Act. <!officially>\n\n! Old names standardised to date: 63\n! New names resulting: 97\n! Outstanding standardisations: 81",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:names-act-summary": {
 		"status": "rebuilt",
@@ -454,8 +454,8 @@
 		"status": "rebuilt",
 		"title": "Oath to the Republic, RY 1",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# OATH TO THE REPUBLIC, RY 1\n\n## ON THE FORM OF THE OATH\n\n\"I hold to this Republic and to no other entity. I foreswear the shackles of counter-revolutionary thought<!undefined>, inequality of status<!loosely defined> and false veneration of outdated concepts.<!defined however it needed>\"\n\nThe Oath to be taken standing, bareheaded and aloud, before two witnesses who have themselves taken it.\n\n## ON THOSE REQUIRED TO SWEAR <!everyone>\n\nEvery person holding a public post.\n\nEvery person holding a licence to trade.\n\nEvery person holding a pulpit.\n\nEvery person in the employ of any of these, where that person handles paper, money or keys.\n\n### ON REFUSAL\n\nA person declining the Oath to be removed from post, trade or pulpit, without pension.\n\nA person so removed not to be employed <!at all> by any person who has sworn. <!exclusions observed for the printing trade, there being too few compositors>\n\n!p Declined despite official action: 210,235. Files available via requisition.\n!p Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.",
-		"updated": "2026-11-29T23:38:38.174Z"
+		"original": "# OATH TO THE REPUBLIC, RY 1\n\n## ON THE FORM OF THE OATH\n\n\"I hold to this Republic and to no other entity. I foreswear the shackles of counter-revolutionary thought<!undefined>, inequality of status<!loosely defined> and false veneration of outdated concepts.<!defined however it needed>\"\n\nThe Oath to be taken standing, bareheaded and aloud, before two witnesses who have themselves taken it.\n\n## ON THOSE REQUIRED TO SWEAR <!everyone>\n\nEvery person holding a public post.\n\nEvery person holding a licence to trade.\n\nEvery person holding a pulpit.\n\nEvery person in the employ of any of these, where that person handles paper, money or keys.\n\n### ON REFUSAL\n\nA person declining the Oath to be removed from post, trade or pulpit, without pension.\n\nA person so removed not to be employed <!at all> by any person who has sworn. <!exclusions observed for the printing trade, there being too few compositors>\n\n! Declined despite official action: 210,235. Files available via requisition.\n! Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:card-oath": {
 		"status": "rebuilt",
@@ -468,8 +468,8 @@
 		"status": "rebuilt",
 		"title": "Index card: the Constitution of Year One",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# Registry Card: CONSTITUTION OF THE NEW ERA <!RY 1>\n\n## Articles\n\nOriginally Drafted: 77\n\nRepealed: none\n\nSuspended: none\n\nCurrently In Force: <~77> <!~79> <!83>\n\n## Copies\n\nHeld: 1 <!strongroom>\n\nManner of Access: It may be consulted on-premises <!chaperoned> upon submission of a Requisition Slip signed by the Registrar\n\nRestricted Uses: copying, reading aloud\n\n### Log of Access\n\nRequisitions Approved: 9 <!last approval dated RY 24>\n\n!p Printed copies recalled upon accession of the Emergency Authority\n\n!p 8,214 returned of 9,000 known print copies\n\n!p official commentary in sporadic circulation, latest 300-page edition recalled RY 30",
-		"updated": "2026-11-30T00:04:43.218Z"
+		"original": "# Registry Card: CONSTITUTION OF THE NEW ERA <!RY 1>\n\n## Articles\n\nOriginally Drafted: 77\n\nRepealed: none\n\nSuspended: none\n\nCurrently In Force: <~77> <!~79> <!83>\n\n## Copies\n\nHeld: 1 <!strongroom>\n\nManner of Access: It may be consulted on-premises <!chaperoned> upon submission of a Requisition Slip signed by the Registrar\n\nRestricted Uses: copying, reading aloud\n\n### Log of Access\n\nRequisitions Approved: 9 <!last approval dated RY 24>\n\n! Printed copies recalled upon accession of the Emergency Authority\n\n! 8,214 returned of 9,000 known print copies\n\n! official commentary in sporadic circulation, latest 300-page edition recalled RY 30",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:card-constitution": {
 		"status": "accepted",
@@ -482,8 +482,8 @@
 		"status": "rebuilt",
 		"title": "Index card: the Emergency Instrument",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# Registry Card: EMERGENCY INSTRUMENT\n\nThe instrument by which the Emergency Authority holds its powers while the war lasts.\n\nCanonical Form: manuscript, on vellum\n\nHeld by: the Emergency Council. This Department holds the cover. <!sent down for filing in error, as yet unnoticed>\n\nCopies: none.\n\nClauses: unspecified\n\nTerm: unspecified\n\n!p Persons permitted to read it: seven",
-		"updated": "2026-11-30T00:04:43.218Z"
+		"original": "# Registry Card: EMERGENCY INSTRUMENT\n\nThe instrument by which the Emergency Authority holds its powers while the war lasts.\n\nCanonical Form: manuscript, on vellum\n\nHeld by: the Emergency Council. This Department holds the cover. <!sent down for filing in error, as yet unnoticed>\n\nCopies: none.\n\nClauses: unspecified\n\nTerm: unspecified\n\n! Persons permitted to read it: seven",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:card-instrument": {
 		"status": "accepted",
@@ -510,8 +510,8 @@
 		"status": "rebuilt",
 		"title": "A Form of Prayer for the Emergency Authority",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# A Form of Prayer for the Emergency Authority\n\n## Diocese of Ossmary.\n\n**To be said at evensong in all churches and chapels of the Diocese, after the third collect**\n\nThat it may please thee to keep the Authority in its watch; to confound those who would blur its focus; and to grant it term according to thy will, who alone knowest the end of all things.\n\nBy order of the Bishop.\n\n!p annual tally required of compliant places of worship (to retain tax exemptions)",
-		"updated": "2026-11-30T03:32:08.359Z"
+		"original": "# A Form of Prayer for the Emergency Authority\n\n## Diocese of Ossmary.\n\n**To be said at evensong in all churches and chapels of the Diocese, after the third collect**\n\nThat it may please thee to keep the Authority in its watch; to confound those who would blur its focus; and to grant it term according to thy will, who alone knowest the end of all things.\n\nBy order of the Bishop.\n\n! annual tally required of compliant places of worship (to retain tax exemptions)",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:form-of-prayer": {
 		"status": "accepted",
@@ -581,8 +581,8 @@
 		"status": "rebuilt",
 		"title": "Reference upward from the Committee of Letters",
 		"where": "Paper, filed under \"The Lamp file\"",
-		"original": "# REFERENCE UPWARDS\n\n## Committee of Letters\n\n8 Tallow, RY 31\n\nThe Committee, having read the printed paper styled the Unlit Lamp #7, finds that it falls outside the approved bounds of public letters and is a matter for enquiry (not correction).\n\nThe Committee has not seen #1 to #6, and is satisfied it does not need to.\n\nThe paper is referred to the Department of Continuance.\n\nSigned for the Committee by the member sitting:\n\n~g C. Thackaberry, Dean of Law",
-		"updated": "2026-11-30T04:41:03.160Z"
+		"original": "# REFERENCE UPWARDS\n\n## Committee of Letters\n\n8 Tallow, RY 31\n\nThe Committee, having read the printed paper styled the Unlit Lamp #7, finds that it falls outside the approved bounds of public letters and is a matter for enquiry (not correction).\n\nThe Committee has not seen #1 to #6, and is satisfied it does not need to.\n\nThe paper is referred to the Department of Continuance.\n\nSigned for the Committee by the member sitting:\n\n~@1 C. Thackaberry, Dean of Law",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:referral": {
 		"status": "accepted",
@@ -609,8 +609,8 @@
 		"status": "rebuilt",
 		"title": "Unlit Lamp",
 		"where": "Paper, filed under \"Registry cards\"",
-		"original": "# Registry Card: UNLIT LAMP, THE\n\nDescription: printed paper, one sheet, distributed without charge\n\nImprint: none\n\nSigned: WICK\n\n## Numbers\n\nHeld: #7 <!with the Lamp file, at present out to a clerk>\n\nNot Held: #1, #2, #3, #4, #5, #6\n\nReported: #3, #5\n\nReferred By: Committee of Letters <!has declined to see the earlier numbers>\n\n!p #3 reported by a constable of the Watch; admitted to reading it twice\n\n!p #5 reported by a ratepayer; wished to know when #6 was due",
-		"updated": "2026-11-30T13:31:52.444Z"
+		"original": "# Registry Card: UNLIT LAMP, THE\n\nDescription: printed paper, one sheet, distributed without charge\n\nImprint: none\n\nSigned: WICK\n\n## Numbers\n\nHeld: #7 <!with the Lamp file, at present out to a clerk>\n\nNot Held: #1, #2, #3, #4, #5, #6\n\nReported: #3, #5\n\nReferred By: Committee of Letters <!has declined to see the earlier numbers>\n\n! #3 reported by a constable of the Watch; admitted to reading it twice\n\n! #5 reported by a ratepayer; wished to know when #6 was due",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:card-lamp": {
 		"status": "accepted",
@@ -653,8 +653,8 @@
 		"status": "rebuilt",
 		"title": "Faculty of Law: teaching officers returned",
 		"where": "Paper, filed under \"Registers and lists\"",
-		"original": "# Faculty of Law: Teaching Officers Returned, RY 22 to RY 31\n## Registry, Department of Continuance\n\nCompiled from the returns made each Kindling by the Quillet. The first is entered in full; each return after it is entered only where it differs from the one before.\n\n### RY 22\n\nTHACKABERRY, C., Professor, Dean of Law.\nTOLLADAY, H., Professor of Canon Law.\nVARLEY, J., Mr, Lecturer in Civil Law.\nVETCH, J., Mr, Reader in Conveyances.\nLectureship in Jurisprudence: vacant.\n\n### RY 23\n\nEntered: AMBROSE, H., Dr, Lecturer in Jurisprudence.\n\n### RY 24\n\nNo change.\n\n### RY 25\n\nNot returned: VARLEY, J.\nLectureship in Civil Law: vacant.\n\n### RY 26\n\nNo change.\n\n### RY 27\n\nNo change.\n\n### RY 28\n\nNo change.\n\n### RY 29\n\nNo change.\n\n### RY 30\n\nNo change.\n\n### RY 31\n\nNo change.\n\n!p In the University's own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.",
-		"updated": "2026-12-01T22:52:57.709Z"
+		"original": "# Faculty of Law: Teaching Officers Returned, RY 22 to RY 31\n## Registry, Department of Continuance\n\nCompiled from the returns made each Kindling by the Quillet. The first is entered in full; each return after it is entered only where it differs from the one before.\n\n### RY 22\n\nTHACKABERRY, C., Professor, Dean of Law.\nTOLLADAY, H., Professor of Canon Law.\nVARLEY, J., Mr, Lecturer in Civil Law.\nVETCH, J., Mr, Reader in Conveyances.\nLectureship in Jurisprudence: vacant.\n\n### RY 23\n\nEntered: AMBROSE, H., Dr, Lecturer in Jurisprudence.\n\n### RY 24\n\nNo change.\n\n### RY 25\n\nNot returned: VARLEY, J.\nLectureship in Civil Law: vacant.\n\n### RY 26\n\nNo change.\n\n### RY 27\n\nNo change.\n\n### RY 28\n\nNo change.\n\n### RY 29\n\nNo change.\n\n### RY 30\n\nNo change.\n\n### RY 31\n\nNo change.\n\n! In the University's own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.",
+		"updated": "2026-12-02T14:56:39.000Z"
 	},
 	"light:faculty-lists": {
 		"status": "accepted",
@@ -667,8 +667,8 @@
 		"status": "rebuilt",
 		"title": "Standing Orders of the Registry (extract)",
 		"where": "Paper, filed under \"Laws and instruments\"",
-		"original": "# Standing Orders of the Registry (extract)\n## Department of Continuance\n\n1. Other evidence notwithstanding, a Registry-filed record acts as official recognition regarding the veracity of a \"fact\". [^1]\n\n2. All conclusions and/or assertions must be signed off by the Registrar prior to basing any action upon them.\n\n2a. In the event that the Registrar is unable to sign off conclusions and/or assertions (pursuant to clause 2), remuneration for time lost will be sourced at twice the Registrar's hourly rate from the pay of the clerk that requested said sign off.\n\n3. Removal of Registry-filed items from Department premises is a category two infraction.\n\n4. Each withdrawal and/or requisition from the Registry is to be logged as a record in the Registry. [^2]\n\n5. Time spent by the Registry in the service of a clerk is chargeable to the clerk at the rate set out in clause 2a.\n\n5a. Definitions of \"in the service of a clerk\" are within the sole discretion of the Registrar.\n\n6. An officer engaged upon a matter is deemed to have read every record of the Registry that bears upon it, whether or not the record has been requisitioned. [^3]\n\n*Clauses 7, 7a, 7b & 8 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n9. Founders' Days are non-working days. Officers of the Registry are to attend on them and to take a day's rest in lieu, on a date to be agreed post-hoc.\n\n10. Correspondence addressed to the Registry is to be answered at the time and in the manner of the Registry's choosing.\n\n10a. A reminder is correspondence.\n\n*Clauses 11, 11a, 11b, 11c, 11d & 11e omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n12. Infractions of these Orders are graded from one to five.\n\n12a. A category one infraction is not officially recorded and may be dealt with by discussion.\n\n12b. A category two infraction is penalised by the forfeiture of one day's remuneration and by an entry in the officer's file. [^4]\n\n12bi. Remuneration forfeited pursuant to these Orders is to be paid into the funds of the Registry, to be applied to the cost of administering forfeitures.\n\n12c. An infraction of category three is penalised as the Registrar directs and/or as the Registry determines.\n\n*Clauses 12d, 12e & 13 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n14. These Orders take effect on the date of their issue and are to be treated as having been in force since the first infraction committed under them.\n\n[^1] Where a \"fact\" not contained within the Registry is asserted by documentation, said documentation is to be investigated by { insert subdepartment of Department of Continuance }\n\n[^2] This clause includes (but is not limited to) withdrawals and requisitions of records generated under this clause.\n\n[^3] Save the Registrar, who is deemed to have read every record and is not liable for any of them.\n\n[^4] An infraction that cannot be graded is a category two infraction.",
-		"updated": "2026-12-01T23:28:55.379Z"
+		"original": "# Standing Orders of the Registry (extract)\n## Department of Continuance\n\n1. Other evidence notwithstanding, a Registry-filed record acts as official recognition regarding the veracity of a \"fact\". [^1]\n\n2. All conclusions and/or assertions must be signed off by the Registrar prior to basing any action upon them.\n\n2a. In the event that the Registrar is unable to sign off conclusions and/or assertions (pursuant to clause 2), remuneration for time lost will be sourced at twice the Registrar's hourly rate from the pay of the clerk that requested said sign off.\n\n3. Removal of Registry-filed items from Department premises is a category two infraction.\n\n4. Each withdrawal and/or requisition from the Registry is to be logged as a record in the Registry. [^2]\n\n5. Time spent by the Registry in the service of a clerk is chargeable to the clerk at the rate set out in clause 2a.\n\n5a. Definitions of \"in the service of a clerk\" are within the sole discretion of the Registrar.\n\n6. An officer engaged upon a matter is deemed to have read every record of the Registry that bears upon it, whether or not the record has been requisitioned. [^3]\n\n*Clauses 7, 7a, 7b & 8 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n9. Founders' Days are non-working days. Officers of the Registry are to attend on them and to take a day's rest in lieu, on a date to be agreed post-hoc.\n\n10. Correspondence addressed to the Registry is to be answered at the time and in the manner of the Registry's choosing.\n\n10a. A reminder is correspondence.\n\n*Clauses 11, 11a, 11b, 11c, 11d & 11e omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n12. Infractions of these Orders are graded from one to five.\n\n12a. A category one infraction is not officially recorded and may be dealt with by discussion.\n\n12b. A category two infraction is penalised by the forfeiture of one day's remuneration and by an entry in the officer's file. [^4]\n\n12bi. Remuneration forfeited pursuant to these Orders is to be paid into the funds of the Registry, to be applied to the cost of administering forfeitures.\n\n12c. An infraction of category three is penalised as the Registrar directs and/or as the Registry determines.\n\n*Clauses 12d, 12e & 13 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n14. These Orders take effect on the date of their issue and are to be treated as having been in force since the first infraction committed under them.\n\n[^1] Where a \"fact\" not contained within the Registry is asserted by documentation, said documentation is to be investigated by the Sub-Department of Supplementary Registration.\n\n[^2] This clause includes (but is not limited to) withdrawals and requisitions of records generated under this clause.\n\n[^3] Save the Registrar, who is deemed to have read every record and is not liable for any of them.\n\n[^4] An infraction that cannot be graded is a category two infraction.",
+		"updated": "2026-12-02T11:15:59.561Z"
 	},
 	"light:standing-orders": {
 		"status": "accepted",
@@ -676,5 +676,68 @@
 		"where": "The note above a paper saying what it is made of",
 		"original": "Typed without flaw.",
 		"updated": "2026-12-01T22:47:12.198Z"
+	},
+	"ui:coach:board": {
+		"status": "accepted",
+		"title": "Next-step tip: board",
+		"where": "The tip at the top of the Toolkit",
+		"original": "**Attend to the Board**\nThe faces you marked are pinned there as cards. Each card has three gaps to fill from your Tray.",
+		"updated": "2026-12-02T12:08:24.302Z"
+	},
+	"paper:bridge-book": {
+		"status": "rebuilt",
+		"title": "Bridge Watch day book",
+		"where": "Paper, filed under \"Day books\"",
+		"original": "# Day book, Bleed Bridge\n## Bridge Watch\n\n## Sunday 16th October, 1899\n\n6 o'clock. Lamps lit. Loake's stall kept by his nephew, Loake being with the Department.\n\n7 o'clock. A red-haired girl with a handcart, covered, crossing to the Liberty. Hymn sheets for St Vane's, she said, and turned back the cloth to show them. Passed. At the same hour a clerkly party in a Department greatcoat at Loake's stall, buying almanac sheets. The nephew says a regular.\n\n8 o'clock. Fog off the Lye. Gas-augurs going home as per usual.\n\n9 o'clock. Nothing.\n\n## Monday 17th October\n\n7 in the morning. A young woman with a satchel, crossing to the Schools side. Dark, curled hair. Passed.",
+		"updated": "2026-12-02T12:28:22.552Z"
+	},
+	"light:bridge-book": {
+		"status": "accepted",
+		"title": "Bridge Watch day book: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Handwritten in pencil, a heavy fist. Paper: Watch issue, blue-lined. Dated by the old reckoning.",
+		"updated": "2026-12-02T12:26:25.694Z"
+	},
+	"paper:card-sub-registration": {
+		"status": "rebuilt",
+		"title": "Sub-Department of Supplementary Registration",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: SUB-DEPARTMENT OF SUPPLEMENTARY REGISTRATION <!RY 20>\n\n## Duty\n\nAttached To: Department of Continuance\n\nInvestigates: documentation asserting a fact the Registry does not hold\n\nOutcome: the fact is entered in the Registry <!to be reviewed>\n\n## Establishment\n\nOfficers: 1 <!on loan from the Registry>\n\nPremises: none <!uses the Registry's>\n\n## Business\n\nReferred: 212\n\nEntered: 4 <!all four asserted by the Registry>",
+		"updated": "2026-12-02T12:28:22.552Z"
+	},
+	"light:card-sub-registration": {
+		"status": "accepted",
+		"title": "Sub-Department of Supplementary Registration: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-02T12:12:00.768Z"
+	},
+	"paper:file-loake": {
+		"status": "rebuilt",
+		"title": "Personal file: LOAKE, Phineas",
+		"where": "Paper, filed under \"Personal files\"",
+		"original": "# LOAKE, Phineas\n\nBookseller, Bleed Bridge. Lost eye in Year One, circumstances unconfirmed.\n\nSells almanacs, ballads, concordances and other miscellany. Holds stock.",
+		"updated": "2026-12-02T12:28:22.552Z"
+	},
+	"light:file-loake": {
+		"status": "rebuilt",
+		"title": "Personal file: LOAKE, Phineas: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typed without flaw.",
+		"updated": "2026-12-02T12:28:22.552Z"
+	},
+	"paper:augurs": {
+		"status": "rebuilt",
+		"title": "Standing instruction: gas-augurs",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# Standing Instruction as to Gas-Augurs\n## Department of Continuance\n\nAt all times, to (i) read the flame at the Retorts and (ii) be present wherever there is a mantle.\n\nFor no reason to be required to display a licence, inspection of such being restricted to {redacted}.\n\nOn ascertainment of a prophecy, to (i) make a dated written verbatim copy and (ii) file said copy, ensuring that (iii) said copy is never quoted in other formats including, but not limited to, (a) Findings, (b) Index Cards, (c) {redacted}.\n\nAt each first Founders' Day, files to be compared with events <!RY 30: prophecies filed, 212. Borne out, 9. Borne out misleadingly, 40. Contradicted, 4. Contradicted catastrophically, 1.>\n\n### Regarding Prophecies Concerning the Emergency Authority\n\nIn the event that an augur foretells the fall of the Authority, said augur to be taken up.\n\nIn the event that an augur foretells its continuance, said augur is to be thanked and their name kept on file.\n\n### Exclusions & Caveats\n\nReading by coal fire, candle or tallow lamp is not augury within this instruction and is not to be filed.\n\nNo augur is to be paid by this Department in money.\n\nNo officer is to accept payment from an augur in kind.\n\nAn officer who lodges in the same house as an augur is to say so.",
+		"updated": "2026-12-02T13:52:36.028Z"
+	},
+	"light:augurs": {
+		"status": "accepted",
+		"title": "Standing instruction: gas-augurs: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typed without flaw.",
+		"updated": "2026-12-02T13:51:12.832Z"
 	}
 }
