@@ -37,6 +37,8 @@ export interface Means {
 	form: 'typed' | 'print';
 	/** What the player can see of it on the sheet. Never a machine's number, a printer's name or the source of a stock. */
 	seen: string;
+	/** A document that describes what it leaves on a sheet. Reading that is as good as meeting a sheet made on it. */
+	describedIn?: string;
 	/** What only the designer knows: a machine's number and holder, whose press it is. Never shown. */
 	private?: string;
 }

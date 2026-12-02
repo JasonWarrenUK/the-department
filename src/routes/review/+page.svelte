@@ -6,8 +6,10 @@
 	import { DOCUMENT_BY_ID } from '$lib/case/content';
 	import { playerTokens } from '$lib/game/markup';
 	import { handName } from '$lib/review/hand-names';
-	import { authorshipOf, creditsFor, handLabel, makerOf, type Hand, type Register } from '$lib/review/hands';
-	import { letterOf, resolveMaking, writtenMaking, type Making } from '$lib/review/making';
+	import { knownOf, newDetails, UNKNOWN_SOURCE, type Known, type NewDetail } from '$lib/review/known';
+	import { creditsFor, handLabel, type Hand, type Register } from '$lib/review/hands';
+	import { choiceOf, describeMaking, FORM_LABELS, formsKnown, makersKnown, sameWay, waysKnown } from '$lib/review/making';
+	import type { CaseDocument, DocumentForm } from '$lib/case/types';
 	import { SYNTAX_MARKS } from '$lib/review/syntax';
 
 	interface Correction {
@@ -18,14 +20,14 @@
 		/** The text as it stood when the correction was made. */
 		original: string;
 		text?: string;
-		/** How the document was made, as the reviewer wrote it, where they changed it. */
+		/** How the document was made, where the reviewer changed it, in the words of the lists and nothing more: the game's own ids for an author or a machine would give away who and whose it is to anyone who opened the file. */
 		made?: string;
-		/** What that was worked out to be: who made it, and by what. */
-		making?: Making;
 		/** Why, in the reviewer's words. The most useful part for drawing general lessons. */
 		note?: string;
 		/** Ticked by the reviewer: once the correction is applied, the piece is to come back as not yet reviewed. */
 		keepUnreviewed?: boolean;
+		/** What the reviewer could see of the document's hands at the time, in the words shown. When more can be seen, the piece comes back. */
+		known?: Known;
 		updated: string;
 	}
 
@@ -38,8 +40,12 @@
 	let draft = $state('');
 	let note = $state('');
 	let keepUnreviewed = $state(false);
-	/** How the document in review was made, in the reviewer's words. */
-	let made = $state('');
+	/** How the document in review was made: places in the lists of makers, forms and ways. */
+	let makerAt = $state(0);
+	let form = $state<DocumentForm>('typed');
+	let wayAt = $state(0);
+	/** A saved choice that the lists no longer hold in the same words, because a name has filled out since. It is kept until another is chosen. */
+	let keptMade = $state<string>();
 	let filter = $state<'all' | 'todo' | 'corrected' | 'accepted' | 'rebuilt'>('todo');
 	let saved = $state<'file' | 'browser' | 'unsaved'>('unsaved');
 	let copied = $state(false);
@@ -62,24 +68,33 @@
 					// A paper's source is a deduction where the stock does not say whose it is, until a document that says so has been read.
 					name:
 						credit.hand === 'paper' && credit.named === false && !(credit.revealedBy ?? []).some((revealing) => save.read.includes(revealing))
-							? 'an unknown source'
+							? UNKNOWN_SOURCE
 							: handName(save, tokens, register!.authors[credit.author], credit.hand, DOCUMENT_BY_ID[id].body),
 					material: credit.material
 				}))
 			: [];
 	const reviewed = $derived(documentId ? DOCUMENT_BY_ID[documentId] : undefined);
-	const madeNow = $derived(register && reviewed ? writtenMaking(register, reviewed) : '');
-	const madeChanged = $derived(!!madeNow && made.trim() !== madeNow);
-	const maker = $derived(register && reviewed ? (makerOf(register, reviewed) ?? authorshipOf(register, reviewed.id)?.body) : undefined);
-	const resolved = $derived(register && maker && made.trim() ? resolveMaking(register, made, maker) : undefined);
-	const met = $derived(new Set(save.read.map((id) => DOCUMENT_BY_ID[id]?.face)));
-	/** What a making will look like, as far as the player has met it. */
-	const looks = (making: Making): string =>
-		making.form === 'hand' ? `handwritten${making.medium ? ' in pencil' : ' in ink'}` : met.has(making.face) ? register!.means[making.face].seen : `${making.form === 'typed' ? 'typed on a machine' : 'printed on a press'} you have not met yet`;
+	const makers = $derived(register && reviewed ? makersKnown(save, tokens, register, reviewed) : []);
+	const maker = $derived(makers[makerAt] ?? makers[0]);
+	const forms = $derived(register && reviewed && maker ? formsKnown(save, register, maker, reviewed) : []);
+	const ways = $derived(register && reviewed && maker ? waysKnown(save, register, maker, reviewed, form) : []);
+	const way = $derived(ways[wayAt] ?? ways[0]);
+	const madeChanged = $derived(!!reviewed && !!maker && !!way && (maker !== makers[0] || !sameWay(way, reviewed)));
 	const credits = $derived(documentId ? creditsOf(documentId) : []);
 	/** A correction applied to the game and marked to be looked at again: listed as not yet reviewed. */
 	const reopened = (item: ReviewItem): boolean => corrections[item.id]?.status === 'rebuilt' && !!corrections[item.id].keepUnreviewed;
-	const status = (item: ReviewItem): 'todo' | 'corrected' | 'accepted' | 'rebuilt' => (reopened(item) ? 'todo' : (corrections[item.id]?.status ?? 'todo'));
+	/** What can be seen now of a document's hands. Nothing for any other piece, or where there is no register to read. */
+	const knownNow = (itemId: string): Known | undefined => (register && itemId.startsWith('paper:') ? knownOf(creditsOf(itemId.slice('paper:'.length))) : undefined);
+	/** What has come to light about each reviewed document since its review. */
+	const lit = $derived(
+		Object.fromEntries(
+			seen.flatMap((item): [string, NewDetail[]][] => {
+				const details = corrections[item.id] ? newDetails(corrections[item.id].known, knownNow(item.id) ?? {}) : [];
+				return details.length > 0 ? [[item.id, details]] : [];
+			})
+		)
+	);
+	const status = (item: ReviewItem): 'todo' | 'corrected' | 'accepted' | 'rebuilt' => (reopened(item) || lit[item.id] ? 'todo' : (corrections[item.id]?.status ?? 'todo'));
 	const stale = (item: ReviewItem): boolean => !!corrections[item.id] && corrections[item.id].original !== item.text;
 	const counts = $derived({
 		seen: seen.length,
@@ -108,10 +123,17 @@
 			// The file and the browser's copy can each be ahead of the other: for each piece, the later one stands.
 			const merged = { ...corrections };
 			for (const [id, entry] of Object.entries(onFile)) {
-				if (!merged[id] || entry.updated > merged[id].updated) merged[id] = entry;
+				if (!merged[id] || entry.updated > merged[id].updated) merged[id] = { ...entry, known: entry.known ?? merged[id]?.known };
 			}
 			corrections = merged;
 			saved = 'file';
+			// Entries saved before the ids were left out still carry them, in this browser or in the file.
+			const withIds = Object.values(corrections).filter((entry) => 'making' in entry);
+			for (const entry of withIds) delete (entry as { making?: unknown }).making;
+			// Documents reviewed before this was kept start from what can be seen of them now.
+			const withoutKnown = seen.filter((item) => corrections[item.id] && !corrections[item.id].known && knownNow(item.id));
+			for (const item of withoutKnown) corrections[item.id].known = knownNow(item.id);
+			if (withIds.length + withoutKnown.length > 0) void persist();
 		} catch {
 			saved = 'browser';
 		}
@@ -123,8 +145,27 @@
 		// A reopened piece starts a fresh review: the earlier note is shown beside it, not carried into the new one.
 		note = reopened(item) ? '' : (corrections[item.id]?.note ?? '');
 		const document = item.id.startsWith('paper:') ? DOCUMENT_BY_ID[item.id.slice('paper:'.length)] : undefined;
-		made = (corrections[item.id]?.status === 'corrected' ? corrections[item.id].made : undefined) ?? (register && document ? writtenMaking(register, document) : '');
+		const entry = corrections[item.id]?.status === 'corrected' ? corrections[item.id] : undefined;
+		chooseMaking(document, entry?.made);
+		keptMade = madeChanged ? undefined : entry?.made;
 		keepUnreviewed = corrections[item.id]?.status === 'corrected' && !!corrections[item.id].keepUnreviewed;
+	}
+
+	/** Sets the lists to how a document was corrected to be made, or else to how it is made now. */
+	function chooseMaking(document: CaseDocument | undefined, described?: string): void {
+		makerAt = 0;
+		wayAt = 0;
+		if (!register || !document) return;
+		const choice = choiceOf(save, tokens, register, document, described);
+		makerAt = choice.makerAt;
+		form = choice.form;
+		wayAt = choice.wayAt;
+	}
+
+	/** Someone else may have no handwriting on record: the form falls back to one they can be given. */
+	function makerChosen(): void {
+		if (!forms.includes(form)) form = forms[0];
+		wayAt = 0;
 	}
 
 	async function persist(): Promise<void> {
@@ -146,24 +187,32 @@
 	function record(item: ReviewItem, kind: 'corrected' | 'accepted'): void {
 		const changed = draft.trim() !== item.text.trim();
 		corrections[item.id] = {
-			status: kind === 'accepted' && !changed && !madeChanged ? 'accepted' : 'corrected',
+			status: kind === 'accepted' && !changed && !madeChanged && !keptMade ? 'accepted' : 'corrected',
 			title: item.title,
 			where: item.where,
 			original: item.text,
 			text: changed ? draft : undefined,
-			made: madeChanged ? made.trim() : undefined,
-			making: madeChanged && resolved?.ok ? resolved.making : undefined,
+			made: madeChanged ? describeMaking(maker, way) : keptMade,
 			note: note.trim() || undefined,
 			keepUnreviewed: kind === 'corrected' && keepUnreviewed ? true : undefined,
+			known: knownNow(item.id) ?? corrections[item.id]?.known,
 			updated: new Date().toISOString()
 		};
 		void persist();
 	}
 
+	/** The new details have been looked at and change nothing: the review stands as it was. */
+	function noteDetails(item: ReviewItem): void {
+		corrections[item.id].known = knownNow(item.id);
+		corrections[item.id].updated = new Date().toISOString();
+		void persist();
+	}
+
 	function clear(item: ReviewItem): void {
 		delete corrections[item.id];
+		keptMade = undefined;
 		draft = item.text;
-		made = madeNow;
+		chooseMaking(reviewed);
 		note = '';
 		keepUnreviewed = false;
 		void persist();
@@ -195,6 +244,7 @@
 				{#if saved === 'file'}Saved to docs/review/corrections.json{:else if saved === 'browser'}Saved in this browser only{:else}Not saved{/if}
 			</span>
 			<button onclick={copyAll}>{copied ? 'Copied' : 'Copy all corrections'}</button>
+			<a href="{base}/review/canon">Canon verifier</a>
 			<a href="{base}/">Back to the game</a>
 		</div>
 	</header>
@@ -234,7 +284,7 @@
 										<button class="item {status(item)}" class:open={open === item.id} onclick={() => choose(item)}>
 											<span class="mark" aria-hidden="true">{status(item) === 'corrected' ? '✎' : status(item) === 'rebuilt' ? '⚒' : status(item) === 'accepted' ? '✓' : '·'}</span>
 											<span>{item.title}</span>
-											<span class="state">{status(item) === 'todo' ? 'not reviewed' : status(item)}{#if reopened(item)}, rebuilt from your note{/if}{#if stale(item)}, text since changed{/if}</span>
+											<span class="state">{lit[item.id] ? `${corrections[item.id].status}, new details` : status(item) === 'todo' ? 'not reviewed' : status(item)}{#if reopened(item)}, rebuilt from your note{/if}{#if stale(item)}, text since changed{/if}</span>
 										</button>
 									</li>
 								{:else}
@@ -260,6 +310,13 @@
 				{#if stale(current)}
 					<p class="warn">The text in the game has changed since you last dealt with this piece. The left side shows it as it is now.</p>
 				{/if}
+				{#if lit[current.id]}
+					<p class="warn">
+						New since your review.
+						{#each lit[current.id] as detail (detail.label)}{detail.label}: {detail.was} is now {detail.now}.{' '}{/each}
+						<button onclick={() => noteDetails(current)}>Keep My Review</button>
+					</p>
+				{/if}
 			</div>
 			<section class="pane" aria-label="Existing text">
 				<h3>As it is</h3>
@@ -268,10 +325,30 @@
 			<section class="pane" aria-label="Your corrected text">
 				<h3><label for="draft">As it should be</label></h3>
 				<textarea id="draft" bind:value={draft} spellcheck="true"></textarea>
-				{#if madeNow && resolved}
-					<label for="made">How it was made</label>
-					<input id="made" class="made" bind:value={made} />
-					<p class="muted small" role="status">{resolved.ok ? `This gives: ${looks(resolved.making)}.` : resolved.problem}</p>
+				{#if maker}
+					<!-- Only what the player has met, and never a machine's owner. Places in a list, so that nothing on the page holds an author or a machine by its real id. -->
+					<fieldset class="making">
+						<legend>How it was made</legend>
+						<label>
+							Who
+							<select bind:value={makerAt} onchange={makerChosen}>
+								{#each makers as candidate, at (at)}<option value={at}>{candidate.label}{at === 0 ? ' (as now)' : ''}</option>{/each}
+							</select>
+						</label>
+						<label>
+							How
+							<select bind:value={form} onchange={() => (wayAt = 0)}>
+								{#each forms as candidate (candidate)}<option value={candidate}>{FORM_LABELS[candidate]}</option>{/each}
+							</select>
+						</label>
+						<label>
+							{form === 'hand' ? 'Handwriting' : form === 'typed' ? 'Machine' : 'Press'}
+							<select bind:value={wayAt}>
+								{#each ways as candidate, at (at)}<option value={at}>{candidate.label}</option>{/each}
+							</select>
+						</label>
+					</fieldset>
+					{#if keptMade && !madeChanged}<p class="muted small">Your saved choice: {keptMade}. It is kept unless you choose another.</p>{/if}
 				{/if}
 				<label for="note">Why (optional, but it is what general lessons are drawn from)</label>
 				<textarea id="note" class="note" bind:value={note} rows="2" placeholder="e.g. too jokey for the Registrar; she would not explain herself"></textarea>
@@ -284,7 +361,7 @@
 					<span class="muted">(once this correction is applied, list the piece as not yet reviewed)</span>
 				</label>
 				<div class="row">
-					<button class="primary" onclick={() => record(current, 'corrected')} disabled={(draft.trim() === current.text.trim() && !note.trim() && !madeChanged) || (madeChanged && !resolved?.ok)}>Save correction</button>
+					<button class="primary" onclick={() => record(current, 'corrected')} disabled={(draft.trim() === current.text.trim() && !note.trim() && !madeChanged)}>Save correction</button>
 					<button onclick={() => record(current, 'accepted')} disabled={draft.trim() !== current.text.trim() || madeChanged}>Accept as it is</button>
 					<button onclick={() => (draft = current.text)} disabled={draft === current.text}>Start again from the original</button>
 					{#if corrections[current.id]}<button onclick={() => clear(current)}>Remove my review</button>{/if}
@@ -316,25 +393,6 @@
 						{/each}
 					</dl>
 				{/each}
-				{#if register && madeNow}
-					<h4>How it was made</h4>
-					<dl>
-						<dt><code>by hand</code></dt>
-						<dd>In the author's own handwriting. Add "in ink" or "in pencil" if they use both.</dd>
-						<dt><code>typed</code></dt>
-						<dd>On the author's own machine.</dd>
-						<dt><code>typed on mine</code></dt>
-						<dd>On your machine. A name works too: <code>typed on Tibbs</code>.</dd>
-						<dt><code>printed</code></dt>
-						<dd>On the author's own press. <code>printed on Crake</code> is on someone else's.</dd>
-						<dt><code>Tibbs, typed</code></dt>
-						<dd>Start with a name and a comma to change who made it.</dd>
-						{#each Object.entries(register.means).filter(([face]) => met.has(face)) as [face, means] (face)}
-							<dt><code>on {letterOf(register, face)}</code></dt>
-							<dd>The {means.form === 'typed' ? 'machine' : 'press'} that gives: {means.seen}.</dd>
-						{/each}
-					</dl>
-				{/if}
 				<p class="muted small">A mark says only that something was added. Its pencil or ink comes from who added it, so there is no colour to declare. The annotators are numbered under "Hands on this document".</p>
 				<p class="muted small">Words that can be marked are shown without their marks, and you need not keep which: they are put back when a correction is applied.</p>
 			</section>
@@ -544,12 +602,29 @@
 		border-color: var(--accent);
 	}
 
-	.made {
+	.making {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: var(--space);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.making label {
+		font-size: 0.85rem;
+		color: var(--ink-muted);
+	}
+
+	.making select {
+		display: block;
+		width: 100%;
 		font-family: var(--font-body);
 		font-size: 0.92rem;
 		padding: var(--space);
 		border: 1px solid var(--line);
 		background: var(--surface-raised);
+		color: var(--ink);
 	}
 
 	.note {

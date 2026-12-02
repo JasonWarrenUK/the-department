@@ -3,6 +3,9 @@ import { identify, knownLevel, slipLabelFor, type Save } from '$lib/game/logic';
 import { addedLine, marksIn, slipLabel, type PlayerTokens } from '$lib/game/markup';
 import { shortName, type Author, type Hand } from './hands';
 
+/** What a hand that gives no name is called. */
+export const UNKNOWN_HAND = 'an unknown hand';
+
 /** Which hand wrote a line: an annotator, told by the mark that begins it, or the author. */
 function handOfLine(line: string): Hand {
 	const added = addedLine(line);
@@ -46,5 +49,5 @@ export function handName(save: Save, tokens: PlayerTokens, author: Author, hand:
 	const known = aliases.filter((alias) => marks.some((mark) => mark.slip === alias));
 	if (person && known.some((alias) => identify(save, alias)?.is === person)) return slipLabelFor(save, tokens, person);
 	if (known.length > 0) return known.map((alias) => slipLabel(alias, tokens)).join(' / ');
-	return 'an unknown hand';
+	return UNKNOWN_HAND;
 }
