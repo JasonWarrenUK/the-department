@@ -3,7 +3,7 @@
 	import { UI_TEXT } from '$lib/case/content';
 	import { DOCUMENT_BY_ID, HEAD_LABELS } from '$lib/case/content';
 	import { game } from '$lib/game/game.svelte';
-	import { marksOf, tracker } from '$lib/game/logic';
+	import { byTitle, marksOf, tracker } from '$lib/game/logic';
 
 	let filter = $state('');
 	const wanted = $derived(filter.trim().toLowerCase());
@@ -20,7 +20,7 @@
 			const shelf = DOCUMENT_BY_ID[id].shelf;
 			grouped.set(shelf, [...(grouped.get(shelf) ?? []), id]);
 		}
-		return [...grouped.entries()];
+		return [...grouped.entries()].map(([shelf, ids]): [string, string[]] => [shelf, ids.sort((a, b) => byTitle(DOCUMENT_BY_ID[a].title, DOCUMENT_BY_ID[b].title))]);
 	});
 	const unmarked = (id: string): number => {
 		const marks = marksOf(game.save, id);

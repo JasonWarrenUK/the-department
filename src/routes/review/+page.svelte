@@ -1,15 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
-	import { newSave, type Save } from '$lib/game/logic';
+	import { byTitle, newSave, type Save } from '$lib/game/logic';
 	import { reviewItems, type ReviewGroup, type ReviewItem } from '$lib/review/items';
 	import { DOCUMENT_BY_ID } from '$lib/case/content';
 	import { playerTokens } from '$lib/game/markup';
 	import { handName } from '$lib/review/hand-names';
 	import { knownOf, newDetails, UNKNOWN_SOURCE, type Known, type NewDetail } from '$lib/review/known';
 	import { creditsFor, handLabel, type Hand, type Register } from '$lib/review/hands';
-	import { choiceOf, describeMaking, FORM_LABELS, formsKnown, makersKnown, sameWay, waysKnown } from '$lib/review/making';
-	import type { CaseDocument, DocumentForm } from '$lib/case/types';
+	import { FORM_LABELS } from '$lib/review/making';
+	import { describePaper, paperFrom, paperNow, papersKnown, type PaperChoice } from '$lib/review/paper';
+	import { changesIn, formsIn, NO_ONE, peopleFor, rowsFor, SOMEONE_NEW, waysIn, withBlank, type Known as RowContext, type Row } from '$lib/review/rows';
+	import type { CaseDocument } from '$lib/case/types';
 	import { SYNTAX_MARKS } from '$lib/review/syntax';
 
 	interface Correction {
@@ -22,6 +24,10 @@
 		text?: string;
 		/** How the document was made, where the reviewer changed it, in the words of the lists and nothing more: the game's own ids for an author or a machine would give away who and whose it is to anyone who opened the file. */
 		made?: string;
+		/** Every other hand that was changed or added, by its label, in the same words. */
+		hands?: Record<string, string>;
+		/** The paper, where the reviewer changed it: its stock, watermark and what has been done to it. */
+		paper?: string;
 		/** Why, in the reviewer's words. The most useful part for drawing general lessons. */
 		note?: string;
 		/** Ticked by the reviewer: once the correction is applied, the piece is to come back as not yet reviewed. */
@@ -40,12 +46,11 @@
 	let draft = $state('');
 	let note = $state('');
 	let keepUnreviewed = $state(false);
-	/** How the document in review was made: places in the lists of makers, forms and ways. */
-	let makerAt = $state(0);
-	let form = $state<DocumentForm>('typed');
-	let wayAt = $state(0);
-	/** A saved choice that the lists no longer hold in the same words, because a name has filled out since. It is kept until another is chosen. */
-	let keptMade = $state<string>();
+	/** How the document in review was made: a row for each hand, and a blank one. */
+	let rows = $state<Row[]>([]);
+	let paper = $state<PaperChoice>();
+	/** A saved choice of paper that the lists no longer hold. It is kept until another is chosen. */
+	let keptPaper = $state<string>();
 	let filter = $state<'all' | 'todo' | 'corrected' | 'accepted' | 'rebuilt'>('todo');
 	let saved = $state<'file' | 'browser' | 'unsaved'>('unsaved');
 	let copied = $state(false);
@@ -74,12 +79,16 @@
 				}))
 			: [];
 	const reviewed = $derived(documentId ? DOCUMENT_BY_ID[documentId] : undefined);
-	const makers = $derived(register && reviewed ? makersKnown(save, tokens, register, reviewed) : []);
-	const maker = $derived(makers[makerAt] ?? makers[0]);
-	const forms = $derived(register && reviewed && maker ? formsKnown(save, register, maker, reviewed) : []);
-	const ways = $derived(register && reviewed && maker ? waysKnown(save, register, maker, reviewed, form) : []);
-	const way = $derived(ways[wayAt] ?? ways[0]);
-	const madeChanged = $derived(!!reviewed && !!maker && !!way && (maker !== makers[0] || !sameWay(way, reviewed)));
+	const contextOf = (document: CaseDocument | undefined): RowContext | undefined => (register && document ? { save, tokens, register, document } : undefined);
+	const context = $derived(contextOf(reviewed));
+	const paperLists = $derived(register && reviewed ? papersKnown(save, register, reviewed) : undefined);
+	const rowChanges = $derived(context ? changesIn(context, rows) : {});
+	const paperChanged = $derived.by((): string | undefined => {
+		if (!register || !reviewed || !paper) return undefined;
+		const described = describePaper(paper);
+		return described === describePaper(paperNow(register, reviewed)) ? keptPaper : described;
+	});
+	const madeChanged = $derived(!!rowChanges.made || !!rowChanges.hands || !!paperChanged);
 	const credits = $derived(documentId ? creditsOf(documentId) : []);
 	/** A correction applied to the game and marked to be looked at again: listed as not yet reviewed. */
 	const reopened = (item: ReviewItem): boolean => corrections[item.id]?.status === 'rebuilt' && !!corrections[item.id].keepUnreviewed;
@@ -95,6 +104,10 @@
 		)
 	);
 	const status = (item: ReviewItem): 'todo' | 'corrected' | 'accepted' | 'rebuilt' => (reopened(item) || lit[item.id] ? 'todo' : (corrections[item.id]?.status ?? 'todo'));
+	/** A document and the note on its paper stay together when documents are sorted. */
+	const documentTitle = (item: ReviewItem): string => item.title.replace(/: held to the light$/, '');
+	/** Documents go in order of title. Everything else stays in the order the player meets it. */
+	const inOrder = (listed: ReviewItem[]): ReviewItem[] => [...listed].sort((a, b) => (a.group === 'Papers' ? byTitle(documentTitle(a), documentTitle(b)) : 0));
 	const stale = (item: ReviewItem): boolean => !!corrections[item.id] && corrections[item.id].original !== item.text;
 	const counts = $derived({
 		seen: seen.length,
@@ -146,27 +159,39 @@
 		note = reopened(item) ? '' : (corrections[item.id]?.note ?? '');
 		const document = item.id.startsWith('paper:') ? DOCUMENT_BY_ID[item.id.slice('paper:'.length)] : undefined;
 		const entry = corrections[item.id]?.status === 'corrected' ? corrections[item.id] : undefined;
-		chooseMaking(document, entry?.made);
-		keptMade = madeChanged ? undefined : entry?.made;
+		chooseMaking(document, entry);
 		keepUnreviewed = corrections[item.id]?.status === 'corrected' && !!corrections[item.id].keepUnreviewed;
 	}
 
 	/** Sets the lists to how a document was corrected to be made, or else to how it is made now. */
-	function chooseMaking(document: CaseDocument | undefined, described?: string): void {
-		makerAt = 0;
-		wayAt = 0;
-		if (!register || !document) return;
-		const choice = choiceOf(save, tokens, register, document, described);
-		makerAt = choice.makerAt;
-		form = choice.form;
-		wayAt = choice.wayAt;
+	function chooseMaking(document: CaseDocument | undefined, entry?: Correction): void {
+		const known = contextOf(document);
+		rows = known ? rowsFor(known, entry?.made, entry?.hands) : [];
+		paper = undefined;
+		keptPaper = undefined;
+		if (!known) return;
+		paper = paperNow(known.register, known.document);
+		if (!entry?.paper) return;
+		const found = paperFrom(entry.paper, papersKnown(save, known.register, known.document));
+		if (found) paper = found;
+		else keptPaper = entry.paper;
 	}
 
-	/** Someone else may have no handwriting on record: the form falls back to one they can be given. */
-	function makerChosen(): void {
-		if (!forms.includes(form)) form = forms[0];
-		wayAt = 0;
+	/** Someone else may have nothing in the chosen form: it falls back to one they can be given. */
+	function whoChosen(row: Row): void {
+		row.kept = undefined;
+		const forms = context ? formsIn(context, row) : [];
+		if (forms.length > 0 && !forms.includes(row.form)) row.form = forms[0];
+		row.wayAt = 0;
+		rows = withBlank(rows);
 	}
+
+	function formChosen(row: Row): void {
+		row.kept = undefined;
+		row.wayAt = 0;
+	}
+
+	const rowTitle = (row: Row): string => (row.added && row.who === NO_ONE && !row.kept ? 'Add another author' : handLabel(row.hand));
 
 	async function persist(): Promise<void> {
 		const body = JSON.stringify(corrections, null, '\t');
@@ -187,12 +212,14 @@
 	function record(item: ReviewItem, kind: 'corrected' | 'accepted'): void {
 		const changed = draft.trim() !== item.text.trim();
 		corrections[item.id] = {
-			status: kind === 'accepted' && !changed && !madeChanged && !keptMade ? 'accepted' : 'corrected',
+			status: kind === 'accepted' && !changed && !madeChanged ? 'accepted' : 'corrected',
 			title: item.title,
 			where: item.where,
 			original: item.text,
 			text: changed ? draft : undefined,
-			made: madeChanged ? describeMaking(maker, way) : keptMade,
+			made: rowChanges.made,
+			hands: rowChanges.hands,
+			paper: paperChanged,
 			note: note.trim() || undefined,
 			keepUnreviewed: kind === 'corrected' && keepUnreviewed ? true : undefined,
 			known: knownNow(item.id) ?? corrections[item.id]?.known,
@@ -210,7 +237,6 @@
 
 	function clear(item: ReviewItem): void {
 		delete corrections[item.id];
-		keptMade = undefined;
 		draft = item.text;
 		chooseMaking(reviewed);
 		note = '';
@@ -269,7 +295,7 @@
 				{#each subgroups as subgroup (subgroup)}
 					{@const inSub = inGroup.filter((item) => item.subgroup === subgroup)}
 					{@const seenHere = inSub.filter((item) => item.seen)}
-					{@const shown = seenHere.filter((item) => filter === 'all' || status(item) === filter)}
+					{@const shown = inOrder(seenHere.filter((item) => filter === 'all' || status(item) === filter))}
 					{#if shown.length > 0}
 						<details class="subgroup">
 							<summary>
@@ -325,30 +351,72 @@
 			<section class="pane" aria-label="Your corrected text">
 				<h3><label for="draft">As it should be</label></h3>
 				<textarea id="draft" bind:value={draft} spellcheck="true"></textarea>
-				{#if maker}
+				{#if context}
 					<!-- Only what the player has met, and never a machine's owner. Places in a list, so that nothing on the page holds an author or a machine by its real id. -->
-					<fieldset class="making">
-						<legend>How it was made</legend>
-						<label>
-							Who
-							<select bind:value={makerAt} onchange={makerChosen}>
-								{#each makers as candidate, at (at)}<option value={at}>{candidate.label}{at === 0 ? ' (as now)' : ''}</option>{/each}
-							</select>
-						</label>
-						<label>
-							How
-							<select bind:value={form} onchange={() => (wayAt = 0)}>
-								{#each forms as candidate (candidate)}<option value={candidate}>{FORM_LABELS[candidate]}</option>{/each}
-							</select>
-						</label>
-						<label>
-							{form === 'hand' ? 'Handwriting' : form === 'typed' ? 'Machine' : 'Press'}
-							<select bind:value={wayAt}>
-								{#each ways as candidate, at (at)}<option value={at}>{candidate.label}</option>{/each}
-							</select>
-						</label>
-					</fieldset>
-					{#if keptMade && !madeChanged}<p class="muted small">Your saved choice: {keptMade}. It is kept unless you choose another.</p>{/if}
+					<h3>How it was made</h3>
+					{#each rows as row (row.hand)}
+						<fieldset class="making">
+							<legend>{rowTitle(row)}</legend>
+							<label>
+								Who
+								<select bind:value={row.who} onchange={() => whoChosen(row)}>
+									{#if row.added}<option value={NO_ONE}>No one</option>{/if}
+									{#each peopleFor(context, row) as candidate, at (at)}<option value={at}>{candidate.label}{at === 0 && !row.added ? ' (as now)' : ''}</option>{/each}
+									<option value={SOMEONE_NEW}>Someone new</option>
+								</select>
+							</label>
+							{#if row.who === SOMEONE_NEW}
+								<label>
+									Name
+									<input type="text" bind:value={row.name} oninput={() => (row.kept = undefined)} />
+								</label>
+							{/if}
+							{#if row.who !== NO_ONE && !row.whoOnly}
+								<label>
+									How
+									<select bind:value={row.form} onchange={() => formChosen(row)}>
+										{#each formsIn(context, row) as candidate (candidate)}<option value={candidate}>{FORM_LABELS[candidate]}</option>{/each}
+									</select>
+								</label>
+								<label>
+									{row.form === 'hand' ? 'Handwriting' : row.form === 'typed' ? 'Machine' : 'Press'}
+									<select bind:value={row.wayAt} onchange={() => (row.kept = undefined)}>
+										{#each waysIn(context, row) as candidate, at (at)}<option value={at}>{candidate.label}</option>{/each}
+									</select>
+								</label>
+							{/if}
+						</fieldset>
+						{#if row.kept}<p class="muted small">Your saved choice: {row.kept}. It is kept unless you choose another.</p>{/if}
+					{/each}
+					{#if paper && paperLists}
+						<fieldset class="making">
+							<legend>Paper</legend>
+							<label>
+								Stock
+								<select bind:value={paper.stock} onchange={() => (keptPaper = undefined)}>
+									{#each paperLists.stocks as stock (stock)}<option value={stock}>{stock}</option>{/each}
+								</select>
+							</label>
+							<label>
+								Watermark
+								<select bind:value={paper.watermark} onchange={() => (keptPaper = undefined)}>
+									{#each paperLists.watermarks as watermark (watermark)}<option value={watermark}>{watermark}</option>{/each}
+								</select>
+							</label>
+							<label>
+								Anything else
+								<input type="text" bind:value={paper.also} placeholder="e.g. a new stock, watermark or fold" oninput={() => (keptPaper = undefined)} />
+							</label>
+							{#if paperLists.wear.length > 0}
+								<div class="wear" role="group" aria-label="What has been done to the paper">
+									{#each paperLists.wear as mark (mark)}
+										<label><input type="checkbox" value={mark} bind:group={paper.wear} onchange={() => (keptPaper = undefined)} /> {mark}</label>
+									{/each}
+								</div>
+							{/if}
+						</fieldset>
+						{#if keptPaper}<p class="muted small">Your saved choice: {keptPaper}. It is kept unless you choose another.</p>{/if}
+					{/if}
 				{/if}
 				<label for="note">Why (optional, but it is what general lessons are drawn from)</label>
 				<textarea id="note" class="note" bind:value={note} rows="2" placeholder="e.g. too jokey for the Registrar; she would not explain herself"></textarea>
@@ -616,7 +684,20 @@
 		color: var(--ink-muted);
 	}
 
-	.making select {
+	.making legend {
+		padding: 0;
+		font-size: 0.92rem;
+	}
+
+	.wear {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: calc(var(--space) * 0.5) calc(var(--space) * 2);
+	}
+
+	.making select,
+	.making input[type='text'] {
 		display: block;
 		width: 100%;
 		font-family: var(--font-body);

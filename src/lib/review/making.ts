@@ -3,7 +3,7 @@ import type { CaseDocument, DocumentForm } from '$lib/case/types';
 import type { Save } from '$lib/game/logic';
 import { slipLabel, type PlayerTokens } from '$lib/game/markup';
 import { handName, UNKNOWN_HAND } from './hand-names';
-import { authorOfHand, authorshipOf, describeWriting, handsOfDocument, makerOf, mediumOfWriting, producerOf, type Author, type Register } from './hands';
+import { authorOfHand, authorshipOf, describeWriting, handsOfDocument, makerOf, mediumOfWriting, producerOf, type Author, type Hand, type Register } from './hands';
 
 /**
  * How a document is made, as chosen from three lists in the review: who by, in what form, and by what hand, machine
@@ -78,8 +78,8 @@ export const sameWay = (a: Pick<Way, 'form' | 'face' | 'medium'>, b: Pick<Way, '
 /** A label as it is sorted: by the word that matters. */
 const sortable = (label: string): string => label.replace(/^(the|a|an) /i, '');
 
-/** Who a document can be made by: whoever made it now first, then everyone else the player can name, in order of name. */
-export function makersKnown(save: Save, tokens: PlayerTokens, register: Register, document: CaseDocument): Maker[] {
+/** Who a hand of a document can be, the maker of its marks unless another is named: whoever it is now first, then everyone else the player can name, in order of name. */
+export function makersKnown(save: Save, tokens: PlayerTokens, register: Register, document: CaseDocument, hand: Hand = makerHandOf(register, document)): Maker[] {
 	const known = new Map<string, Maker>();
 	const keyOf = (id: string, label: string): string => `${id}:${isAlias(register.authors[id], label, tokens) ? label : 'named'}`;
 	for (const read of readDocuments(save)) {
@@ -97,11 +97,12 @@ export function makersKnown(save: Save, tokens: PlayerTokens, register: Register
 			known.set(key, maker);
 		}
 	}
-	const id = makerIdOf(register, document);
-	const label = handName(save, tokens, register.authors[id], makerHandOf(register, document), document.body);
+	const id = authorOfHand(register, document, hand) ?? makerIdOf(register, document);
+	const label = handName(save, tokens, register.authors[id], hand, document.body);
 	const named = label === UNKNOWN_HAND ? undefined : known.get(keyOf(id, label));
 	const current = named ?? { author: id, label, hands: [] };
-	addHand(current, handOf(register, document));
+	if (hand === makerHandOf(register, document)) addHand(current, handOf(register, document));
+	if (hand.startsWith('added:')) addHand(current, handOfNotes(register.authors[id]));
 	const others = [...known.values()].filter((maker) => maker !== current).sort((a, b) => sortable(a.label).localeCompare(sortable(b.label), 'en-GB'));
 	return [current, ...others];
 }
@@ -121,13 +122,18 @@ export function formsKnown(save: Save, register: Register, maker: Maker, documen
 }
 
 /** Where in the lists a description stands, or how the document is made now if there is none or it is no longer in them. */
-export function choiceOf(save: Save, tokens: PlayerTokens, register: Register, document: CaseDocument, described?: string): { makerAt: number; form: DocumentForm; wayAt: number } {
-	const makers = makersKnown(save, tokens, register, document);
+export function choiceOf(save: Save, tokens: PlayerTokens, register: Register, document: CaseDocument, described?: string, hand: Hand = makerHandOf(register, document)): { makerAt: number; form: DocumentForm; wayAt: number } {
+	const makers = makersKnown(save, tokens, register, document, hand);
 	for (const [makerAt, maker] of described ? makers.entries() : []) {
 		for (const form of formsKnown(save, register, maker, document)) {
 			const wayAt = waysKnown(save, register, maker, document, form).findIndex((way) => describeMaking(maker, way) === described);
 			if (wayAt >= 0) return { makerAt, form, wayAt };
 		}
+	}
+	if (hand.startsWith('added:')) {
+		const notes = handOfNotes(register.authors[makers[0].author]);
+		const wayAt = notes ? makers[0].hands.findIndex((way) => sameWay(way, notes)) : 0;
+		return { makerAt: 0, form: 'hand', wayAt: Math.max(0, wayAt) };
 	}
 	const wayAt = waysKnown(save, register, makers[0], document, document.form).findIndex((way) => sameWay(way, document));
 	return { makerAt: 0, form: document.form, wayAt: Math.max(0, wayAt) };
