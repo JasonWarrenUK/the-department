@@ -386,22 +386,23 @@ No change.
 		face: 'court-green',
 		source: { type: 'index', terms: ['committee of letters', 'thackaberry', 'committee'] },
 		heads: ['s5'],
-		particulars: 'Handwritten in a fine old-Court round hand. Ink: green. The date is given in the Latin style. The writer makes an ampersand for "and", and gives "the Duration" its capital.',
-		body: `# Minute of sitting
+		particulars: 'Handwritten in a fine old-Court round hand. Ink: green. The date is given in the Latin style.',
+		body: `# Minute of Sitting
 ## [[committee-of-letters|Committee of Letters]]
 
-x Oct.
+X Oct.
 
 Present: [[dean|the Dean of Law]], sitting member; the [[canon-precentor|Canon Precentor]]; Mr [[under-secretary|Under-Secretary]] [[bellwether|Bellwether]].
 
-Read: a printed paper, the seventh of its kind. The Canon found it impious. The Under-Secretary found it actionable. The sitting member found it ill-printed, & said so, & was asked to find something further.
+Read: a printed paper, the seventh of its kind. Members found it variously impious, actionable & ill-printed.
 
-Resolved: to refer upward, that the Department may do for the Duration what the Committee is too polite to do.
+Resolved: to refer upward, the Department having greater powers at their disposal than this committee.
 
 ~ [[thackaberry|C. Thackaberry]]`
 	},
 	{
 		id: 'garrick-file',
+		annotators: ['pell'],
 		title: 'Standing file: the house of Garrick',
 		shelf: 'Standing files',
 		form: 'typed',
@@ -410,20 +411,28 @@ Resolved: to refer upward, that the Department may do for the Duration what the 
 		source: { type: 'index', terms: ['garrick', 'canon sump', 'looking-glass', 'the looking-glass'] },
 		heads: ['s5'],
 		likenesses: ['lk-g', 'lk-g2'],
-		particulars: "Typewritten. The o is filled. Pinned to it: an engraving cut from a society sheet, the [[looking-glass|Ossmary Looking-Glass]], titled \"Citizen G__k's Thursday\".",
-		body: `# Standing file: the house of Citizen Euphemia Garrick, [[canon-sump|Canon Sump]]
+		particulars: "Typewritten. The o is filled. Pinned to it: an engraving cut from a society sheet, the [[looking-glass|Ossmary Looking-Glass]], titled \"Citizen G__k's Thursday\". Annotated in red pencil.",
+		body: `# Standing File: The House of Citizen Euphemia Garrick, [[canon-sump|Canon Sump]]
 
 3 Tallow, RY 31
 
 Minute by [[hask|Mr Hask]].
 
-I am satisfied that the centre of the Lamp affair is here. [[garrick|Euphemia Garrick]], formerly [[garrick-thorne|Garrick-Thorne]], [[salon|keeper of a salon]], receives on Thursdays the whole [[old-court|unburied Court]]: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to "absent friends", which is treason by toast.
+I am satisfied that this address is the locus of the "[[unlit-lamp|Lamp]]" affair. [[garrick|Euphemia Garrick]], formerly [[garrick-thorne|Garrick-Thorne]], [[salon|keeper of a salon]], receives on Thursdays the whole [[old-court|unburied Court]]: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to "absent friends", which, though the least of their crimes, almost certainly falls afoul of the [[treason-act|Treason (Clarification) Act]] {{+[^1]}}.
 
-Among her habitual guests is [[d-dean-quillet|a Dean of the Quillet]], stout and white-bearded, who is said to come for the cards. No one comes for the cards.
+Among her habitual guests is [[d-dean-quillet|a Dean of the Quillet]], stout and white-bearded. It is said he comes "for the cards". {{+[^2]}}
 
-A paper which attacks the Authority must come from those who lost by [[republic|the Republic]]. It is only a question of finding the press. I have looked in the cellar of [[garricks|Garrick's house]]. It has wine in it. I shall look again.
+It is obvious that any paper which attacks the [[emergency-authority|Authority]] must come from those who lost their privileges due to the formation of [[republic|the Republic]]. The most pressing matter, now, is the question of finding the press. I have looked in the cellar of [[garricks|Garrick's house]]. {{+[^3]}} It has wine in it.
 
-The engraving attached shows the hostess, and beside her a learned gentleman of the Quillet.`
+The engraving attached shows the hostess, and beside her a learned gentleman of the Quillet.
+
+! [^1] specifically the provisions regarding "treason by toast"
+
+! [^2] contradictory accounts have been ascertained about which card game is played
+
+! [^3] wine cellar only
+
+~@1 [[d-op|O.P.]]`
 	},
 	{
 		id: 'lodge-book',
@@ -1807,6 +1816,49 @@ Year 21. Issued new to the [[copyist|copyists]]' room.
 Year 28. Withdrawn as past mending. Not on issue.
 
 Kept in the cupboard of the clerks' room. The cupboard has one key, which is on the [[senior-clerk|Senior Clerk]]'s ring.`
+	},
+	{
+		id: 'treason-act-summary',
+		annotators: ['registry-pencil'],
+		title: "Treason (Clarification) Act, RY 3",
+		shelf: 'Laws and instruments',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['treason', 'treason act', 'treason clarification act', 'clarification act', 'treason by toast', 'toast', 'toasts'] },
+		heads: [],
+		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		body: `# [[treason-act|TREASON (CLARIFICATION) ACT]], RY 3
+
+## ON PROVIDING GREATER CERTAINTY AS TO TREASON
+
+Treason to be held capable of commission (i) by deed, (ii) by publication, (iii) by omission and (iv) by toast.
+
+Intent to be presumed, save where the accused is an officer of [[republic|the Republic]] acting in the course of duty. {{+dining included}}
+
+## ON TREASON BY TOAST
+
+A toast to be defined as the raising of any vessel, in company, with words. {{+contents immaterial; tea upheld, RY 19}}
+
+Company to be defined as two persons or more, the proposer included.
+
+The following not to be proposed: (a) the late King, (b) [[old-court|the late Court]] or any office of it, (c) any former date, and (d) any party the proposer declines to name.
+
+A vessel raised in silence to be held a toast to the party last mentioned.
+
+A toast to the Republic to be drunk standing, and the glass finished.
+
+### ON ENSURING EQUAL RESPONSIBILITY AT TABLE
+
+For proposing: one year, and the vessel.
+
+For drinking: six months, reduced to three where the glass is found unfinished.
+
+For providing the table: the licence to entertain, where one is held.
+
+For hearing a toast and not reporting it within three days: as for drinking. {{+first to report is excused}}
+
+! Reports received to date: 1,306
+! Reports made by another guest at the same table: 1,290`
 	},
 	{
 		id: 'measures-act-summary',

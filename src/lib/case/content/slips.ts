@@ -213,6 +213,7 @@ export const SLIPS: Slip[] = [
 		'emergency-instrument': 'Emergency Instrument',
 		'names-act': 'Names Act',
 		'measures-act': 'Measures and Days (Rationalisation) Act',
+		'treason-act': 'Treason (Clarification) Act',
 		'names-register': 'Registry of Names',
 		'royal-proclamation': 'Royal Proclamation',
 		'unlit-lamp': 'Unlit Lamp',

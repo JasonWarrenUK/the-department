@@ -113,8 +113,8 @@ const THACKABERRY: Author = {
 	who: "Prof. Cornelius Thackaberry, Dean of Law, also Uncle",
 	person: "thackaberry",
 	aliases: ["uncle", "d-ct"],
-	wit: "Urbane old-Court drollery, at his own and the Committee's expense. Ampersands, Latin dates, `the Duration`.",
-	markers: ["green ink, fine old-Court round hand", "Latin dates in Roman numerals (xviij Oct. mdcccxcix)", "an ampersand for and", "the Duration with a capital", "droll at his own and the Committee's expense", "my dear W."],
+	wit: "Urbane old-Court drollery, in private letters only. The Committee's minutes are dry and give reasons, with no joke of the Dean's own. Ampersands and Latin dates in both.",
+	markers: ["green ink, fine old-Court round hand", "Latin dates in capital Roman numerals (XVIII Oct. MDCCCXCIX)", "an ampersand for and", "the Duration with a capital (letters)", "droll at the Committee's expense (letters)", "my dear W."],
 	handWritten: [
 		{
 			face: "court-green",
@@ -413,6 +413,7 @@ const BISHOP_OFFICE: Author = {
 };
 
 const REGISTRY_ORDERS: Author = {
+	name: "The Registry's Standing Orders",
 	who: "The Registry, in its own Standing Orders",
 	institution: "registry",
 	wit: "Dry bureaucratic self-interest, written in passive legalese (`is to be`, `pursuant to`, `and/or`, `including (but not limited to)`). A Registry-filed record is the truth; costs and blame fall on the junior clerk; categories and procedures are left undefined; footnotes qualify the clauses and are collected at the foot. One self-referring footnote in the instrument; vary the rest. No feelings, no epigrams beyond a flat one-liner of fact.",
@@ -594,11 +595,11 @@ export const AUTHORS: Record<string, Author> = {
 
 /** Every machine and press, apart from whoever uses it: anyone may type on another's machine or print on another's press. */
 export const MEANS: Register['means'] = {
-	"machine-3": { form: "typed", seen: "typed without flaw", private: "Machine No. 3, in the Registrar's room since Year 20; fair copies for the file are made on it" },
-	"machine-9": { form: "typed", seen: "typed, the o filled", private: "Machine No. 9, issued new to Hask as Examiner in Year 26" },
-	"machine-11": { form: "typed", seen: "typed, the capital T leaning", private: "Machine No. 11, on the Senior Clerk's desk; Tibbs's since Year 19" },
-	"machine-14": { form: "typed", seen: "typed, the a striking high and the w faint", private: "Machine No. 14, issued new to Sault as Copyist in Year 23 and never reassigned" },
-	"machine-17": { form: "typed", seen: "typed, a space skipped after every full stop", private: "Machine No. 17, nobody's: in the clerks' room cupboard since Year 28; the one key is on the Senior Clerk's ring" },
+	"machine-3": { form: "typed", seen: "typed without flaw", describedIn: "service-3", private: "Machine No. 3, in the Registrar's room since Year 20; fair copies for the file are made on it" },
+	"machine-9": { form: "typed", seen: "typed, the o filled", describedIn: "service-9", private: "Machine No. 9, issued new to Hask as Examiner in Year 26" },
+	"machine-11": { form: "typed", seen: "typed, the capital T leaning", describedIn: "service-11", private: "Machine No. 11, on the Senior Clerk's desk; Tibbs's since Year 19" },
+	"machine-14": { form: "typed", seen: "typed, the a striking high and the w faint", describedIn: "service-14", private: "Machine No. 14, issued new to Sault as Copyist in Year 23 and never reassigned" },
+	"machine-17": { form: "typed", seen: "typed, a space skipped after every full stop", describedIn: "service-17", private: "Machine No. 17, nobody's: in the clerks' room cupboard since Year 28; the one key is on the Senior Clerk's ring" },
 	"machine-committee": { form: "typed", seen: "typed on a machine of another pattern to the Department's" },
 	"fount-crake": { form: "print", seen: "printed in an old, much-worn fount, the capital R nicked", private: "Crake & Daughter's press; the fount was cast for the late King's Printing Office" },
 	"fount-plain": { form: "print", seen: "printed in a plain fount" },
@@ -800,6 +801,10 @@ export const REGISTER: Register = {
 			body: "department-files",
 		},
 		"names-act-summary": {
+			body: "republic-law",
+			maker: "registry-stationery",
+		},
+		"treason-act-summary": {
 			body: "republic-law",
 			maker: "registry-stationery",
 		},

@@ -124,7 +124,7 @@ export const HINTS: HintTopic[] = [
 		tiers: [
 			["Uncle knew what the Committee had done, which few people did. I should requisition what Uncle wrote.", "Uncle knew what the Committee had done. Few people did. Requisition what Uncle wrote.", "Requisition what Uncle wrote."],
 			["I should look at what Uncle's note is made of, and then find another document from the Committee written by hand. You might pin the one and read the other beside it.", "Look at what Uncle's note is made of, then find another document from the Committee written by hand. Compare the two.", "Uncle's note, and a Committee document in a hand. Compare."],
-			["Green ink, Latin dates, an ampersand and a capital for the Duration: to my eye both are in the hand of the Dean of Law, Thackaberry, who also dines at Canon Sump with Citizen Garrick.", "Green ink, Latin dates, an ampersand, a capital for the Duration: both are in the hand of the Dean of Law, Thackaberry, who also dines at Canon Sump with Citizen Garrick.", "Both in the hand of the Dean of Law, Thackaberry. He dines with Citizen Garrick."]
+			["Green ink, Latin dates and an ampersand: to my eye both are in the hand of the Dean of Law, Thackaberry, who also dines at Canon Sump with Citizen Garrick.", "Green ink, Latin dates, an ampersand: both are in the hand of the Dean of Law, Thackaberry, who also dines at Canon Sump with Citizen Garrick.", "Both in the hand of the Dean of Law, Thackaberry. He dines with Citizen Garrick."]
 		]
 	},
 	{

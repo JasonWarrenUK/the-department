@@ -413,7 +413,11 @@
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters, who are frightened by the things they have read, to this Department.\n\nMr Hask requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
 		"note": "[1] if we already have an established legal document/mechanism named in our worldbuilding, it should be inserted here. If not, work with me to name one.",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "Pell, O.",
+			"Annotator 1": "Pell, O."
+		}
 	},
 	"light:minute": {
 		"status": "rebuilt",
@@ -427,7 +431,12 @@
 		"title": "Measures and Days (Rationalisation) Act, RY 2",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# MEASURES AND DAYS (RATIONALISATION) ACT, RY 2\n\n## ON THE RATIONALISATION OF MEASURES\n\nAll weights, lengths and volumes used in trade to be reckoned henceforth in tens, according to the Schedule.\n\nThe pound, the yard and the pint to be retained in name and redefined in quantity.\n\nEvery scale, rod and vessel in public use to be surrendered for stamping within the year. An unstamped measure to have no standing in any bargain.\n\nThe coinage and the hours of the day to be excepted from this Act, pending the report of a Commission.\n\n## ON THE RATIONALISATION OF TIME\n\nOne week to be defined henceforth as a ten day period.\n\nEach month to now be constrained to an exact 30 days.\n\nA calendar year to consist of twelve months and conclude with the five Founders' Days.\n\n### ON THE TRANSITION TO RATIONAL TIME\n\nEvery public paper is to be dated by the Republican calendar. A paper that reaches any Department of the Republic dated otherwise is converted before it is filed, and its old date is marked OR.\n\nTo aid transition to modern thought, the old calendar is still permitted within private contexts for a temporary <!never-specified> period. <!though its use by government representatives is considered grounds for concern>\n\n### ON ADHERENCE TO RATIONAL TIME\n\nFine for an officer who dates a public paper by the old calendar: one shilling per infraction.\n\nFine for a printer who issues an almanac of the old calendar without the Republican calendar set beside it: five shillings, and the forme.\n\nFine for a trader found in possession of an unstamped measure: the measure, and its value again.\n\nFor the keeping of the seventh day as a day of rest in any public office: the day's pay of every person so resting.\n\nFor the ringing of a bell to mark a day of the old week: referred to the Diocese.",
-		"updated": "2026-11-29T23:00:10.814Z"
+		"updated": "2026-11-29T23:00:10.814Z",
+		"known": {
+			"Author": "The Republic",
+			"Made by": "The Registry's stationery",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:measures-act-summary": {
 		"status": "rebuilt",
@@ -441,7 +450,12 @@
 		"title": "Names Act, RY 2",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# NAMES ACT, RY 4\n\n## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION\n\nA name of two parts joined to be held a name of the late Court.\n\nEvery house bearing such a name to be standardised to one part, and the standardisation to be entered in the Registry of Names.\n\nThe part retained to be chosen by the head of the house within thirty days of notice.\n\nIn default of choice, the registering officer to choose. <!generally chooses the shorter>\n\n## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED\n\nA person of a standardised house to be permitted, by deed, to take the other part in place of the first, on showing that it was at no time borne at Court. <!dangerous, because it invites obvious questions>\n\nA part so taken to pass to the children of that person and to no other member of the house.\n\n## ON ADHERENCE TO STANDARDISED NAMING CONVENTIONS\n\nFor the use of a struck part upon any paper: five shillings, and the paper.\n\nFor the engraving, painting or embroidering of a struck part upon any object: the object.\n\nFor the use of a struck part in speech: no penalty under this Act. <!officially>\n\n! Old names standardised to date: 63\n! New names resulting: 97\n! Outstanding standardisations: 81",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Republic",
+			"Made by": "The Registry's stationery",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:names-act-summary": {
 		"status": "rebuilt",
@@ -455,7 +469,12 @@
 		"title": "Oath to the Republic, RY 1",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# OATH TO THE REPUBLIC, RY 1\n\n## ON THE FORM OF THE OATH\n\n\"I hold to this Republic and to no other entity. I foreswear the shackles of counter-revolutionary thought<!undefined>, inequality of status<!loosely defined> and false veneration of outdated concepts.<!defined however it needed>\"\n\nThe Oath to be taken standing, bareheaded and aloud, before two witnesses who have themselves taken it.\n\n## ON THOSE REQUIRED TO SWEAR <!everyone>\n\nEvery person holding a public post.\n\nEvery person holding a licence to trade.\n\nEvery person holding a pulpit.\n\nEvery person in the employ of any of these, where that person handles paper, money or keys.\n\n### ON REFUSAL\n\nA person declining the Oath to be removed from post, trade or pulpit, without pension.\n\nA person so removed not to be employed <!at all> by any person who has sworn. <!exclusions observed for the printing trade, there being too few compositors>\n\n! Declined despite official action: 210,235. Files available via requisition.\n! Tally of repeated oath-takers should be undertaken forthwith, ostentation being grounds for suspicion.",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Republic",
+			"Made by": "The Registry's stationery",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-oath": {
 		"status": "rebuilt",
@@ -469,7 +488,11 @@
 		"title": "Index card: the Constitution of Year One",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# Registry Card: CONSTITUTION OF THE NEW ERA <!RY 1>\n\n## Articles\n\nOriginally Drafted: 77\n\nRepealed: none\n\nSuspended: none\n\nCurrently In Force: <~77> <!~79> <!83>\n\n## Copies\n\nHeld: 1 <!strongroom>\n\nManner of Access: It may be consulted on-premises <!chaperoned> upon submission of a Requisition Slip signed by the Registrar\n\nRestricted Uses: copying, reading aloud\n\n### Log of Access\n\nRequisitions Approved: 9 <!last approval dated RY 24>\n\n! Printed copies recalled upon accession of the Emergency Authority\n\n! 8,214 returned of 9,000 known print copies\n\n! official commentary in sporadic circulation, latest 300-page edition recalled RY 30",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-constitution": {
 		"status": "accepted",
@@ -483,7 +506,11 @@
 		"title": "Index card: the Emergency Instrument",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# Registry Card: EMERGENCY INSTRUMENT\n\nThe instrument by which the Emergency Authority holds its powers while the war lasts.\n\nCanonical Form: manuscript, on vellum\n\nHeld by: the Emergency Council. This Department holds the cover. <!sent down for filing in error, as yet unnoticed>\n\nCopies: none.\n\nClauses: unspecified\n\nTerm: unspecified\n\n! Persons permitted to read it: seven",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-instrument": {
 		"status": "accepted",
@@ -497,7 +524,11 @@
 		"title": "Index card: the Emergency Authority",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# Registry Card: EMERGENCY AUTHORITY\n\nConstituted Under: Emergency Instrument\n\nActs Through: Emergency Council\n\nMembers: 7 <!names not registered>\n\nCorrespondence Address: none <!papers for the Authority to be left with the Under-Secretary>\n\nSee also: Prayer for the Emergency Authority",
-		"updated": "2026-11-30T00:04:43.218Z"
+		"updated": "2026-11-30T00:04:43.218Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-authority": {
 		"status": "accepted",
@@ -511,7 +542,11 @@
 		"title": "A Form of Prayer for the Emergency Authority",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# A Form of Prayer for the Emergency Authority\n\n## Diocese of Ossmary.\n\n**To be said at evensong in all churches and chapels of the Diocese, after the third collect**\n\nThat it may please thee to keep the Authority in its watch; to confound those who would blur its focus; and to grant it term according to thy will, who alone knowest the end of all things.\n\nBy order of the Bishop.\n\n! annual tally required of compliant places of worship (to retain tax exemptions)",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Bishop's office",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:form-of-prayer": {
 		"status": "accepted",
@@ -525,7 +560,11 @@
 		"title": "A word from the next desk",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "{given},\n\nAs this is your first file, allow me to impart a little friendly advice. I trust it shall not need repeating.\n\nNotice the names, places, posts and things in a document as you read. Mark each onto a slip, and place it into your tray. Use those slips to fill out forms.\n\nWhat something is written on, and with what, is the only evidence that never lies; remember this, it will come in useful.\n\nIf you are stuck, ask me. I will share my modest experience with you, though I must remind you I have my own tasks to be getting on with.\n\nI am also to remind all newcomers that stove coal is rationed by the scuttle and not by the heart.\n\n~ D. Tibbs, Senior Clerk",
-		"updated": "2026-11-30T03:43:52.438Z"
+		"updated": "2026-11-30T03:43:52.438Z",
+		"known": {
+			"Author": "Tibbs, D.",
+			"Paper": "The Department's stores"
+		}
 	},
 	"light:tibbs-note": {
 		"status": "rebuilt",
@@ -539,7 +578,11 @@
 		"title": "Your receipt for the file",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# Receipt of file\n\n21 Tallow, RY 31\n\nTo the Registrar,\n\nI have the honour to acknowledge the Lamp file, comprising:\n\n- one (1) printed pamphlet\n- one (1) constable's report\n- one (1) reference upward\n- one (1) almanac sheet\n\nI have signed for the same.\n\nI note for the record that I have no connexion with any party named in these documents, so far as they are yet known to me.\n\n~ {given} Sault, Examining Clerk",
-		"updated": "2026-11-30T03:55:16.172Z"
+		"updated": "2026-11-30T03:55:16.172Z",
+		"known": {
+			"Author": "Sault, Jason",
+			"Paper": "The Department's stationery"
+		}
 	},
 	"light:receipt": {
 		"status": "accepted",
@@ -553,7 +596,12 @@
 		"title": "Unlit Lamp, Number Seven",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# THE UNLIT LAMP #7\n\n**Free to all citizens.**\n\nCitizens: you were promised a Republic and handed a Duration.\n\nThirty-one years ago our mothers pulled a king out of his carriage on Bleed Bridge. His crime? We all know the answer: ruling without limit of time. Ask yourself what limit of time is set upon the Emergency Authority. Meanwhile, the Republic's sanctioned gazette distracts you with minor fluctuations in the price of tallow.\n\nThe bureaucrats tell us the lamps of the Republic are turned down only for as long as the war lasts. I have read the Emergency Instrument; it contains no clause by which the lamps are turned up again.\n\nA power with no term is a crown. It does not need the hat.\n\nI do not write for the old Court; let the pensioners of Canon Sump keep their miniatures and dribble into their beer for the old days. I write for the Constitution of Year One, which is still the law, and which no one has repealed because no one has needed to! Why repeal a law that cannot be read aloud?\n\nI am tired of the dark; are you?\n\n#8 will follow when the bells allow.\n\n~ WICK\n\n**Burn after reading or, if you have no coal, give to someone who can.**",
-		"updated": "2026-11-30T04:22:40.980Z"
+		"updated": "2026-11-30T04:22:40.980Z",
+		"known": {
+			"Author": "Wick",
+			"Made by": "an unknown hand",
+			"Paper": "Diocesan Stationery Office"
+		}
 	},
 	"light:lamp7": {
 		"status": "rebuilt",
@@ -568,7 +616,10 @@
 		"title": "A Concordance of the Days",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# A CONCORDANCE OF THE DAYS\n## for the Thirty-first Year of the Republic.\n\n**One farthing.**\n\nThe Republican year has twelve months of thirty days, each of three ten-day weeks, and a final period of five Founders' Days.\n\nThe months are named after our land and our labours. They are Kindling, Rime, Thaw, Sowing, Fleece, Hay, Sheaf, Must, Tallow, Smoke, Slaughter & Dark.\n\nThe days of the week commemorate the implements and remnants of labour: Lampday, Inkday, Loomday, Kilnday, Tallyday, Saltday, Hookday, Bellday, Ashday, Idle; and so even the youngest child can know that the 1st, 11th and 21st of any month are Lampdays, and the 10th, 20th and 30th are Idle.\n\nFor those who still keep the old reckoning, we offer this aid and hope you will join the Republic in mind rather than merely body:\nthe 1st of Must fell on Saturday the 3rd of September, OR 1899;\nthe 1st of Tallow falls on Monday the 3rd of October, OR 1899;\nthe 1st of Smoke falls on Wednesday the 2nd of November, OR 1899.",
-		"updated": "2026-11-30T04:41:03.159Z"
+		"updated": "2026-11-30T04:41:03.159Z",
+		"known": {
+			"Author": "A licensed almanac-maker"
+		}
 	},
 	"light:concordance": {
 		"status": "accepted",
@@ -582,7 +633,11 @@
 		"title": "Reference upward from the Committee of Letters",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# REFERENCE UPWARDS\n\n## Committee of Letters\n\n8 Tallow, RY 31\n\nThe Committee, having read the printed paper styled the Unlit Lamp #7, finds that it falls outside the approved bounds of public letters and is a matter for enquiry (not correction).\n\nThe Committee has not seen #1 to #6, and is satisfied it does not need to.\n\nThe paper is referred to the Department of Continuance.\n\nSigned for the Committee by the member sitting:\n\n~@1 C. Thackaberry, Dean of Law",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "Committee of Letters",
+			"Annotator 1": "Thackaberry, C."
+		}
 	},
 	"light:referral": {
 		"status": "accepted",
@@ -596,7 +651,11 @@
 		"title": "Constable Lanyard's report",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# Report of Constable H. Lanyard\n## Bridge Watch\n\nFriday the 7th of October, 1899\n\nAt about a quarter past four, being on my beat upon Bleed Bridge, I had occasion to lift the almanac sheets on the stall of Phineas Loake, bookseller, it coming on to rain and him not by, and found under them eleven copies of a printed paper called the Unlit Lamp, the seventh of that name.\n\nLoake on returning said they were left with him and he could not say by who. I said that was a great many to be left. He said people leave things on bridges. I took him in charge and the papers with him.\n\nI have drawn him on the sheet as is required. He has the one eye.\n\nAs I have stated before, I date this by the calendar I was taught and the Department may make of it what it likes.\n\n~ H. Lanyard, Constable of the Bridge Watch",
-		"updated": "2026-11-30T04:48:57.815Z"
+		"updated": "2026-11-30T04:48:57.815Z",
+		"known": {
+			"Author": "Lanyard, Hob",
+			"Paper": "The Watch's stationery"
+		}
 	},
 	"light:lanyard": {
 		"status": "accepted",
@@ -610,7 +669,11 @@
 		"title": "Unlit Lamp",
 		"where": "Paper, filed under \"Registry cards\"",
 		"original": "# Registry Card: UNLIT LAMP, THE\n\nDescription: printed paper, one sheet, distributed without charge\n\nImprint: none\n\nSigned: WICK\n\n## Numbers\n\nHeld: #7 <!with the Lamp file, at present out to a clerk>\n\nNot Held: #1, #2, #3, #4, #5, #6\n\nReported: #3, #5\n\nReferred By: Committee of Letters <!has declined to see the earlier numbers>\n\n! #3 reported by a constable of the Watch; admitted to reading it twice\n\n! #5 reported by a ratepayer; wished to know when #6 was due",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-lamp": {
 		"status": "accepted",
@@ -624,7 +687,11 @@
 		"title": "Pensioners of the Old Court",
 		"where": "Paper, filed under \"Registry cards\"",
 		"original": "# Registry Card: OLD COURT, PENSIONERS OF\n\nEligibility: held place under the late King; took the Oath\n\nPensioned: RY 1, at half\n\nLiving: 61\n\nResident at Canon Sump: 58 <!kept in one quarter, to be counted>\n\nPayment: quarterly, in person <!home visits for infirm><!department summons for recalcitrants>\n\nNames: standardised under the Names Act <!both halves in use at table>",
-		"updated": "2026-11-30T13:31:52.445Z"
+		"updated": "2026-11-30T13:31:52.445Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-court": {
 		"status": "accepted",
@@ -639,7 +706,10 @@
 		"where": "Paper, filed under \"Registers and lists\"",
 		"original": "# Allocation of Bell-Marked Canon Laid for the Michaelmas Quarter, 1899\n## Diocese of Ossmary. Stationery Office\n\nIn accordance with the Injunction Touching the Paper of the Diocese, 1797, this paper continues to be made for the Diocese alone, and is issued to parishes for hymn sheets and notices, by the ream, upon the signature of the incumbent or his curate. It is not for sale to laity; Crown wove may be had of any stationer.\n\nTo the Cathedral of St Osmar, Canon Sump, 20 reams. Congregation 900.\n\nTo St Brannoc by the Retorts, 4 reams. Congregation 310.\n\nTo St Audrey, Scrivel Hook, 3 reams. Congregation 260.\n\nTo St Vane's chapel, in the Liberty, 6 reams. Congregation 40.\n\nDrawn for St Vane's by the curate, Fr A. Penhallow, on behalf of the incumbent, Fr L. Eade.",
 		"note": "[1] an ecclesiastical edict from before the revolution\n[2] create a fictional incumbent and all relevant records; the joke about 90 and asleep can appear there",
-		"updated": "2026-11-30T15:43:13.671Z"
+		"updated": "2026-11-30T15:43:13.671Z",
+		"known": {
+			"Author": "Diocesan Stationery Office"
+		}
 	},
 	"light:allocation": {
 		"status": "rebuilt",
@@ -654,7 +724,11 @@
 		"title": "Faculty of Law: teaching officers returned",
 		"where": "Paper, filed under \"Registers and lists\"",
 		"original": "# Faculty of Law: Teaching Officers Returned, RY 22 to RY 31\n## Registry, Department of Continuance\n\nCompiled from the returns made each Kindling by the Quillet. The first is entered in full; each return after it is entered only where it differs from the one before.\n\n### RY 22\n\nTHACKABERRY, C., Professor, Dean of Law.\nTOLLADAY, H., Professor of Canon Law.\nVARLEY, J., Mr, Lecturer in Civil Law.\nVETCH, J., Mr, Reader in Conveyances.\nLectureship in Jurisprudence: vacant.\n\n### RY 23\n\nEntered: AMBROSE, H., Dr, Lecturer in Jurisprudence.\n\n### RY 24\n\nNo change.\n\n### RY 25\n\nNot returned: VARLEY, J.\nLectureship in Civil Law: vacant.\n\n### RY 26\n\nNo change.\n\n### RY 27\n\nNo change.\n\n### RY 28\n\nNo change.\n\n### RY 29\n\nNo change.\n\n### RY 30\n\nNo change.\n\n### RY 31\n\nNo change.\n\n! In the University's own copies for RY 22 to RY 24 Varley's name is not struck through; it is cut out. At some point, someone has inexpertly attempted to obscure the gap by backing it with paper.",
-		"updated": "2026-12-02T14:56:39.000Z"
+		"updated": "2026-12-02T14:56:39.000Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:faculty-lists": {
 		"status": "accepted",
@@ -668,7 +742,10 @@
 		"title": "Standing Orders of the Registry (extract)",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# Standing Orders of the Registry (extract)\n## Department of Continuance\n\n1. Other evidence notwithstanding, a Registry-filed record acts as official recognition regarding the veracity of a \"fact\". [^1]\n\n2. All conclusions and/or assertions must be signed off by the Registrar prior to basing any action upon them.\n\n2a. In the event that the Registrar is unable to sign off conclusions and/or assertions (pursuant to clause 2), remuneration for time lost will be sourced at twice the Registrar's hourly rate from the pay of the clerk that requested said sign off.\n\n3. Removal of Registry-filed items from Department premises is a category two infraction.\n\n4. Each withdrawal and/or requisition from the Registry is to be logged as a record in the Registry. [^2]\n\n5. Time spent by the Registry in the service of a clerk is chargeable to the clerk at the rate set out in clause 2a.\n\n5a. Definitions of \"in the service of a clerk\" are within the sole discretion of the Registrar.\n\n6. An officer engaged upon a matter is deemed to have read every record of the Registry that bears upon it, whether or not the record has been requisitioned. [^3]\n\n*Clauses 7, 7a, 7b & 8 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n9. Founders' Days are non-working days. Officers of the Registry are to attend on them and to take a day's rest in lieu, on a date to be agreed post-hoc.\n\n10. Correspondence addressed to the Registry is to be answered at the time and in the manner of the Registry's choosing.\n\n10a. A reminder is correspondence.\n\n*Clauses 11, 11a, 11b, 11c, 11d & 11e omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n12. Infractions of these Orders are graded from one to five.\n\n12a. A category one infraction is not officially recorded and may be dealt with by discussion.\n\n12b. A category two infraction is penalised by the forfeiture of one day's remuneration and by an entry in the officer's file. [^4]\n\n12bi. Remuneration forfeited pursuant to these Orders is to be paid into the funds of the Registry, to be applied to the cost of administering forfeitures.\n\n12c. An infraction of category three is penalised as the Registrar directs and/or as the Registry determines.\n\n*Clauses 12d, 12e & 13 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n14. These Orders take effect on the date of their issue and are to be treated as having been in force since the first infraction committed under them.\n\n[^1] Where a \"fact\" not contained within the Registry is asserted by documentation, said documentation is to be investigated by the Sub-Department of Supplementary Registration.\n\n[^2] This clause includes (but is not limited to) withdrawals and requisitions of records generated under this clause.\n\n[^3] Save the Registrar, who is deemed to have read every record and is not liable for any of them.\n\n[^4] An infraction that cannot be graded is a category two infraction.",
-		"updated": "2026-12-02T11:15:59.561Z"
+		"updated": "2026-12-02T11:15:59.561Z",
+		"known": {
+			"Author": "The Registry's Standing Orders"
+		}
 	},
 	"light:standing-orders": {
 		"status": "accepted",
@@ -689,7 +766,11 @@
 		"title": "Bridge Watch day book",
 		"where": "Paper, filed under \"Day books\"",
 		"original": "# Day book, Bleed Bridge\n## Bridge Watch\n\n## Sunday 16th October, 1899\n\n6 o'clock. Lamps lit. Loake's stall kept by his nephew, Loake being with the Department.\n\n7 o'clock. A red-haired girl with a handcart, covered, crossing to the Liberty. Hymn sheets for St Vane's, she said, and turned back the cloth to show them. Passed. At the same hour a clerkly party in a Department greatcoat at Loake's stall, buying almanac sheets. The nephew says a regular.\n\n8 o'clock. Fog off the Lye. Gas-augurs going home as per usual.\n\n9 o'clock. Nothing.\n\n## Monday 17th October\n\n7 in the morning. A young woman with a satchel, crossing to the Schools side. Dark, curled hair. Passed.",
-		"updated": "2026-12-02T12:28:22.552Z"
+		"updated": "2026-12-02T12:28:22.552Z",
+		"known": {
+			"Author": "an unknown hand",
+			"Paper": "The Watch's stationery"
+		}
 	},
 	"light:bridge-book": {
 		"status": "accepted",
@@ -703,7 +784,11 @@
 		"title": "Sub-Department of Supplementary Registration",
 		"where": "Paper, filed under \"Registry cards\"",
 		"original": "# Registry Card: SUB-DEPARTMENT OF SUPPLEMENTARY REGISTRATION <!RY 20>\n\n## Duty\n\nAttached To: Department of Continuance\n\nInvestigates: documentation asserting a fact the Registry does not hold\n\nOutcome: the fact is entered in the Registry <!to be reviewed>\n\n## Establishment\n\nOfficers: 1 <!on loan from the Registry>\n\nPremises: none <!uses the Registry's>\n\n## Business\n\nReferred: 212\n\nEntered: 4 <!all four asserted by the Registry>",
-		"updated": "2026-12-02T12:28:22.552Z"
+		"updated": "2026-12-02T12:28:22.552Z",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:card-sub-registration": {
 		"status": "accepted",
@@ -717,7 +802,10 @@
 		"title": "Personal file: LOAKE, Phineas",
 		"where": "Paper, filed under \"Personal files\"",
 		"original": "# LOAKE, Phineas\n\nBookseller, Bleed Bridge. Lost eye in Year One, circumstances unconfirmed.\n\nSells almanacs, ballads, concordances and other miscellany. Holds stock.",
-		"updated": "2026-12-02T12:28:22.552Z"
+		"updated": "2026-12-02T12:28:22.552Z",
+		"known": {
+			"Author": "The Department's file-keepers"
+		}
 	},
 	"light:file-loake": {
 		"status": "rebuilt",
@@ -731,7 +819,11 @@
 		"title": "Standing instruction: gas-augurs",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# Standing Instruction as to Gas-Augurs\n## Department of Continuance\n\nAt all times, to (i) read the flame at the Retorts and (ii) be present wherever there is a mantle.\n\nFor no reason to be required to display a licence, inspection of such being restricted to {redacted}.\n\nOn ascertainment of a prophecy, to (i) make a dated written verbatim copy and (ii) file said copy, ensuring that (iii) said copy is never quoted in other formats including, but not limited to, (a) Findings, (b) Index Cards, (c) {redacted}.\n\nAt each first Founders' Day, files to be compared with events <!RY 30: prophecies filed, 212. Borne out, 9. Borne out misleadingly, 40. Contradicted, 4. Contradicted catastrophically, 1.>\n\n### Regarding Prophecies Concerning the Emergency Authority\n\nIn the event that an augur foretells the fall of the Authority, said augur to be taken up.\n\nIn the event that an augur foretells its continuance, said augur is to be thanked and their name kept on file.\n\n### Exclusions & Caveats\n\nReading by coal fire, candle or tallow lamp is not augury within this instruction and is not to be filed.\n\nNo augur is to be paid by this Department in money.\n\nNo officer is to accept payment from an augur in kind.\n\nAn officer who lodges in the same house as an augur is to say so.",
-		"updated": "2026-12-02T13:52:36.028Z"
+		"updated": "2026-12-02T13:52:36.028Z",
+		"known": {
+			"Author": "The Department",
+			"Annotator 1": "The Registry's pencil"
+		}
 	},
 	"light:augurs": {
 		"status": "accepted",
@@ -739,5 +831,41 @@
 		"where": "The note above a paper saying what it is made of",
 		"original": "Typed without flaw.",
 		"updated": "2026-12-02T13:51:12.832Z"
+	},
+	"paper:committee-minute": {
+		"status": "accepted",
+		"title": "Committee of Letters: minute of sitting",
+		"where": "Paper, filed under \"Standing files\"",
+		"original": "# Minute of Sitting\n## Committee of Letters\n\nX Oct.\n\nPresent: the Dean of Law, sitting member; the Canon Precentor; Mr Under-Secretary Bellwether.\n\nRead: a printed paper, the seventh of its kind. Members found it variously impious, actionable & ill-printed.\n\nResolved: to refer upward, the Department having greater powers at their disposal than this committee.\n\n~ C. Thackaberry",
+		"updated": "2026-12-02T15:37:08.418Z",
+		"known": {
+			"Author": "Thackaberry, C."
+		}
+	},
+	"light:committee-minute": {
+		"status": "rebuilt",
+		"title": "Committee of Letters: minute of sitting: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Handwritten in a fine old-Court round hand. Ink: green. The date is given in the Latin style.",
+		"updated": "2026-12-02T15:23:14.000Z"
+	},
+	"paper:garrick-file": {
+		"status": "rebuilt",
+		"title": "Standing file: the house of Garrick",
+		"where": "Paper, filed under \"Standing files\"",
+		"original": "# Standing File: The House of Citizen Euphemia Garrick, Canon Sump\n\n3 Tallow, RY 31\n\nMinute by Mr Hask.\n\nI am satisfied that this address is the locus of the \"Lamp\" affair. Euphemia Garrick, formerly Garrick-Thorne, keeper of a salon, receives on Thursdays the whole unburied Court: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to \"absent friends\", which, though the least of their crimes, almost certainly falls afoul of the Treason (Clarification) Act <![^1]>.\n\nAmong her habitual guests is a Dean of the Quillet, stout and white-bearded. It is said he comes \"for the cards\". <![^2]>\n\nIt is obvious that any paper which attacks the Authority must come from those who lost their privileges due to the formation of the Republic. The most pressing matter, now, is the question of finding the press. I have looked in the cellar of Garrick's house. <![^3]> It has wine in it.\n\nThe engraving attached shows the hostess, and beside her a learned gentleman of the Quillet.\n\n! [^1] specifically the provisions regarding \"treason by toast\"\n\n! [^2] contradictory accounts have been ascertained about which card game is played\n\n! [^3] wine cellar only\n\n~@1 O.P.",
+		"note": "annotations by the registrar",
+		"keepUnreviewed": true,
+		"known": {
+			"Author": "Hask, B."
+		},
+		"updated": "2026-12-02T17:04:43.256Z"
+	},
+	"light:garrick-file": {
+		"status": "accepted",
+		"title": "Standing file: the house of Garrick: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typewritten. The o is filled. Pinned to it: an engraving cut from a society sheet, the Ossmary Looking-Glass, titled \"Citizen G__k's Thursday\".",
+		"updated": "2026-12-02T17:02:07.770Z"
 	}
 }

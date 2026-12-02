@@ -421,8 +421,8 @@ You asked why a priest should help a man who does not believe. I do not help you
 		source: { type: 'record', recordClass: 'post', keys: ['uncle', 'wick', 'quillet'], date: { month: 9, day: 16 } },
 		heads: ['s5'],
 		docket: "Opened post. Left at the Lodge of the Quillet for \"W.\" Original kept.",
-		particulars: 'Handwritten in a fine old-Court round hand. Ink: green. The date is given in the Latin style. The writer makes an ampersand for "and", and gives "the Duration" its capital. Paper: a heavy cream laid, crested, the crest cut away.',
-		body: `xviij Oct. mdcccxcix
+		particulars: 'Handwritten in a fine old-Court round hand. Ink: green. The date is given in the Latin style. Paper: a heavy cream laid, crested, the crest cut away.',
+		body: `XVIII Oct. MDCCCXCIX
 
 My dear [[d-w|W.]],
 
