@@ -112,8 +112,8 @@ describe('the case content', () => {
 		for (const full of ['Barnaby Hask', 'HASK, Barnaby', 'Octavia Pell', 'PELL, Octavia', 'Dunmow Tibbs', 'TIBBS, Dunmow']) expect(everything.includes(full), full).toBe(false);
 	});
 
-	it('keeps an entry in the Registry of Names for every house, filed under the surname and saying nothing of its people', () => {
-		const entries = DOCUMENTS.filter((document) => document.shelf === 'Registry of Names' && document.id !== 'names-registry');
+	it('keeps an entry in the Nomenclatorial Register for every house, filed under the surname and saying nothing of its people', () => {
+		const entries = DOCUMENTS.filter((document) => document.shelf === 'Nomenclatorial Register' && document.id !== 'names-registry');
 		const filed = (surname: string): boolean => entries.some((document) => document.source.type === 'index' && document.source.terms.includes(surname));
 		// A name taken by deed is entered under the house it was taken from, so it has no entry of its own.
 		const byDeed = ['Ambrose'];
@@ -131,7 +131,7 @@ describe('the case content', () => {
 		}
 	});
 
-	it("gives the same tallies on the Registry of Names card as are pencilled on the Names Act", () => {
+	it("gives the same tallies on the Nomenclatorial Register card as are pencilled on the Edict of Nomenclatorial Parity", () => {
 		const act = DOCUMENTS.find((document) => document.id === 'names-act-summary')!.body;
 		const card = DOCUMENTS.find((document) => document.id === 'names-registry')!.body;
 		const pencilled = (label: string): string => new RegExp(`${label}: (\\d+)`).exec(act)![1];
@@ -139,7 +139,7 @@ describe('the case content', () => {
 		expect(card).toContain(`New Names Resulting: ${pencilled('New names resulting')}`);
 		expect(card).toContain(`Standardisations Outstanding: ${pencilled('Outstanding standardisations')}`);
 		// The houses in the case that were standardised are a handful of that number.
-		const standardised = DOCUMENTS.filter((document) => document.shelf === 'Registry of Names' && /Standardised: RY \d+/.test(document.body));
+		const standardised = DOCUMENTS.filter((document) => document.shelf === 'Nomenclatorial Register' && /Standardised: RY \d+/.test(document.body));
 		// The Act is of RY 4 and uptake was slow: none of them conformed in its first year.
 		for (const document of standardised) expect(Number(/Standardised: RY (\d+)/.exec(document.body)![1]), document.id).toBeGreaterThan(4);
 		expect(standardised).toHaveLength(3);

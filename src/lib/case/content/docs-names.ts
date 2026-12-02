@@ -1,7 +1,7 @@
 import type { CaseDocument } from '../types';
 
 /**
- * The Registry of Names: a card for the register itself and one entry for
+ * The Nomenclatorial Register: a card for the register itself and one entry for
  * every house (family) in the case, found in the card index under the surname
  * or the entry's number. Entry 4417, the one a Finding rests on, is kept with
  * the other index documents in `docs-index.ts` and is in the same form.
@@ -37,12 +37,12 @@ function entry(house: HouseEntry): CaseDocument {
 		`Persons Entered: ${house.persons}`,
 		`Struck Off: ${house.struck ?? 'none'}`
 	];
-	const body = [`# Registry of Names: Entry ${house.number}\n## House of ${house.house}`, ...fields, ...(house.more ? [house.more] : [])].join('\n\n');
+	const body = [`# Nomenclatorial Register: Entry ${house.number}\n## House of ${house.house}`, ...fields, ...(house.more ? [house.more] : [])].join('\n\n');
 	const pencilled = body.includes('{{+') || body.includes('! ');
 	return {
 		id: `names-${house.surname}`,
-		title: `Registry of Names: ${capital(house.surname)} (entry ${house.number})`,
-		shelf: 'Registry of Names',
+		title: `Nomenclatorial Register: ${capital(house.surname)} (entry ${house.number})`,
+		shelf: 'Nomenclatorial Register',
 		form: 'typed',
 		face: 'machine-3',
 		...(pencilled ? { annotators: ['registry-pencil'] } : {}),
@@ -57,14 +57,14 @@ export const NAMES_DOCUMENTS: CaseDocument[] = [
 	{
 		id: 'names-registry',
 		annotators: ['registry-pencil'],
-		title: 'Registry of Names',
-		shelf: 'Registry of Names',
+		title: 'Nomenclatorial Register',
+		shelf: 'Nomenclatorial Register',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['registry of names', 'names register', 'names registry'] },
+		source: { type: 'index', terms: ['nomenclatorial register'] },
 		heads: [],
 		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
-		body: `# Registry Card: [[names-register|REGISTRY OF NAMES]]
+		body: `# Registry Card: [[names-register|NOMENCLATORIAL REGISTER]]
 
 Established: RY 1
 
@@ -78,7 +78,7 @@ Houses Entered: 9,611
 
 Names Taken by Deed: entered under the house of origin
 
-### Under the [[names-act|Names Act]]
+### Under the [[names-act|Edict of Nomenclatorial Parity]]
 
 Old Names Standardised: 63
 
@@ -91,13 +91,13 @@ Open To: officers of this Department {{+and to the house itself, on application;
 	entry({ surname: "crake", number: 2291, house: "[[house-crake|CRAKE]]", quarter: "[[tallowdrip|Tallowdrip]]", persons: "3", struck: "1 {{+deceased, RY 19}}" }),
 	entry({ surname: "marl", number: 7740, house: "[[house-marl|MARL]]", quarter: "[[tallowdrip|Tallowdrip]]", sworn: "no {{+declined, RY 1; file opened}}", persons: "1" }),
 	entry({ surname: "penhallow", number: 8102, house: "[[house-penhallow|PENHALLOW]]", quarter: "[[liberty|St Vane's Liberty]]", entered: "RY 22 {{+transferred from another division}}", persons: "1" }),
-	entry({ surname: "thackaberry", number: 1582, house: "[[thackaberry-lisle|THACKABERRY-LISLE]]", quarter: "[[canon-sump|Canon Sump]] {{+house let since RY 6}}", standardised: "RY 9, under the [[names-act|Names Act]], to THACKABERRY {{+chose the longer}}", sworn: "yes {{+promptly}}", persons: "1", more: "### Of the House at Standardisation\n\nThe head. No others entered." }),
+	entry({ surname: "thackaberry", number: 1582, house: "[[thackaberry-lisle|THACKABERRY-LISLE]]", quarter: "[[canon-sump|Canon Sump]] {{+house let since RY 6}}", standardised: "RY 9, under the [[names-act|Edict of Nomenclatorial Parity]], to THACKABERRY {{+chose the longer}}", sworn: "yes {{+promptly}}", persons: "1", more: "### Of the House at Standardisation\n\nThe head. No others entered." }),
 	entry({ surname: "fenn", number: 6035, house: "[[house-fenn|FENN]]", quarter: "[[retorts|the Retorts]]", persons: "4", struck: "1 {{+at the front, RY 30}}", more: "! One of the house in default, RY 31." }),
 	entry({ surname: "orrin", number: 6871, house: "[[house-orrin|ORRIN]]", quarter: "[[retorts|the Retorts]]", persons: "5 {{+one an augur, unlicensed}}" }),
 	entry({ surname: "quode", number: 3920, house: "[[house-quode|QUODE]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "2" }),
 	entry({ surname: "loake", number: 512, house: "[[house-loake|LOAKE]]", quarter: "[[liberty|St Vane's Liberty]]", persons: "6", struck: "2 {{+both at the front}}" }),
 	entry({ surname: "thrupp", number: 5348, house: "[[house-thrupp|THRUPP]]", quarter: "[[liberty|St Vane's Liberty]]", persons: "2", struck: "1 {{+a serjeant of the Watch, deceased}}" }),
-	entry({ surname: "garrick", number: 2907, house: "[[garrick-thorne|GARRICK-THORNE]]", quarter: "[[canon-sump|Canon Sump]]", standardised: "RY 17, under the [[names-act|Names Act]], to GARRICK {{+third notice; no choice made, the registering officer chose}}", persons: "3", struck: "2", more: "### Of the House at Standardisation\n\nThe head, a widow. No others entered." }),
+	entry({ surname: "garrick", number: 2907, house: "[[garrick-thorne|GARRICK-THORNE]]", quarter: "[[canon-sump|Canon Sump]]", standardised: "RY 17, under the [[names-act|Edict of Nomenclatorial Parity]], to GARRICK {{+third notice; no choice made, the registering officer chose}}", persons: "3", struck: "2", more: "### Of the House at Standardisation\n\nThe head, a widow. No others entered." }),
 	entry({ surname: "varley", number: 7213, house: "[[house-varley|VARLEY]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "3", struck: "1 {{+front works, RY 25}}" }),
 	entry({ surname: "hask", number: 4980, house: "[[house-hask|HASK]]", quarter: "[[retorts|the Retorts]]", persons: "1 {{+no kin entered}}" }),
 	entry({ surname: "pell", number: 37, house: "[[house-pell|PELL]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "1" }),

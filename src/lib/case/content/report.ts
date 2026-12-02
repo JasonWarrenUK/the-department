@@ -88,13 +88,13 @@ export const SECTIONS: Section[] = [
 			{ id: 's5-machine', kind: 'thing', answer: 'machine-14' },
 			{ id: 's5-typist', kind: 'person', answer: 'sault' }
 		],
-		countersign: 'I will own that I had wondered whether you would bring yourself to write the last name. You will now have need of entry 4417 of the Registry of Names, which I have accordingly had brought down from my strongroom for your use.'
+		countersign: 'I will own that I had wondered whether you would bring yourself to write the last name. You will now have need of entry 4417 of the Nomenclatorial Register, which I have accordingly had brought down from my strongroom for your use.'
 	},
 	{
 		id: 's6',
 		numeral: 'VI',
 		title: 'The Author',
-		text: 'The party signing as "WICK" is {s6-author}, {s6-author-post}, who appears in the watch returns as {s6-letter}. The fair copy of the ninth edition is, on comparison, in her hand. She was at one time to have married {s6-betrothed}. She is the elder child of {s6-house}, a house since standardised under the Names Act. The younger child of that house is {s6-younger}.',
+		text: 'The party signing as "WICK" is {s6-author}, {s6-author-post}, who appears in the watch returns as {s6-letter}. The fair copy of the ninth edition is, on comparison, in her hand. She was at one time to have married {s6-betrothed}. She is the elder child of {s6-house}, a house since standardised under the Edict of Nomenclatorial Parity. The younger child of that house is {s6-younger}.',
 		blanks: [
 			{ id: 's6-author', kind: 'person', answer: 'ambrose' },
 			{ id: 's6-author-post', kind: 'post', answer: 'lect-juris' },

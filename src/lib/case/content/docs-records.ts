@@ -530,7 +530,7 @@ Is understood to hold that [[church|the Church]]'s blessing of the Authority is 
 Resident in [[liberty|the Liberty]]. The [[bishop|Bishop]] has not proceeded beyond admonition.`),
 	personalFile('ambrose', 'AMBROSE, Hesper, Dr', ['s6'], `[[lect-juris|Lecturer in Jurisprudence]], [[quillet|the Quillet]]. Appointed Year 22 on [[d-dean|the Dean]]'s nomination.
 
-Formerly SAULT: see the [[names-register|Registry of Names]], entry 4417.
+Formerly SAULT: see the [[names-register|Nomenclatorial Register]], entry 4417.
 
 In Year 24 applied for leave to marry a lecturer of the same Faculty. The application lapsed upon his removal from it. No further application on file.
 

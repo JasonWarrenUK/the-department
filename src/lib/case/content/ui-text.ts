@@ -82,7 +82,7 @@ export const UI_TEXT = {
 			"title": "The Registry",
 			"paragraphs": [
 				"Whilst you will be handed some documents, most of the evidence is held in the Registry and needs to be asked for.",
-				"### The Card Index\nHolds registers, lists, day books and files. Look up any word you have read: a surname, a street, an institution, a thing (a full name works too). Each document it finds is laid out as a card below the index. Click a card to add its document to your Intray. You can also click a slip in your Tray and look it up from there.",
+				"### The Card Index\nHolds registers, lists, day books and files. Look up any term: a surname, a street, an institution, a thing (a full name works too). Each document it finds is laid out as a card below the index. Click a card to add its document to your Intray. You can also click a slip in your Tray and look it up from there.",
 				"### The Requisition Slip\nFetches the Department's own records: watch returns, examinations, opened post and seizure lists. You do not know their titles, so you describe the one you want with a record class along with a person, a place or a date. If several records fit, you'll need to add a detail."
 			]
 		},

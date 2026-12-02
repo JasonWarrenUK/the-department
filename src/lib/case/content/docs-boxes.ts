@@ -302,7 +302,7 @@ F. As [[hask|Mr Hask]] directed. Greatcoat, hat pulled down, muffler. Face not g
 
 I ask leave to open a file upon a servant of this Department, to be styled [[sub-f|Subject F]].
 
-The grounds are three. F is of one blood with the person I now take to be the author of the Lamp: see the [[names-register|Registry of Names]], entry 4417, which I have marked. F hears evensong at the chapel of [[d-curate|the curate]] who supplies the paper. F stops each evening at the stall where the numbers are left.
+The grounds are three. F is of one blood with the person I now take to be the author of the Lamp: see the [[names-register|Nomenclatorial Register]], entry 4417, which I have marked. F hears evensong at the chapel of [[d-curate|the curate]] who supplies the paper. F stops each evening at the stall where the numbers are left.
 
 Each of these may be innocent. I have found that three innocent things are generally one guilty one.
 

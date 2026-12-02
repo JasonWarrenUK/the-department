@@ -379,6 +379,9 @@ export function markAll(save: Save, documentId: string): { slips: number; faces:
 	};
 }
 
+/** The order titles are listed in: A to Z, with numbers by their size, so that No. 9 comes before No. 11. */
+export const byTitle = (a: string, b: string): number => a.localeCompare(b, 'en-GB', { numeric: true });
+
 /** How many of a paper's terms and faces there are, and how many the clerk has marked. */
 export function marksOf(save: Save, documentId: string): { marked: number; total: number } {
 	const marks = DOCUMENT_MARKS[documentId] ?? [];
@@ -470,7 +473,7 @@ export function searchIndex(save: Save, term: string): IndexResult {
 		const heads = document.source.terms.map(normaliseTerm).filter((head) => headAnswers(wanted, head));
 		if (heads.length > 0) answering.set(document, heads);
 	}
-	// A fuller head takes precedence over a word inside it: "Registry of Names" is not also a request for the Registry's own orders.
+	// A fuller head takes precedence over a word inside it: "Machine No. 9" is not also a request for the register filed under "machine".
 	const every = [...new Set([...answering.values()].flat())];
 	const inside = (head: string): boolean => every.some((fuller) => fuller !== head && ` ${fuller} `.includes(` ${head} `));
 	for (const [document, heads] of answering) {

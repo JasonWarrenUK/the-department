@@ -176,24 +176,32 @@ The alms of Easter Day are for the fabric of [[cathedral|the Cathedral]].
 	{
 		id: 'clergy-list',
 		annotators: ['registry-pencil'],
-		title: 'Diocesan clergy list (extract)',
+		title: 'Diocesan clergy list',
 		shelf: 'Registers and lists',
 		form: 'print',
 		face: 'fount-plain',
 		source: { type: 'index', terms: ["st vane's", 'st vanes', "st vane's chapel", 'penhallow', 'eade', 'clergy list', 'curate', 'incumbent', "incumbent of st vane's"] },
 		heads: ['s2'],
 		particulars: 'Printed. Annotated in the margin in pencil.',
-		body: `# Diocesan Clergy List, Year 31 (extract)
+		body: `# Diocesan Clergy List, Michaelmas Quarter, 1899
 
-[[eade|EADE, Lemuel]]. [[incumbent|Incumbent of St Vane's]], in [[liberty|the Liberty]] of that name. Ordained before Year One. Ninety years of age; white; bearded; very deaf. Keeps the chapel house.
+## [[eade|EADE, Lemuel]]
 
-Has taken no service since Year 26. Was presented to the [[bishop|Bishop]] at the Visitations of Years 27 and 29, and was on both occasions asleep. The Bishop did not have him woken.
+[[incumbent|Incumbent of St Vane's]], in [[liberty|the Liberty]] of that name. Ordained before the Lady Day Quarter, 1869. Ninety years of age; white; bearded; very deaf. Keeps the chapel house.
 
-[[penhallow|PENHALLOW, Aldous]]. [[curate|Curate of St Vane's]]. Ordained Year 22. Lean; dark; a port-wine mark at the left temple. Lodges in the chapel house.
+Has taken no service since the Christmas Quarter, 1894. Was presented to the [[bishop|Bishop]] at the Visitations of the Midsummer Quarter, 1895 and the Michaelmas Quarter, 1897. {{+was asleep on both occasions}}
 
-Twice admonished, in Years 29 and 30, for omitting the [[prayer|Prayer for the Emergency Authority]]. Says he forgot. The Bishop notes that he does not forget the other prayers.
+## [[penhallow|PENHALLOW, Aldous]]
 
-[[st-vanes|St Vane's]] keeps no verger, sexton or clerk. [[d-curate|The curate]] does the work of all three.
+[[curate|Curate of St Vane's]]. Ordained in the Michaelmas Quarter, 1890. Lean; dark; a port-wine mark at the left temple. Lodges in the chapel house.
+
+Twice admonished, in the Christmas Quarter, 1897 and the Midsummer Quarter, 1898, for omitting the [[prayer|Prayer for the Emergency Authority]]. {{+says he forgot}}
+
+The Bishop notes that he does not forget the other prayers.
+
+## Other Posts
+
+[[st-vanes|St Vane's]] keeps no verger, sexton or clerk.
 
 ! The Liberty of St Vane is old sanctuary ground. [[the-watch|The Watch]] enters it by courtesy only.`
 	},
@@ -418,7 +426,7 @@ Resolved: to refer upward, the Department having greater powers at their disposa
 
 Minute by [[hask|Mr Hask]].
 
-I am satisfied that this address is the locus of the "[[unlit-lamp|Lamp]]" affair. [[garrick|Euphemia Garrick]], formerly [[garrick-thorne|Garrick-Thorne]], [[salon|keeper of a salon]], receives on Thursdays the whole [[old-court|unburied Court]]: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to "absent friends", which, though the least of their crimes, almost certainly falls afoul of the [[treason-act|Treason (Clarification) Act]] {{+[^1]}}.
+I am satisfied that this address is the locus of the "[[unlit-lamp|Lamp]]" affair. [[garrick|Euphemia Garrick]], formerly [[garrick-thorne|Garrick-Thorne]], [[salon|keeper of a salon]], receives on Thursdays the whole [[old-court|unburied Court]]: pensioners, miniaturists, two bishops' widows and a man who claims to have held the late King's umbrella. They drink to "absent friends", which, though the least of their crimes, almost certainly falls afoul of the [[treason-act|Treason Against the People Act (Clarifying Annexe)]] {{+[^1]}}.
 
 Among her habitual guests is [[d-dean-quillet|a Dean of the Quillet]], stout and white-bearded. It is said he comes "for the cards". {{+[^2]}}
 
@@ -569,21 +577,21 @@ Ask for either by the number of the machine.`
 	{
 		id: 'names-register',
 		annotators: ['hask'],
-		title: "Registry of Names: Sault (entry 4417)",
-		shelf: 'Registry of Names',
+		title: "Nomenclatorial Register: Sault (entry 4417)",
+		shelf: 'Nomenclatorial Register',
 		form: 'typed',
 		face: 'machine-3',
 		source: { type: 'index', terms: ['sault', '4417', 'entry 4417', 'ambrose-sault'], gate: 's5' },
 		heads: ['s6'],
 		particulars: 'A Registry copy, typed without flaw. The last entry is not typed: purple copying-pencil, in a hand that slopes backward.',
-		body: `# Registry of Names: Entry 4417
+		body: `# Nomenclatorial Register: Entry 4417
 ## House of [[ambrose-sault|AMBROSE-SAULT]]
 
 Quarter: [[canon-sump|Canon Sump]]
 
 First Entered: RY 1
 
-Standardised: RY 6, under the [[names-act|Names Act]], to SAULT
+Standardised: RY 6, under the [[names-act|Edict of Nomenclatorial Parity]], to SAULT
 
 Head Sworn: yes
 
@@ -662,19 +670,21 @@ A [[gas-augur|gas-augur]], name not given. Offered to pay in prophecy. Refused.`
 		face: 'machine-3',
 		source: { type: 'index', terms: ['hask', 'examiner', 'examiners', 'establishment', 'establishment book'] },
 		heads: [],
-		particulars: 'A Registry copy, typed without flaw. One line added in red pencil.',
+		particulars: 'A Registry copy, typed without flaw. Annotated in pencil.',
 		body: `# Establishment book
 ## [[department|Department of Continuance]]
 
-[[hask|HASK, B.]]. Entered Year 11, [[watcher|watcher]]. [[examiner|Examiner]], Year 26.
+[[hask|HASK, B.]]. Entered RY 11, [[watcher|watcher]]. [[examiner|Examiner]], RY 26.
 
-Files opened: 214. Files closed: 9. He holds that a closed file is a wasted one.
+Conduct: {redacted}
 
-Has held in turn that the bread queues of Year 27 were got up by [[old-court|the old Court]]; that the gas failures of Year 29 were; and, in a minute since withdrawn, that the fog is.
+Leave taken: none.
 
-Leave taken in twenty years: none. Illness: none. Is believed to lodge somewhere.
+Illness: none.
 
-! It has been my experience that Mr Hask reliably finds whatever he has set out to look for. Some care should therefore be taken over what he is asked to look for. [[d-op|O.P.]]`
+Address: none on file {{+Is believed to lodge somewhere.}}
+
+! Has held in turn that the bread queues of Year 27 were got up by [[old-court|the old Court]]; that the gas failures of Year 29 were; and, in a minute since withdrawn, that the fog is. [[d-op|O.P.]]`
 	},
 	{
 		id: 'staff-pell',
@@ -685,65 +695,83 @@ Leave taken in twenty years: none. Illness: none. Is believed to lodge somewhere
 		face: 'machine-3',
 		source: { type: 'index', terms: ['pell', 'registrar', 'establishment', 'establishment book'] },
 		heads: [],
-		particulars: 'A Registry copy, typed without flaw. One line added in red pencil.',
+		particulars: 'A Registry copy, typed without flaw. Annotated in pencil.',
 		body: `# Establishment book
 ## [[department|Department of Continuance]]
 
-[[pell|PELL, O.]]. [[registrar|Registrar]].
+[[pell|PELL, O.]]. [[registrar|Registrar]]. Entered: {redacted}
 
-Entered: no entry.
+Conduct: {redacted}
 
-Conduct: no entry.
+Leave taken: {redacted}
 
-Leave: no entry.
+Illness: {redacted}
 
-The page is ruled for a good deal more.
+Address: {redacted}
 
-! I would remind whoever has ruled this page that the Establishment book is kept by the Registrar. [[d-op|O.P.]]`
+! Further details available at the discretion of the Registrar. [[d-op|O.P.]]`
 	},
 	{
 		id: 'staff-sault',
+		annotators: ['department-files'],
 		title: 'Establishment book: Sault',
 		shelf: 'The establishment',
 		form: 'typed',
 		face: 'machine-3',
 		source: { type: 'index', terms: ['sault', 'examining clerk', 'examining clerks', 'establishment', 'establishment book'] },
 		heads: [],
-		particulars: 'A Registry copy, typed without flaw.',
+		particulars: 'A Registry copy, typed without flaw. Annotated in pencil.',
 		body: `# Establishment book
 ## [[department|Department of Continuance]]
 
-[[sault|SAULT, {given}]]. Entered Year 23, [[copyist|Copyist]]. [[examining-clerk|Examining Clerk]], Year 29.
-
-Files examined for others: 61. Files held in own name: one, issued 21 Tallow, RY 31.
+[[sault|SAULT, {given}]]. Entered RY 23, [[copyist|Copyist]]. [[examining-clerk|Examining Clerk]], RY 29.
 
 Next of kin: none declared.
 
+Address: not on file
+
+Conduct: {redacted}
+
+Leave taken: none.
+
+Illness: none.
+
 Opinions: none on file.
 
-Remark of the [[senior-clerk|Senior Clerk]], Year 30: Exact. Spells in the old way and will not be cured of it.`
+! RY 30: Spells in the old way`
 	},
 	{
 		id: 'staff-tibbs',
+		annotators: ['department-files'],
 		title: 'Stove coal: enquiry',
 		shelf: 'The establishment',
 		form: 'typed',
 		face: 'machine-3',
 		source: { type: 'index', terms: ['tibbs', 'senior clerk', 'coal', 'stove coal', 'scuttle', 'coal scuttle'] },
 		heads: [],
-		particulars: 'Typed without flaw.',
+		particulars: 'Typed without flaw. Annotated in pencil.',
 		body: `# Stove coal. Enquiry, Tallow quarter
 ## [[department|Department of Continuance]]
 
-Allowance to the clerks' room: one scuttle a day from 1 Smoke to 30 Rime. None before 1 Smoke, whatever the weather does.
+Allowance to the clerks' room: one scuttle a day from 1 Smoke to 30 Rime. {{+Note that inclement weather does not imply coal allocation prior to 1 Smoke}}
 
-Requisitions out of season by [[tibbs|D. Tibbs]], [[senior-clerk|Senior Clerk]]: nine. Refused: nine.
+### Requisitions Out of Season, by Party{{+[^1]}}
+
+**Mr [[tibbs|D. Tibbs]], [[senior-clerk|Senior Clerk]]**: 9/0
+
+**Mr [[gribble|A. Gribble]], [[watcher|Watcher]]**: 3/0
+
+**Mr [[hask|B. Hask]], [[examiner|Examiner]]**: 2/0
+
+**[[registry|The Registry]]**: 1/1
+
+### Observations
 
 The scuttle of the clerks' room has been found full on four mornings when no coal was issued. Mr Tibbs states that it is the same coal each morning and that he is careful with it.
 
-Mr Tibbs entered in Year 6 and has trained fourteen [[examining-clerk|Examining Clerks]]. Nine are still with the Department. He is not to be pressed.
+Resolved: that the scuttle be looked into.
 
-Resolved: that the scuttle be looked into.`
+! [^1] requisitions made/requisitions granted`
 	},
 	{
 		id: 'watchers-roll',
@@ -775,31 +803,40 @@ To the thirty-first the [[registrar|Registrar]] replied that it would be a matte
 		body: `# Conduct sheet
 ## [[bridge-watch|Bridge Watch]]
 
-[[lanyard|LANYARD, Hob]]. [[constable|Constable of the Bridge Watch]] since Year 9. Beat: [[bleed-bridge|Bleed Bridge]], both footways.
+[[lanyard|LANYARD, Hob]]. [[constable|Constable of the Bridge Watch]] since Year 9.
+
+Beat: [[bleed-bridge|Bleed Bridge]], both footways.
+
+### Service Record
 
 Fined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. Pays the shilling. Dates as before.
 
-Draws every person he takes in charge, as is required. His serjeant notes that the drawings are like, and that this has been complained of.
+Has pulled eleven persons out of [[lye|the Lye]]. Asked nothing for it. Was given a certificate, dated by the Republican calendar, which he has not hung.
 
-Has pulled eleven persons out of [[lye|the Lye]]. Asked nothing for it. Was given a certificate, dated by the Republican calendar, which he has not hung.`
+### Injunctions & Recommendations
+
+Is encouraged to improve his illustrative skills in order that his likenesses of persons are more consistently recognisable.`
 	},
 	{
 		id: 'circulation',
+		annotators: ['department-files'],
 		title: 'Quarterly return: circulation',
 		shelf: 'The establishment',
 		form: 'typed',
 		face: 'machine-3',
 		source: { type: 'index', terms: ['bellwether', 'under-secretary', 'under secretary', 'quarterly return'] },
 		heads: [],
-		particulars: 'Typed without flaw.',
+		particulars: 'Typed without flaw. Annotated in pencil.',
 		body: `# Quarterly return. Circulation
 ## [[department|Department of Continuance]]
 
-One copy, sealed, to [[bellwether|Mr Bellwether]], [[under-secretary|Under-Secretary]], who sits also on [[committee-of-letters|the Committee of Letters]].
+One copy, sealed, to [[bellwether|Mr Bellwether]], [[under-secretary|Under-Secretary]] and current member of the [[committee-of-letters|Committee of Letters]].
 
-Returned each quarter since Year 27, marked "Seen". The last four came back with the seal unbroken.
+Returned each quarter since Year 27, marked "Seen".[^1]
 
-Mr Bellwether has twice asked in writing what the Department is for. He was sent the return.`
+! Mr Bellwether has twice asked in writing what the Department is for.
+
+[^1] The last four came back with the seal unbroken.`
 	},
 	// Laws, instruments and other things the papers speak of. None of these bears on a section of the Finding.
 	{
@@ -893,20 +930,20 @@ See also: [[prayer|Prayer for the Emergency Authority]]`
 	{
 		id: 'names-act-summary',
 		annotators: ['registry-pencil'],
-		title: "Names Act, RY 4",
+		title: "Edict of Nomenclatorial Parity, RY 4",
 		shelf: 'Laws and instruments',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['names act', 'names act of year four', 'standardisation', 'standardised', 'standardised names'] },
+		source: { type: 'index', terms: ['edict of nomenclatorial parity', 'edict of nomenclatorial parity of year four', 'nomenclatorial parity', 'edict', 'standardisation', 'standardised', 'standardised names'] },
 		heads: [],
 		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
-		body: `# [[names-act|NAMES ACT]], RY 4
+		body: `# [[names-act|EDICT OF NOMENCLATORIAL PARITY]], RY 4
 
 ## ON ENSURING EQUALITY THROUGH STANDARDISED IDENTIFICATION
 
 A name of two parts joined to be held a name of [[old-court|the late Court]].
 
-Every house bearing such a name to be standardised to one part, and the standardisation to be entered in the [[names-register|Registry of Names]].
+Every house bearing such a name to be standardised to one part, and the standardisation to be entered in the [[names-register|Nomenclatorial Register]].
 
 The part retained to be chosen by the head of the house within thirty days of notice.
 
@@ -924,7 +961,7 @@ For the use of a struck part upon any paper: five shillings, and the paper.
 
 For the engraving, painting or embroidering of a struck part upon any object: the object.
 
-For the use of a struck part in speech: no penalty under this Act. {{+officially}}
+For the use of a struck part in speech: no penalty under this Edict. {{+officially}}
 
 ! Old names standardised to date: 63
 ! New names resulting: 97
@@ -1178,7 +1215,7 @@ Resident at [[canon-sump|Canon Sump]]: 58 {{+kept in one quarter, to be counted}
 
 Payment: quarterly, in person {{+home visits for infirm}}{{+department summons for recalcitrants}}
 
-Names: standardised under the [[names-act|Names Act]] {{+both halves in use at table}}`
+Names: standardised under the [[names-act|Edict of Nomenclatorial Parity]] {{+both halves in use at table}}`
 	},
 	{
 		id: 'standing-orders',
@@ -1820,14 +1857,14 @@ Kept in the cupboard of the clerks' room. The cupboard has one key, which is on 
 	{
 		id: 'treason-act-summary',
 		annotators: ['registry-pencil'],
-		title: "Treason (Clarification) Act, RY 3",
+		title: "Treason Against the People Act (Clarifying Annexe), RY 3",
 		shelf: 'Laws and instruments',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['treason', 'treason act', 'treason clarification act', 'clarification act', 'treason by toast', 'toast', 'toasts'] },
+		source: { type: 'index', terms: ['treason', 'treason act', 'treason against the people', 'treason against the people act', 'treason against the people act clarifying annexe', 'clarifying annexe', 'treason by toast', 'toast', 'toasts'] },
 		heads: [],
 		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
-		body: `# [[treason-act|TREASON (CLARIFICATION) ACT]], RY 3
+		body: `# [[treason-act|TREASON AGAINST THE PEOPLE ACT (CLARIFYING ANNEXE)]], RY 3
 
 ## ON PROVIDING GREATER CERTAINTY AS TO TREASON
 

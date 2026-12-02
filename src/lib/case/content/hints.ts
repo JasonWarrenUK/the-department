@@ -14,7 +14,7 @@ export const HINTS: HintTopic[] = [
 		tiers: [
 			["Allow me to suggest that you read whatever is on your Desk and mark the names, places, posts and things in it. Each one you mark becomes a slip in your tray.", "Read the documents on your Desk. Mark the names, places, posts and things in them; marked terms become slips in your tray.", "Read. Mark the names, places, posts and things. They become slips."],
 			["The Finding takes slips and nothing else, I am afraid. Open it, choose a gap and give it a slip of the right kind; send it up once you have filled what you can.", "The Finding takes slips. Open it, choose a gap and give it a slip of the right kind. Send it up when the gaps are filled.", "Slips go in the gaps of the Finding. Then send it up."],
-			["You may find the Card Index in the Registry obliging: it answers to any word you have read, be it a surname, a street or a thing such as a paper stock. I should also look beneath each document, where its physical particulars are set out.", "The Card Index in the Registry answers to words you have read: a surname, a street, a thing such as a paper stock. What each document is made of is set out beneath it.", "The Card Index: ask it a word you have read. And look beneath each document."]
+			["You may find the Card Index in the Registry obliging: you can query any term, be it a surname, a street or a thing such as a paper stock. I should also look at the physical particulars of each document.", "The Card Index in the Registry can be queried using any term: a surname, a street, a thing such as a paper stock. Look at what each document is made of.", "The Card Index: search for a word. And look at each document."]
 		]
 	},
 	{
@@ -33,7 +33,7 @@ export const HINTS: HintTopic[] = [
 		question: "The paper it is printed on",
 		tiers: [
 			["I do not think you will get that from reading it, if you will forgive my saying so.", "Not from reading it.", "Not from reading."],
-			["I should look at what the pamphlet is made of, which is set out beneath it. The paper stock is named there, and may be marked like any other term.", "Look at what the pamphlet is made of, set out beneath it. The paper stock is named there and can be marked.", "Beneath the pamphlet. The stock is named."],
+			["I should look at the physical particulars of the pamphlet. The paper stock is named there, and may be marked like any other term.", "Look at what the pamphlet is made of. The paper stock is named there and can be marked.", "The pamphlet's particulars. The stock is named."],
 			["It is Canon laid, with a bell in the watermark. Once you have marked it, you might try the name in the Card Index.", "It is Canon laid, with a bell in the watermark. Mark it, then try the name in the Card Index.", "Canon laid. Mark it. Look it up."]
 		]
 	},

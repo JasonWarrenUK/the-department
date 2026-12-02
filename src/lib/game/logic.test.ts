@@ -222,14 +222,14 @@ describe('the Registry', () => {
 		expect(save.indexCards).toHaveLength(2);
 	});
 
-	it("turns up the clerk's own entry in the Registry of Names under the surname, and holds it back", () => {
+	it("turns up the clerk's own entry in the Nomenclatorial Register under the surname, and holds it back", () => {
 		const save = fixtures.startedSave();
 		const result = logic.searchIndex(save, 'Sault');
 		expect(ids(result.found)).toEqual(['staff-sault']);
 		expect(ids(result.withdrawn)).toEqual(['names-register']);
 		expect(logic.takeIndexCard(save, 'names-register')).toEqual([]);
 		// The register itself answers to its own name with one card, not with every entry in it.
-		expect(ids(logic.searchIndex(save, 'Registry of Names').found)).toEqual(['names-registry']);
+		expect(ids(logic.searchIndex(save, 'Nomenclatorial Register').found)).toEqual(['names-registry']);
 	});
 
 	it('will not give up a withdrawn card until its section is countersigned', () => {
@@ -671,5 +671,12 @@ describe('the Kalendar', () => {
 		save.kalendar = 90;
 		logic.turnRuleTo(save, 241);
 		expect(save.kalendar).toBe(106);
+	});
+});
+
+describe('listing documents', () => {
+	it('puts titles in order from A to Z, and numbers by their size', () => {
+		const titles = ['Stove coal: enquiry', 'Machine No. 11', 'establishment book: Pell', 'Machine No. 9', 'Establishment book: Hask'];
+		expect(titles.sort(logic.byTitle)).toEqual(['Establishment book: Hask', 'establishment book: Pell', 'Machine No. 9', 'Machine No. 11', 'Stove coal: enquiry']);
 	});
 });
