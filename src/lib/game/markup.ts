@@ -21,7 +21,9 @@ export type Segment =
 	/** A raised mark in the text that refers to a note at the foot of the sheet. */
 	| { type: 'footnote'; mark: string; /** Which annotator wrote the mark in, from 1. Absent where the author did. */ by?: number }
 	/** Words blacked out by the Department, so that not even the clerk may read them. */
-	| { type: 'redaction' };
+	| { type: 'redaction' }
+	/** Words within a line set between `**`, printed heavy. */
+	| { type: 'heavy'; segments: Segment[] };
 
 /**
  * How a footnote is marked depends on how the sheet was made. A typewriter
@@ -89,7 +91,7 @@ export interface Block {
  * compile until it is named here.
  */
 export const PARSED = {
-	segments: ['text', 'slip', 'correction', 'insert', 'footnote', 'redaction'],
+	segments: ['text', 'slip', 'correction', 'insert', 'footnote', 'redaction', 'heavy'],
 	kinds: ['plain', 'signature', 'margin', 'footnote'],
 	tones: ['strong', 'item', 'omission', 'inline'],
 	blocks: ['h1', 'h2', 'h3', 'p']
@@ -168,7 +170,23 @@ function textSegments(text: string, tokens: PlayerTokens): Segment[] {
 	return segments;
 }
 
+/** Words between `**` within a line are heavy, and may hold marks of their own. */
+const HEAVY_PATTERN = /\*\*(.+?)\*\*/g;
+
 function parseSlips(line: string, tokens: PlayerTokens): Segment[] {
+	const segments: Segment[] = [];
+	let cursor = 0;
+	for (const match of line.matchAll(HEAVY_PATTERN)) {
+		const start = match.index ?? 0;
+		if (start > cursor) segments.push(...parseMarks(line.slice(cursor, start), tokens));
+		segments.push({ type: 'heavy', segments: parseMarks(match[1], tokens) });
+		cursor = start + match[0].length;
+	}
+	if (cursor < line.length) segments.push(...parseMarks(line.slice(cursor), tokens));
+	return segments;
+}
+
+function parseMarks(line: string, tokens: PlayerTokens): Segment[] {
 	const segments: Segment[] = [];
 	let cursor = 0;
 	for (const match of line.matchAll(SLIP_PATTERN)) {
@@ -258,7 +276,7 @@ export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 			} else if (raw.startsWith('- ')) {
 				// An item in a list: kept on its own line, dash and all, and set in a little.
 				paragraph.push({ kind: 'plain', tone: 'item', segments: parseSegments(raw, tokens) });
-			} else if (/^\*\*.+\*\*$/.test(raw)) {
+			} else if (/^\*\*(?:(?!\*\*).)+\*\*$/.test(raw)) {
 				// A whole line set between ** is printed heavy: a rubric, or an order at the head of a form.
 				paragraph.push({ kind: 'plain', tone: 'strong', segments: parseSegments(raw.slice(2, -2), tokens) });
 			} else if (/^\*[^*].*[^*]\*$/.test(raw)) {
@@ -271,6 +289,46 @@ export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 		flush();
 	}
 	return blocks;
+}
+
+/** A note an annotator has at the foot of a sheet: a footnote they wrote as one (`mark`), or an annotation that had no room where it stands (`key`). */
+export interface FootNote {
+	/** How many asterisks it has. */
+	number: number;
+	by: number;
+	mark?: string;
+	key?: string;
+	struck: boolean;
+	segments: Segment[];
+}
+
+/**
+ * The annotators' notes at the foot of a sheet, numbered in the order a reader comes to their marks. Where an annotator
+ * has written footnotes, the paper's own are in the same run, and their numbers are passed over.
+ */
+export function footNotes(blocks: Block[], spilled: string[]): FootNote[] {
+	const lines = blocks.flatMap((block) => block.lines);
+	const written = lines.filter((line) => line.kind === 'footnote' && line.by !== undefined);
+	const taken = new Set(written.length > 0 ? lines.filter((line) => line.kind === 'footnote' && line.by === undefined).map((line) => Number(line.mark)) : []);
+	const notes: FootNote[] = [];
+	let number = 0;
+	const add = (note: Omit<FootNote, 'number'>): void => {
+		do number += 1;
+		while (taken.has(number));
+		notes.push({ number, ...note });
+	};
+	blocks.forEach((block, b) =>
+		block.lines.forEach((line, l) =>
+			line.segments.forEach((segment, s) => {
+				const key = annotationKey(b, l, s);
+				if (segment.type === 'insert' && spilled.includes(key)) add({ by: segment.by, key, struck: !!segment.struck, segments: [{ type: 'text', text: segment.text }] });
+				if (segment.type !== 'footnote' || segment.by === undefined || notes.some(({ mark }) => mark === segment.mark)) return;
+				const note = written.find(({ mark }) => mark === segment.mark);
+				if (note) add({ by: segment.by, mark: segment.mark, struck: false, segments: note.segments });
+			})
+		)
+	);
+	return notes;
 }
 
 /** Ids of every slip marked in a piece of markup. */

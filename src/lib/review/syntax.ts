@@ -34,6 +34,7 @@ export const SYNTAX_MARKS: SyntaxMark[] = [
 	{ group: 'line', review: '^ Line', added: true, source: '^ Line', meaning: 'A line by an annotator, set in among the author\'s.', covers: ['tone:inline'] },
 	{ group: 'line', review: '[^1] Note', source: '[^1] Note', meaning: 'A footnote, set small at the foot of the sheet. It answers to the [^1] in the text.', covers: ['kind:footnote'] },
 	{ group: 'line', review: '! [^1] Note', added: true, source: '! [^1] Note', meaning: "An annotator's footnote, at the foot of the sheet in their hand. It answers to the <![^1]> in the text.", covers: ['kind:footnote'] },
+	{ group: 'within', review: '**heavy** words', source: '**heavy** words', meaning: 'Words printed heavy within a line, such as the name of a field.', covers: ['segment:heavy'] },
 	{ group: 'within', review: 'words <!added>', added: true, source: 'words {{+added}}', meaning: 'Added by the annotator. It takes no room; one that cannot fit where it stands becomes an asterisk in the line and a note at the foot.', covers: ['segment:insert'] },
 	{ group: 'within', review: 'words <!~added>', added: true, source: 'words {{+~added}}', meaning: 'Added by the annotator, then struck out.', covers: ['segment:insert'] },
 	{ group: 'within', review: '<~struck|written>', added: true, source: '{{struck=>written}}', meaning: 'Struck out and corrected by the annotator.', covers: ['segment:correction'] },

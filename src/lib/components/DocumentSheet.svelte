@@ -5,7 +5,7 @@
 	import { game } from '$lib/game/game.svelte';
 	import { isMarked, isPinned } from '$lib/game/logic';
 	import { ANNOTATORS } from '$lib/case/content/annotators';
-	import { annotationsIn, applyFlaws, footnoteMark, parseBody, parseSegments, type Segment } from '$lib/game/markup';
+	import { applyFlaws, footnoteMark, footNotes, parseBody, parseSegments, type Line, type Segment } from '$lib/game/markup';
 	import Portrait from './Portrait.svelte';
 
 	interface Props {
@@ -39,29 +39,42 @@
 	 * room for what was added later, so each is declared as a note at the foot, in the annotator's own hand.
 	 */
 	let spilled = $state<string[]>([]);
-	const declared = $derived(annotationsIn(blocks).filter((annotation) => spilled.includes(annotation.key)));
-	/** The annotator counts asterisks, as anyone writing by hand does. */
-	const pencilMark = (key: string): string => '*'.repeat(noted + declared.findIndex((annotation) => annotation.key === key) + 1);
-	/** Footnotes an annotator wrote as such. Their asterisks come first, so that no two notes have the same. */
-	const noted = $derived(blocks.flatMap((block) => block.lines).filter((line) => line.kind === 'footnote' && line.by !== undefined).length);
+	/** Every note the annotators have at the foot, numbered in reading order. The annotator counts asterisks, as anyone writing by hand does. */
+	const notes = $derived(footNotes(blocks, plain ? [] : spilled));
+	const asterisks = (wanted: { key?: string; mark?: string }): string =>
+		'*'.repeat(notes.find(({ key, mark }) => (wanted.key !== undefined ? key === wanted.key : mark === wanted.mark))?.number ?? 1);
+	/** Notes that had no room stand with the annotators' own footnotes, in one run at the foot. With none of them, each footnote stays where it was written. */
+	const gathered = $derived(notes.some(({ key }) => key !== undefined));
+	const isTheirs = (line: Line): boolean => line.kind === 'footnote' && line.by !== undefined;
 
-	// Room is measured afresh for each paper, and again when the sheet changes width or its fonts arrive.
-	$effect(() => {
+	/** How many times room has been measured: each time, the writing is laid out afresh, so that every annotation looks for room again. */
+	let measured = $state(0);
+
+	// Room is measured afresh for each paper, and again when the sheet changes width or its fonts arrive. What was found
+	// for the last paper is cleared before the next is laid out: cleared after, it would undo what has just been found.
+	$effect.pre(() => {
 		void documentId;
 		spilled = [];
 	});
 	$effect(() => {
 		if (!sheet) return;
+		const again = (): void => {
+			spilled = [];
+			measured += 1;
+		};
 		let width = sheet.clientWidth;
 		const watcher = new ResizeObserver(() => {
 			if (sheet && sheet.clientWidth !== width) {
 				width = sheet.clientWidth;
-				spilled = [];
+				again();
 			}
 		});
 		watcher.observe(sheet);
-		void window.document.fonts?.ready.then(() => (spilled = []));
-		return () => watcher.disconnect();
+		window.document.fonts?.addEventListener('loadingdone', again);
+		return () => {
+			watcher.disconnect();
+			window.document.fonts?.removeEventListener('loadingdone', again);
+		};
 	});
 
 	/**
@@ -225,12 +238,13 @@
 		{:else if segment.type === 'insert'}
 			{@const key = at === undefined ? undefined : `${at}.${index}`}
 			{#if key !== undefined && !plain && spilled.includes(key)}
-				<sup class="note-mark pencilled {drawn(segment.by)}">{pencilMark(key)}</sup>
+				<sup class="note-mark pencilled {drawn(segment.by)}">{asterisks({ key })}</sup>
 			{:else}
 				<span class="note-anchor" class:trailing={closes(segments, index)}><span class="other-hand"> {segment.struck ? UI_TEXT.labels.DocumentSheet.addedAndStruckOut : UI_TEXT.labels.DocumentSheet.addedInAnotherHand} </span><span class="inserted {drawn(segment.by)}" class:cancelled={segment.struck} use:settle={{ trailing: closes(segments, index), key }}>{segment.text}</span><span class="other-hand">) </span></span>
 			{/if}
-		{:else if segment.type === 'footnote' && segment.by !== undefined}<sup class="note-mark pencilled {drawn(segment.by)}">{footnoteMark('hand', segment.mark)}</sup>
+		{:else if segment.type === 'footnote' && segment.by !== undefined}<sup class="note-mark pencilled {drawn(segment.by)}">{asterisks({ mark: segment.mark })}</sup>
 		{:else if segment.type === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, segment.mark)}</sup>
+		{:else if segment.type === 'heavy'}<strong>{@render inline(segment.segments, faults)}</strong>
 		{:else if segment.type === 'redaction'}<span class="redacted" role="img" aria-label="redacted"></span>
 		{:else}
 			{#each applyFlaws(segment.text, faults) as chunk, part (part)}{#if chunk.flaw}<span class={chunk.flaw}>{chunk.text}</span>{:else}{chunk.text}{/if}{/each}
@@ -248,7 +262,7 @@
 	class:plain
 	bind:this={sheet}
 >
-	{#key documentId}
+	{#key `${documentId}.${measured}`}
 	{#each blocks as block, index (index)}
 		{#if block.type === 'h1'}
 			<h2 class="head">{@render inline(block.lines[0].segments, flaws, `${index}.0`)}</h2>
@@ -256,7 +270,7 @@
 			<h3 class="subhead">{@render inline(block.lines[0].segments, flaws, `${index}.0`)}</h3>
 		{:else if block.type === 'h3'}
 			<h4 class="minor">{@render inline(block.lines[0].segments, flaws, `${index}.0`)}</h4>
-		{:else}
+		{:else if !(gathered && block.lines.every(isTheirs))}
 			{@const note = block.lines[0].kind === 'footnote'}
 			<!-- The notes stand together at the foot, the first under a rule drawn as the sheet would have it: typed, ruled by the printer or stroked in with the pen. -->
 			{#if note && blocks[index - 1]?.lines[0]?.kind !== 'footnote'}
@@ -265,17 +279,19 @@
 			{/if}
 			<p class:note class:pencilled={note && block.lines[0].by !== undefined}>
 				{#each block.lines as line, row (row)}
+					{#if !(gathered && isTheirs(line))}
 					{@const theirs = line.kind === 'footnote' && line.by !== undefined}
-					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}">{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{footnoteMark(theirs ? 'hand' : document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
+					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}">{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{theirs ? asterisks({ mark: line.mark }) : footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
+					{/if}
 				{/each}
 			</p>
 		{/if}
 	{/each}
-	<!-- What the annotator had no room for in the line, declared here in pencil, under a stroke of the pen. -->
-	{#if declared.length > 0 && !plain}
-		<div class="note-rule pencilled {drawn(declared[0].by)}" aria-hidden="true"></div>
-		{#each declared as annotation, rank (annotation.key)}
-			<p class="note pencilled"><span class="line margin {drawn(annotation.by)}"><span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span><sup class="note-mark pencilled">{'*'.repeat(noted + rank + 1)}</sup>{' '}<span class:cancelled={annotation.struck}>{annotation.text}</span></span></p>
+	<!-- What the annotators had no room for in the line, with any footnotes of theirs, in their hands under one stroke of the pen. -->
+	{#if gathered}
+		<div class="note-rule pencilled {drawn(notes[0].by)}" aria-hidden="true"></div>
+		{#each notes as note (note.number)}
+			<p class="note pencilled"><span class="line margin {drawn(note.by)}"><span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span><sup class="note-mark pencilled">{asterisks(note)}</sup>{' '}<span class:cancelled={note.struck}>{@render inline(note.segments, undefined)}</span></span></p>
 		{/each}
 	{/if}
 	{/key}
@@ -767,6 +783,11 @@
 	.lettering-clipped {
 		--lettering: var(--font-hand-clipped);
 		--fit: 0.95;
+	}
+
+	.lettering-plain {
+		--lettering: var(--font-hand-plain);
+		--fit: 0.9;
 	}
 
 	.lettering-court {

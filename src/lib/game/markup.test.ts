@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/markup';
-import { annotationsIn, footnoteMark, parseBody, slipsIn } from './markup';
+import { DOCUMENTS } from '$lib/case/content';
+import { annotationsIn, footnoteMark, footNotes, parseBody, slipsIn } from './markup';
 
 describe('footnotes in a paper', () => {
 	const blocks = parseBody(fixtures.footnoted, fixtures.tokens);
@@ -131,5 +132,34 @@ describe('a sheet with more than one annotator', () => {
 			['put in', 1, false],
 			['put in and struck', 2, true]
 		]);
+	});
+});
+
+describe('words printed heavy within a line', () => {
+	it('keeps the marks inside them and leaves the rest of the line alone', () => {
+		const line = parseBody(fixtures.heavyWords, fixtures.tokens)[0].lines[0];
+		expect(line.tone).toBeUndefined();
+		expect(line.segments.map(({ type }) => type)).toEqual(['heavy', 'text', 'heavy']);
+		expect(line.segments[0]).toMatchObject({ segments: [{ type: 'text', text: 'Mr ' }, { type: 'slip', slip: 'tibbs' }] });
+	});
+});
+
+describe("the annotators' notes at the foot", () => {
+	const numbered = (body: string, spilled: string[]): [number, string | undefined][] => footNotes(parseBody(body, fixtures.tokens), spilled).map(({ number, key, mark }) => [number, key ?? mark]);
+
+	it('are numbered in the order a reader comes to their marks', () => {
+		const [first, second] = annotationsIn(parseBody(fixtures.mixedNotes, fixtures.tokens)).map(({ key }) => key);
+		expect(numbered(fixtures.mixedNotes, [second, first])).toEqual([[1, first], [2, '1'], [3, second]]);
+		expect(numbered(fixtures.mixedNotes, [])).toEqual([[1, '1']]);
+	});
+
+	it("pass over the numbers of the paper's own footnotes", () => {
+		expect(numbered(`Typed[^1] words. {{+[^2]}}\n\n[^1] Theirs.\n\n! [^2] Mine.`, [])).toEqual([[2, '2']]);
+	});
+});
+
+describe('every document', () => {
+	it("draws an annotator's footnotes by the numbers they are written with", () => {
+		for (const { id, body } of DOCUMENTS) for (const { number, mark } of footNotes(parseBody(body, fixtures.tokens), [])) expect(String(number), id).toBe(mark);
 	});
 });

@@ -25,6 +25,7 @@
 			"backhand": "'Cedarville Cursive', 'Bradley Hand', cursive",
 			"registrar": "'Rochester', 'Snell Roundhand', cursive",
 			"clipped": "'Shadows Into Light', 'Bradley Hand', cursive",
+			"plain": "'Coming Soon', 'Bradley Hand', cursive",
 			"counter": "'Bad Script', 'Bradley Hand', cursive",
 			"clerk": "'Caveat', 'Bradley Hand', cursive",
 			"foreign-machine": "'Special Elite', 'Courier Prime', ui-monospace, monospace"
@@ -51,6 +52,7 @@
 			"Cedarville+Cursive",
 			"Rochester",
 			"Shadows+Into+Light",
+			"Coming+Soon",
 			"Bad+Script",
 			"Special+Elite"
 		],

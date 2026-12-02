@@ -36,3 +36,9 @@ export const struckAnnotation = 'Files {{+~to be burned}}';
 
 /** One sheet with two annotators: corrections and words added by each. */
 export const twoAnnotators = 'Figures {{9=>7}} and {{@2 12=>13}} and {{@2 4=>}}, {{+put in}} and {{+~@2 put in and struck}}.';
+
+/** A line that begins and ends with heavy words, and is not a heavy line. */
+export const heavyWords = '**Mr [[tibbs|D. Tibbs]]**: nine, and **none**';
+
+/** An annotator's own footnote, between two annotations that may have no room where they stand. */
+export const mixedNotes = 'First. {{+a long note}}\n\nSecond{{+[^1]}}\n\nThird. {{+another long note}}\n\n! [^1] a footnote';
