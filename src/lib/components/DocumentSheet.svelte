@@ -41,7 +41,9 @@
 	let spilled = $state<string[]>([]);
 	const declared = $derived(annotationsIn(blocks).filter((annotation) => spilled.includes(annotation.key)));
 	/** The annotator counts asterisks, as anyone writing by hand does. */
-	const pencilMark = (key: string): string => '*'.repeat(declared.findIndex((annotation) => annotation.key === key) + 1);
+	const pencilMark = (key: string): string => '*'.repeat(noted + declared.findIndex((annotation) => annotation.key === key) + 1);
+	/** Footnotes an annotator wrote as such. Their asterisks come first, so that no two notes have the same. */
+	const noted = $derived(blocks.flatMap((block) => block.lines).filter((line) => line.kind === 'footnote' && line.by !== undefined).length);
 
 	// Room is measured afresh for each paper, and again when the sheet changes width or its fonts arrive.
 	$effect(() => {
@@ -227,6 +229,7 @@
 			{:else}
 				<span class="note-anchor" class:trailing={closes(segments, index)}><span class="other-hand"> {segment.struck ? UI_TEXT.labels.DocumentSheet.addedAndStruckOut : UI_TEXT.labels.DocumentSheet.addedInAnotherHand} </span><span class="inserted {drawn(segment.by)}" class:cancelled={segment.struck} use:settle={{ trailing: closes(segments, index), key }}>{segment.text}</span><span class="other-hand">) </span></span>
 			{/if}
+		{:else if segment.type === 'footnote' && segment.by !== undefined}<sup class="note-mark pencilled {drawn(segment.by)}">{footnoteMark('hand', segment.mark)}</sup>
 		{:else if segment.type === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, segment.mark)}</sup>
 		{:else if segment.type === 'redaction'}<span class="redacted" role="img" aria-label="redacted"></span>
 		{:else}
@@ -257,11 +260,13 @@
 			{@const note = block.lines[0].kind === 'footnote'}
 			<!-- The notes stand together at the foot, the first under a rule drawn as the sheet would have it: typed, ruled by the printer or stroked in with the pen. -->
 			{#if note && blocks[index - 1]?.lines[0]?.kind !== 'footnote'}
-				<div class="note-rule" aria-hidden="true">{document.form === 'typed' ? '____________' : ''}</div>
+				{@const by = block.lines[0].by}
+				<div class="note-rule {by === undefined ? '' : `pencilled ${drawn(by)}`}" aria-hidden="true">{document.form === 'typed' && by === undefined ? '____________' : ''}</div>
 			{/if}
-			<p class:note>
+			<p class:note class:pencilled={note && block.lines[0].by !== undefined}>
 				{#each block.lines as line, row (row)}
-					<span class="line {line.kind} {line.tone ?? ''} {drawn(line.by)}">{#if line.kind === 'margin'}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark">{footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
+					{@const theirs = line.kind === 'footnote' && line.by !== undefined}
+					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}">{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{footnoteMark(theirs ? 'hand' : document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
 				{/each}
 			</p>
 		{/if}
@@ -270,7 +275,7 @@
 	{#if declared.length > 0 && !plain}
 		<div class="note-rule pencilled {drawn(declared[0].by)}" aria-hidden="true"></div>
 		{#each declared as annotation, rank (annotation.key)}
-			<p class="note pencilled"><span class="line margin {drawn(annotation.by)}"><span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span><sup class="note-mark pencilled">{'*'.repeat(rank + 1)}</sup>{' '}<span class:cancelled={annotation.struck}>{annotation.text}</span></span></p>
+			<p class="note pencilled"><span class="line margin {drawn(annotation.by)}"><span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span><sup class="note-mark pencilled">{'*'.repeat(noted + rank + 1)}</sup>{' '}<span class:cancelled={annotation.struck}>{annotation.text}</span></span></p>
 		{/each}
 	{/if}
 	{/key}

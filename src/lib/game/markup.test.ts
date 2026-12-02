@@ -30,6 +30,26 @@ describe('footnotes in a paper', () => {
 	});
 });
 
+describe("an annotator's footnote", () => {
+	const blocks = parseBody(fixtures.annotatedFootnote, fixtures.tokens);
+
+	it('sets the mark against the word before it and says whose it is', () => {
+		expect(blocks[0].lines[0].segments).toEqual([
+			{ type: 'text', text: 'It has wine in it.' },
+			{ type: 'footnote', mark: '1', by: 2 },
+			{ type: 'text', text: ' Nothing else.' }
+		]);
+	});
+
+	it('takes the note at the foot as theirs', () => {
+		expect(blocks[1].lines[0]).toMatchObject({ kind: 'footnote', mark: '1', by: 2, segments: [{ type: 'text', text: 'wine only' }] });
+	});
+
+	it('is not an annotation that has to find room in the line', () => {
+		expect(annotationsIn(blocks)).toEqual([]);
+	});
+});
+
 describe('how a footnote mark is drawn on each kind of sheet', () => {
 	const drawn = (form: 'typed' | 'print' | 'hand'): string[] => fixtures.marksToEight.map((mark) => footnoteMark(form, mark));
 

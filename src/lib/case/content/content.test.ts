@@ -75,7 +75,8 @@ describe('the case content', () => {
 
 	it('gives every footnote mark in a document its note, numbered in the order the marks come', () => {
 		for (const document of DOCUMENTS) {
-			const lines = document.body.split('\n').map((line) => line.trim());
+			// An annotator's footnote answers to the same rule as the author's.
+			const lines = document.body.split('\n').map((line) => line.trim().replace(/^!(?:@\d+)? (?=\[\^)/, ''));
 			const notes = lines.flatMap((line) => /^\[\^([A-Za-z0-9]+)\]\s/.exec(line)?.[1] ?? []);
 			const marks = lines.flatMap((line) => [...line.replace(/^\[\^[A-Za-z0-9]+\]\s/, '').matchAll(/\[\^([A-Za-z0-9]+)\]/g)].map((match) => match[1]));
 			expect(notes, document.id).toEqual(marks);

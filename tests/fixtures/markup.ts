@@ -14,6 +14,11 @@ export const footnoted = `1. A record is true. [^1]
 
 [^2] Save the Registrar.`;
 
+/** A line with a footnote mark written in by the second annotator, and their note at the foot. */
+export const annotatedFootnote = `It has wine in it. {{+@2 [^1]}} Nothing else.
+
+!@2 [^1] wine only`;
+
 /** An extract: a clause, a notice of what was left out, and a rubric that is not one. */
 export const extract = `6. An officer is deemed to have read it.
 

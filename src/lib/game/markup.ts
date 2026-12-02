@@ -19,7 +19,7 @@ export type Segment =
 	/** Words added between the lines by an annotator, striking nothing out. */
 	| { type: 'insert'; text: string; struck?: boolean; by: number }
 	/** A raised mark in the text that refers to a note at the foot of the sheet. */
-	| { type: 'footnote'; mark: string }
+	| { type: 'footnote'; mark: string; /** Which annotator wrote the mark in, from 1. Absent where the author did. */ by?: number }
 	/** Words blacked out by the Department, so that not even the clerk may read them. */
 	| { type: 'redaction' };
 
@@ -148,7 +148,10 @@ const CORRECTION_PATTERN = /\{\{\+([^}]*)\}\}|\{\{([^=}]*)=>([^}]*)\}\}/g;
  * and `{redacted}` is a bar of black ink over words the Department has struck from the copy.
  */
 const NOTE_MARK_PATTERN = /\s*\[\^([A-Za-z0-9]+)\]|\{redacted\}/g;
-/** A line that begins `[^1] ` is the note itself, which is set small at the foot of the sheet. */
+/**
+ * A line that begins `[^1] ` is the note itself, which is set small at the foot of the sheet. An annotator's
+ * footnote is the same two marks written as an addition: `{{+[^1]}}` in the line and `! [^1] ` at the foot.
+ */
 const NOTE_PATTERN = /^\[\^([A-Za-z0-9]+)\]\s+(.*)$/;
 
 /** Plain text, with any footnote marks in it set apart. */
@@ -204,7 +207,12 @@ export function parseSegments(line: string, tokens: PlayerTokens): Segment[] {
 		segments.push(...parseSlips(line.slice(cursor, start), tokens));
 		if (match[1] !== undefined) {
 			const struck = match[1].startsWith('~');
-			segments.push({ type: 'insert', ...whose(struck ? match[1].slice(1) : match[1]), ...(struck ? { struck } : {}) });
+			const { text, by } = whose(struck ? match[1].slice(1) : match[1]);
+			const note = /^\[\^([A-Za-z0-9]+)\]$/.exec(text);
+			const before = segments.at(-1);
+			// An annotator's footnote mark stands against the word before it, as the author's own does.
+			if (note && before?.type === 'text') before.text = before.text.trimEnd();
+			segments.push(note ? { type: 'footnote', mark: note[1], by } : { type: 'insert', text, by, ...(struck ? { struck } : {}) });
 		} else {
 			const { text: words, by } = whose(match[2]);
 			segments.push({ type: 'correction', struck: words, text: match[3], by });
@@ -236,8 +244,10 @@ export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 				const level = (['h1', 'h2', 'h3'] as const)[heading[1].length - 1];
 				blocks.push({ type: level, lines: [{ kind: 'plain', segments: parseSegments(heading[2], tokens) }] });
 			} else if (added) {
-				const segments = parseSegments(added.text, tokens);
-				if (added.mark === '!') paragraph.push({ kind: 'margin', by: added.by, segments });
+				const note = added.mark === '!' ? NOTE_PATTERN.exec(added.text) : null;
+				const segments = parseSegments(note ? note[2] : added.text, tokens);
+				if (note) paragraph.push({ kind: 'footnote', mark: note[1], by: added.by, segments });
+				else if (added.mark === '!') paragraph.push({ kind: 'margin', by: added.by, segments });
 				else if (added.mark === '~') paragraph.push({ kind: 'signature', by: added.by, segments });
 				else paragraph.push({ kind: 'plain', tone: 'inline', by: added.by, segments });
 			} else if (raw.startsWith('~ ')) {
