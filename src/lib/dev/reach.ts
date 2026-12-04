@@ -492,3 +492,24 @@ export function bring(save: logic.Save, found: Reach, wanted: string[], allSlips
 		forced
 	};
 }
+
+/**
+ * A save standing at the milestone and no further: the file begun again by the
+ * same clerk and brought to the milestone by replaying the play that leads
+ * there. Documents read before stay read if they are still in the Cabinet, and
+ * the settings are kept. Everything else the clerk had done is set aside.
+ */
+export function rollBack(save: logic.Save, found: Reach): { save: logic.Save; brought: Brought; removed: number; added: number } {
+	const fresh = logic.newSave();
+	logic.startGame(fresh, save.clerk.given, save.clerk.gender);
+	fresh.settings = { ...save.settings };
+	fresh.seen = [...save.seen];
+	const brought = bring(fresh, found, found.documents, false, true);
+	fresh.read = save.read.filter((id) => fresh.pulled.includes(id));
+	return {
+		save: fresh,
+		brought,
+		removed: save.pulled.filter((id) => !fresh.pulled.includes(id)).length,
+		added: fresh.pulled.filter((id) => !save.pulled.includes(id)).length
+	};
+}

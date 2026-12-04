@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DOCUMENTS, DOCUMENT_BY_ID, SECTIONS } from '$lib/case/content';
 import * as logic from '$lib/game/logic';
-import { bring, chainOf, needsOf, parentsOf, reach, type Milestone } from './reach';
+import { bring, chainOf, needsOf, parentsOf, reach, rollBack, type Milestone } from './reach';
 
 const MILESTONES: Milestone[] = SECTIONS.flatMap((_, finding) => [
 	{ finding, after: false },
@@ -65,6 +65,21 @@ describe('the dev tools: what can be reached by a milestone', () => {
 			expect(save.read).toEqual([]);
 			if (found.milestone.finding > 3) expect(save.ledgerSigned, name(found.milestone)).toBe(true);
 		}
+	});
+
+	it('rolls a save back to an earlier milestone, keeping what was read that is still to hand', () => {
+		const save = logic.newSave();
+		logic.startGame(save, 'Ada', 'woman');
+		bring(save, all[5], all[5].documents, false, true);
+		save.read = [...save.pulled];
+		save.settings.sound = true;
+		const back = rollBack(save, all[2]);
+		expect([...back.save.pulled].sort()).toEqual([...all[2].documents].sort());
+		expect(back.save.countersigned).toHaveLength(1);
+		expect([...back.save.read].sort()).toEqual([...all[2].documents].sort());
+		expect(back.removed).toBe(all[5].documents.length - all[2].documents.length);
+		expect(back.save.settings.sound).toBe(true);
+		expect(back.save.clerk.given).toBe('Ada');
 	});
 
 	it('brings what one document needs and no more', () => {
