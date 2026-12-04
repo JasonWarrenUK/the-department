@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fill } from '$lib/game/markup';
 	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, SECTIONS } from '$lib/case/content';
+	import { DOCUMENT_BY_ID, SECTIONS, shelfLabel } from '$lib/case/content';
 	import { game } from '$lib/game/game.svelte';
 	import { marksOf } from '$lib/game/logic';
 	import DocumentSheet from './DocumentSheet.svelte';
@@ -44,7 +44,7 @@
 		<header>
 			<h2>{document.title}</h2>
 			<p class="meta">
-				{document.shelf}.
+				{shelfLabel(document.shelf)}.
 				{#if bearsOn.length > 0}{fill(UI_TEXT.templates.deskBearsOn, { sections: bearsOn.join(', ') })}{/if}
 				{#if marks.total > 0}
 					<span class:done={marks.marked === marks.total}>{fill(faces ? UI_TEXT.templates.deskMarkedWithFaces : UI_TEXT.templates.deskMarked, { n: marks.marked, total: marks.total })}</span>

@@ -163,7 +163,27 @@ export const UI_TEXT = {
 		"PaperList": {
 			"findInYourDocuments": "Search for References",
 			"whatYouAreMissing": "State of Affairs",
-			"anyWord": "Reference"
+			"anyWord": "Reference",
+			"lampFile": "The Lamp File",
+			"referenceMaterials": "Reference Materials",
+			"administrativeRecords": "Administrative Records",
+			"sociologicalReference": "Sociological Reference",
+			"departmentMaterials": "Department Materials",
+			"dayBooks": "Day Books",
+			"registersAndLists": "Registers & Lists",
+			"standingFiles": "Standing Files",
+			"watchReturns": "Watch Returns",
+			"examinations": "Examinations",
+			"seizureLists": "Seizure Lists",
+			"openedPost": "Opened Post",
+			"lawsAndInstruments": "Laws & Instruments",
+			"printedMatter": "Printed Matter",
+			"theEstablishment": "The Establishment",
+			"personalFiles": "Personal Files",
+			"registryCards": "Registry Cards",
+			"nomenclatorialRegister": "Nomenclatorial Register",
+			"writingMachines": "Writing Machines",
+			"crossIndexSheets": "Cross-Index Sheets"
 		},
 		"PaperPane": {
 			"markTheRest": "Mark Remaining Terms",

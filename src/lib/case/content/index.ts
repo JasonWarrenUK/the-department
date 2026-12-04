@@ -11,6 +11,7 @@ export * from './names';
 export * from './report';
 export * from './hints';
 export * from './ui-text';
+export * from './cabinet';
 
 export const DOCUMENTS: CaseDocument[] = [...BOX_DOCUMENTS, ...INDEX_DOCUMENTS, ...NAMES_DOCUMENTS, ...RECORD_DOCUMENTS, ...PERSONAL_DOCUMENTS, ...CROSS_DOCUMENTS];
 

@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { fill } from '$lib/game/markup';
 	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, HEAD_LABELS } from '$lib/case/content';
+	import { DOCUMENT_BY_ID, HEAD_LABELS, shelfLabel } from '$lib/case/content';
 	import { game } from '$lib/game/game.svelte';
-	import { byTitle, marksOf, tracker } from '$lib/game/logic';
+	import { cabinet, marksOf, tracker } from '$lib/game/logic';
+
+	const labels = UI_TEXT.labels.PaperList;
 
 	let filter = $state('');
 	const wanted = $derived(filter.trim().toLowerCase());
@@ -14,14 +16,10 @@
 	};
 	const filed = $derived(game.save.pulled.filter((id) => game.save.read.includes(id)));
 	const visible = $derived(filed.filter(matches));
-	const shelves = $derived.by(() => {
-		const grouped = new Map<string, string[]>();
-		for (const id of visible) {
-			const shelf = DOCUMENT_BY_ID[id].shelf;
-			grouped.set(shelf, [...(grouped.get(shelf) ?? []), id]);
-		}
-		return [...grouped.entries()].map(([shelf, ids]): [string, string[]] => [shelf, ids.sort((a, b) => byTitle(DOCUMENT_BY_ID[a].title, DOCUMENT_BY_ID[b].title))]);
-	});
+	const laid = $derived(cabinet(game.save, visible));
+	/** While a search is under way every group that holds a match is open, so that no match is hidden. */
+	const opened = (byDefault: boolean): boolean => !!wanted || byDefault;
+	const count = (ids: string[][]): number => ids.reduce((sum, list) => sum + list.length, 0);
 	const unmarked = (id: string): number => {
 		const marks = marksOf(game.save, id);
 		return marks.total - marks.marked;
@@ -49,27 +47,55 @@
 		<p class="muted small">{fill(UI_TEXT.templates.listContain, { n: visible.length, total: filed.length, word: filter.trim() })}</p>
 	{/if}
 
-	{#each shelves as [shelf, ids] (shelf)}
-		<details open>
-			<summary>{shelf} <span class="muted">({ids.length})</span></summary>
-			<ul>
-				{#each ids as id (id)}
-					{@render item(id)}
-				{/each}
-			</ul>
+	{#if laid.lampFile.length > 0}
+		<details class="part" open={opened(true)}>
+			<summary>{labels.lampFile} <span class="muted">({count(laid.lampFile.map((finding) => finding.ids))})</span></summary>
+			{#each laid.lampFile as finding (finding.section)}
+				<details class="drawer" open={opened(finding.current)}>
+					<summary>{HEAD_LABELS[finding.section]} <span class="muted">({finding.ids.length})</span></summary>
+					<ul>
+						{#each finding.ids as id (id)}
+							{@render item(id)}
+						{/each}
+					</ul>
+				</details>
+			{/each}
 		</details>
-	{/each}
+	{/if}
 
-	<details class="tracker" open>
-		<summary>{UI_TEXT.labels.PaperList.whatYouAreMissing}</summary>
+	{#if laid.referenceMaterials.length > 0}
+		<details class="part" open={opened(true)}>
+			<summary>{labels.referenceMaterials}</summary>
+			{#each laid.referenceMaterials as group (group.group)}
+				<details class="group" open={opened(true)}>
+					<summary>{labels[group.group]} <span class="muted">({count(group.drawers.map((drawer) => drawer.ids))})</span></summary>
+					{#each group.drawers as drawer (drawer.shelf)}
+						<details class="drawer" open={opened(false)}>
+							<summary>{shelfLabel(drawer.shelf)} <span class="muted">({drawer.ids.length})</span></summary>
+							<ul>
+								{#each drawer.ids as id (id)}
+									{@render item(id)}
+								{/each}
+							</ul>
+						</details>
+					{/each}
+				</details>
+			{/each}
+		</details>
+	{/if}
+
+	<details class="part tracker" open>
+		<summary>{labels.whatYouAreMissing}</summary>
 		{#each rows as row (row.head)}
-			<p>
-				<strong>{HEAD_LABELS[row.head]}</strong><br />
-				{fill(UI_TEXT.templates.trackerHave, { n: row.onDesk, total: row.total })}{#if row.unread > 0}{fill(UI_TEXT.templates.trackerUnread, { n: row.unread })}{/if}.
-				{#if row.inIndex > 0}<br />{fill(UI_TEXT.templates.trackerIndex, { n: row.inIndex })}{/if}
-				{#if row.inRecords > 0}<br />{fill(UI_TEXT.templates.trackerRecords, { n: row.inRecords })}{/if}
-				{#if row.toCome > 0}<br />{fill(UI_TEXT.templates.trackerToCome, { n: row.toCome })}{/if}
-			</p>
+			<details class="drawer" open={!game.save.countersigned.includes(row.head)}>
+				<summary>{HEAD_LABELS[row.head]}</summary>
+				<p>
+					{fill(UI_TEXT.templates.trackerHave, { n: row.onDesk, total: row.total })}{#if row.unread > 0}{fill(UI_TEXT.templates.trackerUnread, { n: row.unread })}{/if}.
+					{#if row.inIndex > 0}<br />{fill(UI_TEXT.templates.trackerIndex, { n: row.inIndex })}{/if}
+					{#if row.inRecords > 0}<br />{fill(UI_TEXT.templates.trackerRecords, { n: row.inRecords })}{/if}
+					{#if row.toCome > 0}<br />{fill(UI_TEXT.templates.trackerToCome, { n: row.toCome })}{/if}
+				</p>
+			</details>
 		{/each}
 	</details>
 </nav>
@@ -102,12 +128,37 @@
 
 	summary {
 		font-family: var(--font-display);
+		cursor: pointer;
+	}
+
+	/* The three parts of the cabinet, each under a rule. */
+	.part {
+		border-top: 1px solid var(--line);
+		margin-top: calc(var(--space) * 1.5);
+	}
+
+	.part > summary {
 		font-size: 0.85rem;
 		color: var(--ink-muted);
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		margin: calc(var(--space) * 1.5) 0 calc(var(--space) * 0.5);
-		cursor: pointer;
+	}
+
+	.group > summary {
+		font-size: 0.8rem;
+		color: var(--ink-muted);
+		letter-spacing: 0.04em;
+		margin: var(--space) 0 calc(var(--space) * 0.25);
+	}
+
+	.group > .drawer {
+		padding-left: var(--space);
+	}
+
+	.drawer > summary {
+		font-size: 0.82rem;
+		margin: calc(var(--space) * 0.5) 0 calc(var(--space) * 0.25);
 	}
 
 
@@ -149,12 +200,11 @@
 	}
 
 	.tracker {
-		border-top: 1px solid var(--line);
-		margin-top: calc(var(--space) * 2);
 		font-size: 0.8rem;
 	}
 
 	.tracker p {
 		margin: 0 0 var(--space);
+		padding-left: var(--space);
 	}
 </style>

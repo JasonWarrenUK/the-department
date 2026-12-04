@@ -679,4 +679,32 @@ describe('listing documents', () => {
 		const titles = ['Stove coal: enquiry', 'Machine No. 11', 'establishment book: Pell', 'Machine No. 9', 'Establishment book: Hask'];
 		expect(titles.sort(logic.byTitle)).toEqual(['Establishment book: Hask', 'establishment book: Pell', 'Machine No. 9', 'Machine No. 11', 'Stove coal: enquiry']);
 	});
+
+	it('gives every shelf a place in the Filing Cabinet', () => {
+		const save = fixtures.startedSave();
+		save.countersigned.push(...SECTIONS.map((section) => section.id));
+		save.ledgerSigned = true;
+		const laid = logic.cabinet(save, DOCUMENTS.map((document) => document.id));
+		const placed = [...laid.lampFile.flatMap((finding) => finding.ids), ...laid.referenceMaterials.flatMap((group) => group.drawers.flatMap((drawer) => drawer.ids))];
+		expect(placed.sort()).toEqual(DOCUMENTS.map((document) => document.id).sort());
+	});
+
+	it('keeps each box under the Finding it was sent down for, the current one first and open', () => {
+		const save = fixtures.startedSave();
+		save.countersigned.push('s1');
+		const boxed = (box: number): string[] => DOCUMENTS.filter((document) => document.source.type === 'box' && document.source.box === box).map((document) => document.id);
+		const laid = logic.cabinet(save, [...boxed(0), ...boxed(1)]);
+		expect(laid.lampFile.map((finding) => [finding.section, finding.current])).toEqual([
+			['s2', true],
+			['s1', false]
+		]);
+		expect(laid.lampFile[0].ids.sort()).toEqual(boxed(1).sort());
+	});
+
+	it('names no Finding that has not been issued', () => {
+		const save = fixtures.startedSave();
+		const late = DOCUMENTS.filter((document) => document.source.type === 'box' && document.source.box !== 0).map((document) => document.id);
+		const laid = logic.cabinet(save, late);
+		expect(laid.lampFile.map((finding) => finding.section)).toEqual(['s1']);
+	});
 });

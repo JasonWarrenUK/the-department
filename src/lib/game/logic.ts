@@ -10,6 +10,7 @@ import {
 	LEDGER_SECTION,
 	LIKENESS_BY_ID,
 	PERSON_BY_ID,
+	REFERENCE_MATERIALS,
 	RELATIONS,
 	RETURNS,
 	SECTIONS,
@@ -600,6 +601,9 @@ export function ledgerParts(): string[][] {
 	return gather(LEDGER_ROWS.map((row) => row.id), (row) => openCells(row).length);
 }
 
+/** Where the browser keeps the save in play. */
+export const SAVE_KEY = 'the-department.save.v2';
+
 /** Heads the Registrar has issued: the first, and each one after a countersigned head. */
 export function issuedSections(save: Save): string[] {
 	const issued: string[] = [];
@@ -1109,6 +1113,69 @@ export function tracker(save: Save): TrackerRow[] {
 			toCome: missing.length - inIndex - inRecords
 		};
 	});
+}
+
+/** The Finding a box of papers was sent down for: box 0 for the first, any other for the Finding after the one that released it. */
+export function findingOfBox(box: number): string | undefined {
+	if (box === 0) return SECTIONS[0].id;
+	const releasedBy = SECTIONS.findIndex((section) => section.releasesBox === box);
+	return releasedBy < 0 ? undefined : SECTIONS[releasedBy + 1]?.id;
+}
+
+export interface CabinetFinding {
+	section: string;
+	/** The Finding the clerk is working on now; the rest are done with. */
+	current: boolean;
+	ids: string[];
+}
+
+export interface CabinetDrawer {
+	shelf: string;
+	ids: string[];
+}
+
+export interface CabinetGroup {
+	group: (typeof REFERENCE_MATERIALS)[number]['label'];
+	drawers: CabinetDrawer[];
+}
+
+export interface Cabinet {
+	/** The Lamp File: the current Finding first, then the earlier ones from the latest back. */
+	lampFile: CabinetFinding[];
+	referenceMaterials: CabinetGroup[];
+}
+
+/**
+ * The given documents laid out as the Filing Cabinet shows them, each list A to Z.
+ * Empty drawers and groups are left out, and only issued Findings are named.
+ */
+export function cabinet(save: Save, ids: string[]): Cabinet {
+	const issued = issuedSections(save);
+	const latest = issued.length - 1;
+	const sorted = (list: string[]): string[] => [...list].sort((a, b) => byTitle(DOCUMENT_BY_ID[a].title, DOCUMENT_BY_ID[b].title));
+	const boxed = new Map<string, string[]>();
+	const shelved = new Map<string, string[]>();
+	for (const id of ids) {
+		const source = DOCUMENT_BY_ID[id].source;
+		if (source.type === 'box') {
+			// A box for a Finding not yet issued is kept with the latest one, so that no unissued title is shown.
+			const index = issued.indexOf(findingOfBox(source.box) ?? '');
+			const section = issued[index < 0 ? latest : index];
+			boxed.set(section, [...(boxed.get(section) ?? []), id]);
+		} else {
+			const shelf = DOCUMENT_BY_ID[id].shelf;
+			shelved.set(shelf, [...(shelved.get(shelf) ?? []), id]);
+		}
+	}
+	const lampFile = [...issued]
+		.reverse()
+		.filter((section) => boxed.has(section))
+		.map((section) => ({ section, current: section === issued[latest] && !save.countersigned.includes(section), ids: sorted(boxed.get(section) ?? []) }));
+	const referenceMaterials = REFERENCE_MATERIALS.map((group) => ({
+		group: group.label,
+		drawers: group.drawers.filter((drawer) => shelved.has(drawer.shelf)).map((drawer) => ({ shelf: drawer.shelf, ids: sorted(shelved.get(drawer.shelf) ?? []) }))
+	})).filter((group) => group.drawers.length > 0);
+	return { lampFile, referenceMaterials };
 }
 
 /**
