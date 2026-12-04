@@ -21,6 +21,7 @@
 	import Title from '$lib/components/Title.svelte';
 	import Tray from '$lib/components/Tray.svelte';
 	import { game, type Layout, type Work } from '$lib/game/game.svelte';
+	import { SAVE_KEY } from '$lib/game/logic';
 	import { coachKey } from '$lib/game/logic';
 	import Rich from '$lib/components/Rich.svelte';
 
@@ -32,6 +33,12 @@
 		// Each paper opened and each surface shown is a step the Back button can undo.
 		game.onNavigate = (state) => pushState('', state);
 		ready = true;
+		// When another tab (the dev tools) puts a different save in place, take it up here, so that this tab does not write its own over it.
+		const swapped = (event: StorageEvent): void => {
+			if (event.key === SAVE_KEY) game.restore();
+		};
+		window.addEventListener('storage', swapped);
+		return () => window.removeEventListener('storage', swapped);
 	});
 
 	$effect(() => {

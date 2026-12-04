@@ -5,7 +5,7 @@ import * as logic from './logic';
 import type { BlankValue, IndexResult, Save, Verdict } from './logic';
 import { fill, playerTokens, slipLabel, type Gender, type PlayerTokens } from './markup';
 
-const STORAGE_KEY = 'the-department.save.v2';
+const STORAGE_KEY = logic.SAVE_KEY;
 
 export type Work = 'intray' | 'finding' | 'schedule' | 'board' | 'registry' | 'compare' | 'notebook' | 'help';
 export type Layout = 'paper' | 'both' | 'work';
