@@ -1,4 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { answer } from './src/lib/dev/saves-desk.ts';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -96,7 +98,40 @@ function reviewDesk(): Plugin {
 	};
 }
 
+/** Where the dev tools keep saves: `saves/` in the repository (not committed), or wherever `SAVES_DIR` says. */
+const SAVES = resolve(process.env.SAVES_DIR || 'saves');
+
+/** While the dev server runs, the /dev page keeps saves as files on disk through it, in any browser. */
+function savesDesk(): Plugin {
+	return {
+		name: 'saves-desk',
+		apply: 'serve',
+		configureServer(server) {
+			server.middlewares.use('/__saves', (request, response) => {
+				let body = '';
+				request.on('data', (chunk) => (body += chunk));
+				request.on('end', () => {
+					try {
+						const reply = answer(SAVES, { method: request.method ?? 'GET', query: request.url?.split('?')[1] ?? '', contentType: request.headers['content-type'], body });
+						response.statusCode = reply.status;
+						response.setHeader('Content-Type', reply.type);
+						response.end(reply.body);
+					} catch (error) {
+						response.statusCode = 500;
+						response.setHeader('Content-Type', 'application/json');
+						response.end(JSON.stringify({ error: (error as Error).message }));
+					}
+				});
+			});
+		}
+	};
+}
+
 export default defineConfig({
+	server: {
+		// A save written to disk is not part of the game, and must not reload it.
+		watch: { ignored: [`${SAVES}/**`] }
+	},
 	plugins: [
 		sveltekit({
 			preprocess: vitePreprocess(),
@@ -111,7 +146,8 @@ export default defineConfig({
 				strict: true
 			})
 		}),
-		reviewDesk()
+		reviewDesk(),
+		savesDesk()
 	],
 	test: {
 		include: ['src/**/*.test.ts']

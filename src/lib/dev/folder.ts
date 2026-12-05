@@ -2,9 +2,11 @@ import { SAVE_KEY } from '#lib/game/logic.ts';
 import type { Folder, Slot } from './saves';
 
 /**
- * The browser side of the saves folder: a folder on disk chosen through the
- * browser (Chrome and Edge only), remembered between visits in IndexedDB. The
- * browser asks again for leave to use it after a reload, and only on a click.
+ * The browser side of the saves folder. Under the dev server it is a folder on
+ * disk that the server reads and writes (`serverFolder`). Without one, as in
+ * the built game, it is a folder chosen through the browser (Chrome and Edge
+ * only), remembered between visits in IndexedDB; the browser asks again for
+ * leave to use it after a reload, and only on a click.
  */
 
 const LOADED_KEY = 'the-department.save.loaded';
@@ -87,6 +89,33 @@ export function folderOf(handle: FileSystemDirectoryHandle): Folder {
 			await writable.close();
 		}
 	};
+}
+
+/** The folder on disk that the dev server keeps saves in, if this page came from the dev server. Works in any browser. */
+export async function serverFolder(): Promise<{ folder: Folder; path: string } | undefined> {
+	const list = async (): Promise<{ folder: string; names: string[] }> => {
+		const response = await fetch('/__saves');
+		if (!response.ok || !response.headers.get('content-type')?.startsWith('application/json')) throw new Error('No saves desk');
+		return (await response.json()) as { folder: string; names: string[] };
+	};
+	try {
+		const { folder: path } = await list();
+		const folder: Folder = {
+			names: async () => (await list()).names,
+			async read(name) {
+				const response = await fetch(`/__saves?${new URLSearchParams({ name })}`);
+				if (!response.ok) throw new Error(`${name} could not be read`);
+				return response.text();
+			},
+			async write(name, text) {
+				const response = await fetch('/__saves', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, text }) });
+				if (!response.ok) throw new Error(`${name} could not be written`);
+			}
+		};
+		return { folder, path };
+	} catch {
+		return undefined;
+	}
 }
 
 /** The save in play, as the game keeps it in this browser. Read and written at the moment of use. */
