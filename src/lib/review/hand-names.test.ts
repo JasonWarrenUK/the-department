@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/hand-names';
-import * as logic from '$lib/game/logic';
+import * as logic from '#lib/game/logic.ts';
 import { handName, marksOfHand } from './hand-names';
 
 const save = (): logic.Save => logic.newSave();

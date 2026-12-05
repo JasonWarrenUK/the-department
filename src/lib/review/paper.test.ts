@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { REGISTER } from '../../../docs/SPOILERS-authors';
-import { DOCUMENT_BY_ID, DOCUMENTS } from '$lib/case/content';
-import { newSave, type Save } from '$lib/game/logic';
+import { DOCUMENT_BY_ID, DOCUMENTS } from '#lib/case/content/index.ts';
+import { newSave, type Save } from '#lib/game/logic.ts';
 import { describePaper, NO_WATERMARK, paperFrom, paperNow, papersKnown, STOCK_LABELS, WEAR_LABELS } from './paper';
 
 const reading = (...ids: string[]): Save => ({ ...newSave(), read: ids });

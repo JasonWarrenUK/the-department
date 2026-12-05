@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
-	import { replaceState } from '$app/navigation';
-	import { DOCUMENT_BY_ID, RECORD_CLASSES, SECTIONS } from '$lib/case/content';
-	import { formatDate } from '$lib/case/calendar';
-	import { devToolsOpen } from '$lib/dev/flag';
-	import { canChooseFolder, chooseFolder, folderOf, reconnect, rememberedFolder, browserSlot } from '$lib/dev/folder';
-	import { bring, chainOf, describe, needsOf, reach, rollBack, type Brought, type Milestone, type Origin, type Reach } from '$lib/dev/reach';
-	import { connect, keep, listSaves, load, parseSave, readManifest, setDefault, summarise, unload, writeBack, type Folder, type KeptSave, type Outcome } from '$lib/dev/saves';
-	import { SAVE_KEY, newSave, type Save } from '$lib/game/logic';
-	import { playerTokens, slipLabel } from '$lib/game/markup';
+	import { resolve } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { DOCUMENT_BY_ID, RECORD_CLASSES, SECTIONS } from '#lib/case/content/index.ts';
+	import { formatDate } from '#lib/case/calendar.ts';
+	import { devToolsOpen } from '#lib/dev/flag.ts';
+	import { canChooseFolder, chooseFolder, folderOf, reconnect, rememberedFolder, serverFolder, browserSlot } from '#lib/dev/folder.ts';
+	import { bring, chainOf, describe, needsOf, reach, rollBack, type Brought, type Milestone, type Origin, type Reach } from '#lib/dev/reach.ts';
+	import { connect, keep, listSaves, load, needsKeeping, parseSave, readManifest, setDefault, summarise, unload, writeBack, type Folder, type KeptSave, type Outcome } from '#lib/dev/saves.ts';
+	import { SAVE_KEY, newSave, type Save } from '#lib/game/logic.ts';
+	import { playerTokens, slipLabel } from '#lib/game/markup.ts';
 
 	// Not part of the game: this page's wording is not in UI_TEXT and is not listed in the writing review.
 	/** The save as it stood before the last change made here, so that the change can be undone. */
@@ -35,7 +35,10 @@
 	let fallback = $state<string>();
 	let inPlay = $state<string | null>(null);
 	let keepAs = $state('');
-	const folder = $derived<Folder | undefined>(handle && granted ? folderOf(handle) : undefined);
+	/** The folder the dev server keeps saves in, when this page came from it. Preferred to a chosen folder, and needs no leave. */
+	let onDisk = $state<{ folder: Folder; path: string }>();
+	let probed = $state(false);
+	const folder = $derived<Folder | undefined>(onDisk?.folder ?? (handle && granted ? folderOf(handle) : undefined));
 
 	// Filters for the long lists.
 	let documentFilter = $state('');
@@ -94,12 +97,21 @@
 		window.addEventListener('hashchange', fromHash);
 		window.addEventListener('storage', played);
 		loaded = true;
-		void rememberedFolder().then(async (remembered) => {
+		void (async () => {
+			onDisk = await serverFolder();
+			probed = true;
+			if (onDisk) {
+				const found = onDisk.folder;
+				if (await needsKeeping(found, browserSlot)) await run(() => connect(found, browserSlot));
+				else await refresh();
+				return;
+			}
+			const remembered = canChooseFolder() ? await rememberedFolder() : undefined;
 			if (!remembered) return;
 			handle = remembered.handle;
 			granted = remembered.granted;
 			await refresh();
-		});
+		})();
 		return () => {
 			window.removeEventListener('hashchange', fromHash);
 			window.removeEventListener('storage', played);
@@ -125,7 +137,7 @@
 
 	function show(next: Pane): void {
 		pane = next;
-		replaceState(`#${next}`, {});
+		goto(`#${next}`, { shallow: true, replace: true, state: {} });
 	}
 
 	/** Takes up the save in play as the browser holds it now. */
@@ -259,7 +271,7 @@
 				No save in play.
 			{/if}
 		</p>
-		<a href="{base}/" data-sveltekit-reload>Back to the game</a>
+		<a href={resolve('/')} data-sveltekit-reload>Back to the game</a>
 	</header>
 
 	{#if !devToolsOpen()}
@@ -319,8 +331,15 @@
 			<main>
 				{#if pane === 'saves'}
 					<h2>Saves</h2>
-					{#if !canChooseFolder()}
-						<p class="warn">Choosing a folder for saves needs Chrome or Edge.</p>
+					{#if !probed}
+						<p class="muted">Looking for the saves folder…</p>
+					{:else if onDisk}
+						<div class="row">
+							<span>Folder: <strong>{onDisk.path}</strong></span>
+							<span class="muted">Kept by the dev server. Set <code>SAVES_DIR</code> before starting it to use another folder.</span>
+						</div>
+					{:else if !canChooseFolder()}
+						<p class="warn">Saves are kept by the dev server, and this page did not come from it. Run <code>bun run dev</code> and open /dev there.</p>
 					{:else if !handle}
 						<p>Choose a folder to keep saves in. The save in play is kept there at once, and becomes the default.</p>
 						<button onclick={pickFolder}>Choose a Folder for Saves</button>
@@ -330,12 +349,13 @@
 							<button onclick={regain}>Reconnect to {handle.name}</button>
 							<button onclick={pickFolder}>Choose Another Folder</button>
 						</div>
-					{:else if folder}
+					{:else}
 						<div class="row">
 							<span>Folder: <strong>{handle.name}</strong></span>
 							<button onclick={pickFolder}>Choose Another Folder</button>
 						</div>
-
+					{/if}
+					{#if folder}
 						<section class="card">
 							<h3>The Save in Play</h3>
 							{#if playing}
@@ -380,7 +400,7 @@
 						<details class="about">
 							<summary>How saves work</summary>
 							<p>The game plays whichever save is in play in this browser. Loading a save writes the one in play back to its file first, then puts the chosen one in play. Unloading writes it back and puts the default in play, or leaves none if the default itself was unloaded.</p>
-							<p>The game cannot open the folder on its own: the browser asks for leave on a click here. While this page is open in another tab, each save the game makes is written to the file in play two seconds later. With this page closed, the file is brought up to date only by Write Back Now, loading another save or unloading. A game tab left open takes up a save loaded here without being reloaded.</p>
+							<p>Under the dev server the folder is on disk at the path above, and any browser can use it. Without the dev server, Chrome and Edge can use a folder chosen here instead, and ask for leave on a click. While this page is open in another tab, each save the game makes is written to the file in play two seconds later. With this page closed, the file is brought up to date only by Write Back Now, loading another save or unloading. A game tab left open takes up a save loaded here without being reloaded.</p>
 						</details>
 					{/if}
 				{:else if !found || !whole}

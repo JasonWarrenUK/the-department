@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { REGISTER } from '../../../docs/SPOILERS-authors';
 import * as fixtures from '../../../tests/fixtures/hand-names';
-import { DOCUMENT_BY_ID, DOCUMENTS } from '$lib/case/content';
-import { newSave } from '$lib/game/logic';
+import { DOCUMENT_BY_ID, DOCUMENTS } from '#lib/case/content/index.ts';
+import { newSave } from '#lib/game/logic.ts';
 import { describeWriting, handsOfDocument, makerOf, numberOf } from './hands';
 import { changesIn, describeRow, formsIn, NO_ONE, peopleFor, rowsFor, SOMEONE_NEW, waysIn, withBlank, type Known } from './rows';
 

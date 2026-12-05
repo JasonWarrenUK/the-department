@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DOCUMENTS, DOCUMENT_BY_ID, SECTIONS } from '$lib/case/content';
-import * as logic from '$lib/game/logic';
+import { DOCUMENTS, DOCUMENT_BY_ID, SECTIONS } from '#lib/case/content/index.ts';
+import * as logic from '#lib/game/logic.ts';
 import { bring, chainOf, needsOf, parentsOf, reach, rollBack, type Milestone } from './reach';
 
 const MILESTONES: Milestone[] = SECTIONS.flatMap((_, finding) => [

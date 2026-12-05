@@ -1,10 +1,10 @@
 <script lang="ts">
-		import { formatDate } from '$lib/case/calendar';
-	import { DOCUMENT_BY_ID, ENDING, SECTION_BY_ID, UI_TEXT } from '$lib/case/content';
-	import { sentencesOf } from '$lib/game/logic';
-	import { fill } from '$lib/game/markup';
+		import { formatDate } from '#lib/case/calendar.ts';
+	import { DOCUMENT_BY_ID, ENDING, SECTION_BY_ID, UI_TEXT } from '#lib/case/content/index.ts';
+	import { sentencesOf } from '#lib/game/logic.ts';
+	import { fill } from '#lib/game/markup.ts';
 	import Rich from './Rich.svelte';
-	import { game } from '$lib/game/game.svelte';
+	import { game } from '#lib/game/game.svelte.ts';
 	import Concordance from './Concordance.svelte';
 
 	let dialog = $state<HTMLDialogElement>();

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { UI_TEXT } from '$lib/case/content';
-	import { MONTHS } from '$lib/case/calendar';
-	import type { RepublicanDate } from '$lib/case/types';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { MONTHS } from '#lib/case/calendar.ts';
+	import type { RepublicanDate } from '#lib/case/types.ts';
 
 	interface Props {
 		value: RepublicanDate | undefined;

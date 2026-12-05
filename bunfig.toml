@@ -1,0 +1,5 @@
+# Run every `bun run` script on Bun, including tools whose shebang names Node
+# (Vite, svelte-kit, svelte-check, Vitest), so neither this machine nor CI
+# needs Node. Equivalent to `bun --bun run`. https://bun.com/docs/runtime/bunfig
+[run]
+bun = true

@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
-	import { byTitle, newSave, type Save } from '$lib/game/logic';
-	import { reviewItems, type ReviewGroup, type ReviewItem } from '$lib/review/items';
-	import { DOCUMENT_BY_ID } from '$lib/case/content';
-	import { playerTokens } from '$lib/game/markup';
-	import { handName } from '$lib/review/hand-names';
-	import { knownOf, newDetails, UNKNOWN_SOURCE, type Known, type NewDetail } from '$lib/review/known';
-	import { creditsFor, handLabel, type Hand, type Register } from '$lib/review/hands';
-	import { FORM_LABELS } from '$lib/review/making';
-	import { describePaper, paperFrom, paperNow, papersKnown, type PaperChoice } from '$lib/review/paper';
-	import { changesIn, formsIn, NO_ONE, peopleFor, rowsFor, SOMEONE_NEW, waysIn, withBlank, type Known as RowContext, type Row } from '$lib/review/rows';
-	import type { CaseDocument } from '$lib/case/types';
-	import { SYNTAX_MARKS } from '$lib/review/syntax';
+	import { resolve } from '$app/paths';
+	import { byTitle, newSave, type Save } from '#lib/game/logic.ts';
+	import { reviewItems, type ReviewGroup, type ReviewItem } from '#lib/review/items.ts';
+	import { DOCUMENT_BY_ID } from '#lib/case/content/index.ts';
+	import { playerTokens } from '#lib/game/markup.ts';
+	import { handName } from '#lib/review/hand-names.ts';
+	import { knownOf, newDetails, UNKNOWN_SOURCE, type Known, type NewDetail } from '#lib/review/known.ts';
+	import { creditsFor, handLabel, type Hand, type Register } from '#lib/review/hands.ts';
+	import { FORM_LABELS } from '#lib/review/making.ts';
+	import { describePaper, paperFrom, paperNow, papersKnown, type PaperChoice } from '#lib/review/paper.ts';
+	import { changesIn, formsIn, NO_ONE, peopleFor, rowsFor, SOMEONE_NEW, waysIn, withBlank, type Known as RowContext, type Row } from '#lib/review/rows.ts';
+	import type { CaseDocument } from '#lib/case/types.ts';
+	import { SYNTAX_MARKS } from '#lib/review/syntax.ts';
 
 	interface Correction {
 		/** `rebuilt`: a correction that has since been applied to the game. It needs nothing more from the reviewer. */
@@ -126,13 +126,13 @@
 			// Start empty if the browser's storage cannot be read.
 		}
 		try {
-			register = (await (await fetch(`${base}/__authors`)).json()) as Register;
+			register = (await (await fetch('/__authors')).json()) as Register;
 			if (!register.authors) register = undefined;
 		} catch {
 			// The built game has no register to read; the page simply leaves the authors out.
 		}
 		try {
-			const onFile = (await (await fetch(`${base}/__review`)).json()) as Record<string, Correction>;
+			const onFile = (await (await fetch('/__review')).json()) as Record<string, Correction>;
 			// The file and the browser's copy can each be ahead of the other: for each piece, the later one stands.
 			const merged = { ...corrections };
 			for (const [id, entry] of Object.entries(onFile)) {
@@ -202,7 +202,7 @@
 			saved = 'unsaved';
 		}
 		try {
-			const response = await fetch(`${base}/__review`, { method: 'POST', body });
+			const response = await fetch('/__review', { method: 'POST', body });
 			if (response.ok) saved = 'file';
 		} catch {
 			// The built game has no file to write to. The browser copy and the Copy button remain.
@@ -270,8 +270,8 @@
 				{#if saved === 'file'}Saved to docs/review/corrections.json{:else if saved === 'browser'}Saved in this browser only{:else}Not saved{/if}
 			</span>
 			<button onclick={copyAll}>{copied ? 'Copied' : 'Copy all corrections'}</button>
-			<a href="{base}/review/canon">Canon verifier</a>
-			<a href="{base}/">Back to the game</a>
+			<a href={resolve('/review/canon')}>Canon verifier</a>
+			<a href={resolve('/')}>Back to the game</a>
 		</div>
 	</header>
 
@@ -447,7 +447,7 @@
 					</dl>
 				</section>
 			{/if}
-			<!-- Kept in one table (`$lib/review/syntax`) that a test holds to the parser, so that it cannot fall behind the marks the game understands. -->
+			<!-- Kept in one table (`#lib/review/syntax.ts`) that a test holds to the parser, so that it cannot fall behind the marks the game understands. -->
 			<section class="syntax" aria-label="Marks">
 				<h3>Marks</h3>
 				{#each [{ group: 'line', title: 'At the start of a line' }, { group: 'within', title: 'Within a line' }] as part (part.group)}

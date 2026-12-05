@@ -14,7 +14,7 @@ import {
 	producerOf,
 	type Annotating,
 	type Author
-} from '$lib/review/hands';
+} from '#lib/review/hands.ts';
 import { ANNOTATORS } from './annotators';
 import { DOCUMENTS, PERSON_NAMES, SLIP_BY_ID } from './index';
 

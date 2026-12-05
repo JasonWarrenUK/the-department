@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, KIND_LABELS, SLIP_BY_ID } from '$lib/case/content';
-	import type { SlipKind } from '$lib/case/types';
-	import { game } from '$lib/game/game.svelte';
-	import { LINKABLE_KINDS, identify, inkedIdentities, knownLevel, papersMentioning, pencilledGiven, slipHead } from '$lib/game/logic';
-	import { slipLabel } from '$lib/game/markup';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, KIND_LABELS, SLIP_BY_ID } from '#lib/case/content/index.ts';
+	import type { SlipKind } from '#lib/case/types.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { LINKABLE_KINDS, identify, inkedIdentities, knownLevel, papersMentioning, pencilledGiven, slipHead } from '#lib/game/logic.ts';
+	import { slipLabel } from '#lib/game/markup.ts';
 
 	const kinds = Object.keys(KIND_LABELS) as SlipKind[];
 	let open = $state<string>();

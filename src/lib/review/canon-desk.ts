@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SLIPS } from '$lib/case/content';
+import { SLIPS } from '#lib/case/content/index.ts';
 import { NAME_PATTERN, canRename } from './canon';
 import { renameCorrections, renameSource, renameText, type Rename } from './rename';
 
@@ -40,7 +40,7 @@ export function allowed(rename: Rename): boolean {
 async function passes(root: string, changes: Map<string, string>): Promise<boolean> {
 	const copy = mkdtempSync(join(tmpdir(), 'canon-'));
 	try {
-		for (const name of ['src', 'tests', 'docs', '.svelte-kit', '.claude', 'scripts', 'static', 'package.json', 'tsconfig.json', 'svelte.config.js', 'vite.config.ts', 'CLAUDE.md']) {
+		for (const name of ['src', 'tests', 'docs', '.svelte-kit', '.claude', 'scripts', 'static', 'package.json', 'tsconfig.json', 'vite.config.ts', 'CLAUDE.md']) {
 			if (existsSync(join(root, name))) cpSync(join(root, name), join(copy, name), { recursive: true });
 		}
 		symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'));

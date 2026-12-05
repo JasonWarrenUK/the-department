@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, KIND_LABELS } from '$lib/case/content';
-	import type { SlipKind } from '$lib/case/types';
-	import { LINKABLE_KINDS, inkedIdentities } from '$lib/game/logic';
-	import { game } from '$lib/game/game.svelte';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, KIND_LABELS } from '#lib/case/content/index.ts';
+	import type { SlipKind } from '#lib/case/types.ts';
+	import { LINKABLE_KINDS, inkedIdentities } from '#lib/game/logic.ts';
+	import { game } from '#lib/game/game.svelte.ts';
 	import Explain from './Explain.svelte';
 
 	let draft = $state('');

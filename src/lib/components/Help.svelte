@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { UI_TEXT } from '$lib/case/content';
-	import { HEAD_LABELS, HINTS, HINTS_PER_MANNER, TIBBS_MANNER, hintRegister } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { HEAD_LABELS, HINTS, HINTS_PER_MANNER, TIBBS_MANNER, hintRegister } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
 
 	const asked = $derived(Object.values(game.save.hints).reduce((sum, tier) => sum + tier, 0));
 	const manner = $derived(TIBBS_MANNER[Math.min(TIBBS_MANNER.length - 1, Math.floor(asked / HINTS_PER_MANNER))]);

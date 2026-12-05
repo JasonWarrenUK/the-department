@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { game } from '$lib/game/game.svelte';
+	import { game } from '#lib/game/game.svelte.ts';
 	import Rich from './Rich.svelte';
 
 	interface Props {

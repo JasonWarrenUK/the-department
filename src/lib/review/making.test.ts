@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { REGISTER } from '../../../docs/SPOILERS-authors';
 import * as fixtures from '../../../tests/fixtures/hand-names';
-import { DOCUMENT_BY_ID, DOCUMENTS, FACE_FLAWS } from '$lib/case/content';
-import type { DocumentForm } from '$lib/case/types';
-import { newSave, type Save } from '$lib/game/logic';
+import { DOCUMENT_BY_ID, DOCUMENTS, FACE_FLAWS } from '#lib/case/content/index.ts';
+import type { DocumentForm } from '#lib/case/types.ts';
+import { newSave, type Save } from '#lib/game/logic.ts';
 import { UNKNOWN_HAND } from './hand-names';
 import { authorshipOf, creditsFor, makerOf } from './hands';
 import { choiceOf, describeMaking, formsKnown, makersKnown, makingOf, sameWay, waysKnown } from './making';

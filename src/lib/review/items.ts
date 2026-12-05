@@ -8,8 +8,8 @@ import {
 	SECTIONS,
 	TIBBS_MANNER,
 	UI_TEXT
-} from '$lib/case/content';
-import { issuedSections, type Save } from '$lib/game/logic';
+} from '#lib/case/content/index.ts';
+import { issuedSections, type Save } from '#lib/game/logic.ts';
 
 export type ReviewGroup = 'Papers' | 'The Finding' | 'The Registrar' | 'Hints' | 'Interface';
 

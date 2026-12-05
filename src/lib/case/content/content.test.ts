@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { slipsIn } from '$lib/game/markup';
+import { slipsIn } from '#lib/game/markup.ts';
 import { DOCUMENTS, HINTS, LEDGER_CELLS, LIKENESSES, PERSONS, PERSON_NAMES, RELATIONS, SECTIONS, SLIP_BY_ID, WITHHELD_PERSON } from './index';
 
 const marked = new Set(DOCUMENTS.flatMap((document) => slipsIn(`${document.body}\n${document.particulars}`)));

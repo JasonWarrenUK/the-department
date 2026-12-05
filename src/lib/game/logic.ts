@@ -19,9 +19,9 @@ import {
 	STRING_TYPES,
 	UI_TEXT,
 	WITHHELD_PERSON
-} from '$lib/case/content';
-import { OLD_STRIP_DAYS, REPUBLICAN_DAYS, TRUE_OFFSET, republicanIndex, sameDate, weekdayOf } from '$lib/case/calendar';
-import type { Blank, CaseDocument, RecordClass, RepublicanDate, Section, SlipKind, StringType } from '$lib/case/types';
+} from '#lib/case/content/index.ts';
+import { OLD_STRIP_DAYS, REPUBLICAN_DAYS, TRUE_OFFSET, republicanIndex, sameDate, weekdayOf } from '#lib/case/calendar.ts';
+import type { Blank, CaseDocument, RecordClass, RepublicanDate, Section, SlipKind, StringType } from '#lib/case/types.ts';
 import { marksIn, slipLabel, type Gender, type PlayerTokens } from './markup';
 
 export interface Card {

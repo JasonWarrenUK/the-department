@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, HEAD_LABELS, shelfLabel } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import { cabinet, marksOf, tracker } from '$lib/game/logic';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, HEAD_LABELS, shelfLabel } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { cabinet, marksOf, tracker } from '#lib/game/logic.ts';
 
 	const labels = UI_TEXT.labels.PaperList;
 

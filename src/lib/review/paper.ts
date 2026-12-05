@@ -1,6 +1,6 @@
-import { DOCUMENT_BY_ID } from '$lib/case/content';
-import type { CaseDocument } from '$lib/case/types';
-import type { Save } from '$lib/game/logic';
+import { DOCUMENT_BY_ID } from '#lib/case/content/index.ts';
+import type { CaseDocument } from '#lib/case/types.ts';
+import type { Save } from '#lib/game/logic.ts';
 import { paperSourceOf, type Register } from './hands';
 
 /**

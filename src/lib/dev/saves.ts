@@ -1,5 +1,5 @@
-import { SECTIONS } from '$lib/case/content';
-import type { Save } from '$lib/game/logic';
+import { SECTIONS } from '#lib/case/content/index.ts';
+import type { Save } from '#lib/game/logic.ts';
 
 /**
  * Saves kept as files in a folder the developer chooses, so that several
@@ -119,12 +119,17 @@ export async function keep(folder: Folder, slot: Slot, title: string): Promise<O
 	return { done: true, said: `The save in play is kept as ${name}.` };
 }
 
+/** Whether there is a save in play that is in no file of this folder. */
+export async function needsKeeping(folder: Folder, slot: Slot): Promise<boolean> {
+	return !!parseSave(slot.text) && !(slot.loaded && (await folder.names()).includes(slot.loaded));
+}
+
 /**
  * Called when the folder is first chosen: a save in play that is in no file
  * is kept there at once, so that nothing done here can lose it.
  */
 export async function connect(folder: Folder, slot: Slot): Promise<Outcome> {
-	if (!parseSave(slot.text) || (slot.loaded && (await folder.names()).includes(slot.loaded))) return { done: true, said: 'Folder connected.' };
+	if (!(await needsKeeping(folder, slot))) return { done: true, said: 'Folder connected.' };
 	slot.loaded = null;
 	const base = fileName(`${parseSave(slot.text)!.clerk.given} playthrough`).replace(/\.json$/, '');
 	const names = await folder.names();

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, KIND_LABELS, RECORD_CLASSES } from '$lib/case/content';
-	import { isWithdrawn } from '$lib/game/logic';
-	import { formatDate } from '$lib/case/calendar';
-	import type { RecordClass, RepublicanDate } from '$lib/case/types';
-	import { game } from '$lib/game/game.svelte';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, KIND_LABELS, RECORD_CLASSES } from '#lib/case/content/index.ts';
+	import { isWithdrawn } from '#lib/game/logic.ts';
+	import { formatDate } from '#lib/case/calendar.ts';
+	import type { RecordClass, RepublicanDate } from '#lib/case/types.ts';
+	import { game } from '#lib/game/game.svelte.ts';
 	import DateBlank from './DateBlank.svelte';
 	import Explain from './Explain.svelte';
 	import SlipBlank from './SlipBlank.svelte';

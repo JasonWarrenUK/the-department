@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, SECTIONS, shelfLabel } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import { marksOf } from '$lib/game/logic';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, SECTIONS, shelfLabel } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { marksOf } from '#lib/game/logic.ts';
 	import DocumentSheet from './DocumentSheet.svelte';
 
 	const document = $derived(game.paper ? DOCUMENT_BY_ID[game.paper] : undefined);

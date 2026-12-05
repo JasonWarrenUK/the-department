@@ -1,5 +1,5 @@
 import ts from 'typescript';
-import { normaliseTerm } from '$lib/game/logic';
+import { normaliseTerm } from '#lib/game/logic.ts';
 
 /** A change of name. With `form`, only marks of that slip that read exactly so are changed; otherwise the name is, everywhere. */
 export interface Rename {

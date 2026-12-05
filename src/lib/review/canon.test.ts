@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/canon';
-import { DOCUMENTS, SLIP_BY_ID } from '$lib/case/content';
-import { newSave, slipsOfDocument } from '$lib/game/logic';
+import { DOCUMENTS, SLIP_BY_ID } from '#lib/case/content/index.ts';
+import { newSave, slipsOfDocument } from '#lib/game/logic.ts';
 import { NAME_PATTERN, canRename, canonItems } from './canon';
 import { allowed } from './canon-desk';
 import { renameCorrections, renameSource, renameText } from './rename';

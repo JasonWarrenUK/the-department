@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DOCUMENTS, PERSONS, PERSON_BY_ID, RELATIONS, SECTIONS, WITHHELD_PERSON } from '$lib/case/content';
+import { DOCUMENTS, PERSONS, PERSON_BY_ID, RELATIONS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
 import * as fixtures from '../../../tests/fixtures/logic';
-import { HINTS, SLIPS, hintRegister, nameLevel, personLabel } from '$lib/case/content';
+import { HINTS, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
 import * as logic from './logic';
 import { slipLabel } from './markup';
 

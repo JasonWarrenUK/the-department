@@ -1,8 +1,8 @@
-import { DOCUMENTS, DOCUMENT_BY_ID, LEDGER_CELLS, LEDGER_SECTION, LIKENESS_BY_ID, PERSON_BY_ID, RELATIONS, SECTIONS, SLIP_BY_ID } from '$lib/case/content';
-import { MONTHS, formatDate, toOldCalendar } from '$lib/case/calendar';
-import type { CaseDocument, RecordClass, RepublicanDate } from '$lib/case/types';
-import * as logic from '$lib/game/logic';
-import { fillTokens, marksIn, playerTokens, type Gender } from '$lib/game/markup';
+import { DOCUMENTS, DOCUMENT_BY_ID, LEDGER_CELLS, LEDGER_SECTION, LIKENESS_BY_ID, PERSON_BY_ID, RELATIONS, SECTIONS, SLIP_BY_ID } from '#lib/case/content/index.ts';
+import { MONTHS, formatDate, toOldCalendar } from '#lib/case/calendar.ts';
+import type { CaseDocument, RecordClass, RepublicanDate } from '#lib/case/types.ts';
+import * as logic from '#lib/game/logic.ts';
+import { fillTokens, marksIn, playerTokens, type Gender } from '#lib/game/markup.ts';
 
 /**
  * Development tools: what a clerk could have on the desk at a given point in

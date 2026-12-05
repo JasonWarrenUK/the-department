@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/markup';
-import { DOCUMENTS } from '$lib/case/content';
+import { DOCUMENTS } from '#lib/case/content/index.ts';
 import { annotationsIn, footnoteMark, footNotes, parseBody, slipsIn } from './markup';
 
 describe('footnotes in a paper', () => {

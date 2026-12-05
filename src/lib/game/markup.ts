@@ -1,6 +1,6 @@
-import { personLabel, type NameLevel } from '$lib/case/content/names';
-import { SLIP_BY_ID } from '$lib/case/content/slips';
-import type { DocumentForm } from '$lib/case/types';
+import { personLabel, type NameLevel } from '#lib/case/content/names.ts';
+import { SLIP_BY_ID } from '#lib/case/content/slips.ts';
+import type { DocumentForm } from '#lib/case/types.ts';
 
 export type Gender = 'man' | 'woman' | 'neither';
 

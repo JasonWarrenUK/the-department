@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
-	import { newSave, type Save } from '$lib/game/logic';
-	import { playerTokens } from '$lib/game/markup';
-	import { NAME_PATTERN, canonItems, entryFor, type CanonEntry, type CanonItem } from '$lib/review/canon';
+	import { resolve } from '$app/paths';
+	import { newSave, type Save } from '#lib/game/logic.ts';
+	import { playerTokens } from '#lib/game/markup.ts';
+	import { NAME_PATTERN, canonItems, entryFor, type CanonEntry, type CanonItem } from '#lib/review/canon.ts';
 
 	let save = $state<Save>(newSave());
 	let entries = $state<CanonEntry[]>([]);
@@ -33,7 +33,7 @@
 			// Start empty if the browser's storage cannot be read.
 		}
 		try {
-			const response = await fetch(`${base}/__canon`);
+			const response = await fetch('/__canon');
 			if (!response.ok) return;
 			entries = (await response.json()) as CanonEntry[];
 			ready = true;
@@ -50,7 +50,7 @@
 		message = '';
 	}
 
-	const send = async (body: unknown): Promise<Response> => fetch(`${base}/__canon`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+	const send = async (body: unknown): Promise<Response> => fetch('/__canon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 	/** The record with this name's entry replaced, or taken out. */
 	const withEntry = (item: CanonItem, next?: Omit<CanonEntry, 'group' | 'updated' | 'note'>): CanonEntry[] => [
@@ -103,8 +103,8 @@
 			<p class="muted">Only names in documents you have read. {items.length} met, {items.filter((item) => entryFor(entries, item)).length} dealt with.</p>
 		</div>
 		<div class="tools">
-			<a href="{base}/review">Writing review</a>
-			<a href="{base}/">Back to the game</a>
+			<a href={resolve('/review')}>Writing review</a>
+			<a href={resolve('/')}>Back to the game</a>
 		</div>
 	</header>
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { UI_TEXT } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import type { SlipKind } from '$lib/case/types';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import type { SlipKind } from '#lib/case/types.ts';
 
 	interface Props {
 		kind: SlipKind;
