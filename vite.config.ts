@@ -1,5 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
@@ -95,7 +97,22 @@ function reviewDesk(): Plugin {
 }
 
 export default defineConfig({
-	plugins: [sveltekit(), reviewDesk()],
+	plugins: [
+		sveltekit({
+			preprocess: vitePreprocess(),
+			paths: {
+				base: (process.env.BASE_PATH || '') as '' | `/${string}`
+			},
+			adapter: adapter({
+				pages: 'build',
+				assets: 'build',
+				fallback: '404.html',
+				precompress: false,
+				strict: true
+			})
+		}),
+		reviewDesk()
+	],
 	test: {
 		include: ['src/**/*.test.ts']
 	}

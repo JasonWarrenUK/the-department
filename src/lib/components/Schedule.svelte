@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { UI_TEXT } from '$lib/case/content';
-	import { LEDGER_CELLS, LEDGER_COUNTERSIGN, LEDGER_HOURS, LEDGER_ROWS } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import { ledgerKey } from '$lib/game/logic';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { LEDGER_CELLS, LEDGER_COUNTERSIGN, LEDGER_HOURS, LEDGER_ROWS } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { ledgerKey } from '#lib/game/logic.ts';
 	import Explain from './Explain.svelte';
 	import SlipBlank from './SlipBlank.svelte';
 

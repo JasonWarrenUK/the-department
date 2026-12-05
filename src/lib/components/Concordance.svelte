@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DAYS, MONTHS, OLD_STRIP_DAYS, REPUBLICAN_DAYS, TAPE_FIRST, TAPE_LAST, WEEKDAYS, churchDay, fixedFeast, oldDay, republicanDay } from '$lib/case/calendar';
-	import { game } from '$lib/game/game.svelte';
-	import { ALMANAC_PARTS, KALENDAR_PARTS, LOOP_CELLS, fullReading, inkedAlmanac, kalendarHeld, partOf, ruleReading, sameEntry, type AlmanacEntry, type AlmanacPart, type Strip } from '$lib/game/logic';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DAYS, MONTHS, OLD_STRIP_DAYS, REPUBLICAN_DAYS, TAPE_FIRST, TAPE_LAST, WEEKDAYS, churchDay, fixedFeast, oldDay, republicanDay } from '#lib/case/calendar.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { ALMANAC_PARTS, KALENDAR_PARTS, LOOP_CELLS, fullReading, inkedAlmanac, kalendarHeld, partOf, ruleReading, sameEntry, type AlmanacEntry, type AlmanacPart, type Strip } from '#lib/game/logic.ts';
 
 	const CELL = 86;
 	const republican = Array.from({ length: REPUBLICAN_DAYS }, (_, index) => republicanDay(index));

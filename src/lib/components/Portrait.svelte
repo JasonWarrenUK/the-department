@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Likeness } from '$lib/case/types';
+	import type { Likeness } from '#lib/case/types.ts';
 
 	interface Props {
 		likeness: Likeness;

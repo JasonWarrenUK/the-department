@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENT_BY_ID, FACE_FLAWS, LIKENESS_BY_ID, SLIP_BY_ID } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import { isMarked, isPinned } from '$lib/game/logic';
-	import { ANNOTATORS } from '$lib/case/content/annotators';
-	import { applyFlaws, footnoteMark, footNotes, parseBody, parseSegments, type Line, type Segment } from '$lib/game/markup';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, FACE_FLAWS, LIKENESS_BY_ID, SLIP_BY_ID } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { isMarked, isPinned } from '#lib/game/logic.ts';
+	import { ANNOTATORS } from '#lib/case/content/annotators.ts';
+	import { applyFlaws, footnoteMark, footNotes, parseBody, parseSegments, type Line, type Segment } from '#lib/game/markup.ts';
 	import Portrait from './Portrait.svelte';
 
 	interface Props {

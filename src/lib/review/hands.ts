@@ -1,6 +1,6 @@
 import type { Annotating } from '../case/content/annotators';
 import type { DocumentForm } from '../case/types';
-import { addedLine, whose } from '$lib/game/markup';
+import { addedLine, whose } from '#lib/game/markup.ts';
 
 export type { Annotating };
 

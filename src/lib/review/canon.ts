@@ -1,7 +1,7 @@
-import { DOCUMENTS, PERSON_NAMES, SLIPS, UI_TEXT } from '$lib/case/content';
-import type { CaseDocument, Slip } from '$lib/case/types';
-import { slipLabelFor, type Save } from '$lib/game/logic';
-import { fillTokens, marksIn, type PlayerTokens } from '$lib/game/markup';
+import { DOCUMENTS, PERSON_NAMES, SLIPS, UI_TEXT } from '#lib/case/content/index.ts';
+import type { CaseDocument, Slip } from '#lib/case/types.ts';
+import { slipLabelFor, type Save } from '#lib/game/logic.ts';
+import { fillTokens, marksIn, type PlayerTokens } from '#lib/game/markup.ts';
 import { plainMarkup } from './items';
 
 /** A name in the canon, shown only as far as the player could know it. */

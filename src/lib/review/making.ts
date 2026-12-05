@@ -1,7 +1,7 @@
-import { DOCUMENT_BY_ID } from '$lib/case/content';
-import type { CaseDocument, DocumentForm } from '$lib/case/types';
-import type { Save } from '$lib/game/logic';
-import { slipLabel, type PlayerTokens } from '$lib/game/markup';
+import { DOCUMENT_BY_ID } from '#lib/case/content/index.ts';
+import type { CaseDocument, DocumentForm } from '#lib/case/types.ts';
+import type { Save } from '#lib/game/logic.ts';
+import { slipLabel, type PlayerTokens } from '#lib/game/markup.ts';
 import { handName, UNKNOWN_HAND } from './hand-names';
 import { authorOfHand, authorshipOf, describeWriting, handsOfDocument, makerOf, mediumOfWriting, producerOf, type Author, type Hand, type Register } from './hands';
 

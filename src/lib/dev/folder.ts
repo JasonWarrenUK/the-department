@@ -1,4 +1,4 @@
-import { SAVE_KEY } from '$lib/game/logic';
+import { SAVE_KEY } from '#lib/game/logic.ts';
 import type { Folder, Slot } from './saves';
 
 /**
@@ -15,7 +15,6 @@ const HANDLE = 'saves-folder';
 interface PermittedHandle extends FileSystemDirectoryHandle {
 	queryPermission(options: { mode: 'readwrite' }): Promise<PermissionState>;
 	requestPermission(options: { mode: 'readwrite' }): Promise<PermissionState>;
-	keys(): AsyncIterableIterator<string>;
 }
 
 type Picker = (options: { mode: 'readwrite'; id?: string }) => Promise<FileSystemDirectoryHandle>;
@@ -76,7 +75,7 @@ export function folderOf(handle: FileSystemDirectoryHandle): Folder {
 	return {
 		async names() {
 			const names: string[] = [];
-			for await (const name of (handle as PermittedHandle).keys()) names.push(name);
+			for await (const name of handle.keys()) names.push(name);
 			return names;
 		},
 		async read(name) {

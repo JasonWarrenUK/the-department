@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { FACE_FLAWS, KIND_LABELS, LEDGER_SECTION, SECTIONS } from '$lib/case/content';
-	import { formatDate } from '$lib/case/calendar';
-	import type { Blank, RepublicanDate } from '$lib/case/types';
-	import { game } from '$lib/game/game.svelte';
-	import { sentencesOf, type Sentence } from '$lib/game/logic';
-	import { applyFlaws } from '$lib/game/markup';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { FACE_FLAWS, KIND_LABELS, LEDGER_SECTION, SECTIONS } from '#lib/case/content/index.ts';
+	import { formatDate } from '#lib/case/calendar.ts';
+	import type { Blank, RepublicanDate } from '#lib/case/types.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { sentencesOf, type Sentence } from '#lib/game/logic.ts';
+	import { applyFlaws } from '#lib/game/markup.ts';
 	import DateBlank from './DateBlank.svelte';
 	import Explain from './Explain.svelte';
 	import SlipBlank from './SlipBlank.svelte';

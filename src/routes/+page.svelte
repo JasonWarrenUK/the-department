@@ -1,29 +1,29 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
 	import { onMount } from 'svelte';
-	import { pushState } from '$app/navigation';
-	import { devToolsOpen } from '$lib/dev/flag';
-	import { base } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { devToolsOpen } from '#lib/dev/flag.ts';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { SECTIONS } from '$lib/case/content';
-	import Board from '$lib/components/Board.svelte';
-	import Compare from '$lib/components/Compare.svelte';
-	import Dialogs from '$lib/components/Dialogs.svelte';
-	import Finding from '$lib/components/Finding.svelte';
-	import Help from '$lib/components/Help.svelte';
-	import Intray from '$lib/components/Intray.svelte';
-	import Notebook from '$lib/components/Notebook.svelte';
-	import PaperList from '$lib/components/PaperList.svelte';
-	import PaperPane from '$lib/components/PaperPane.svelte';
-	import Registry from '$lib/components/Registry.svelte';
-	import Schedule from '$lib/components/Schedule.svelte';
-	import Title from '$lib/components/Title.svelte';
-	import Tray from '$lib/components/Tray.svelte';
-	import { game, type Layout, type Work } from '$lib/game/game.svelte';
-	import { SAVE_KEY } from '$lib/game/logic';
-	import { coachKey } from '$lib/game/logic';
-	import Rich from '$lib/components/Rich.svelte';
+	import { SECTIONS } from '#lib/case/content/index.ts';
+	import Board from '#lib/components/Board.svelte';
+	import Compare from '#lib/components/Compare.svelte';
+	import Dialogs from '#lib/components/Dialogs.svelte';
+	import Finding from '#lib/components/Finding.svelte';
+	import Help from '#lib/components/Help.svelte';
+	import Intray from '#lib/components/Intray.svelte';
+	import Notebook from '#lib/components/Notebook.svelte';
+	import PaperList from '#lib/components/PaperList.svelte';
+	import PaperPane from '#lib/components/PaperPane.svelte';
+	import Registry from '#lib/components/Registry.svelte';
+	import Schedule from '#lib/components/Schedule.svelte';
+	import Title from '#lib/components/Title.svelte';
+	import Tray from '#lib/components/Tray.svelte';
+	import { game, type Layout, type Work } from '#lib/game/game.svelte.ts';
+	import { SAVE_KEY } from '#lib/game/logic.ts';
+	import { coachKey } from '#lib/game/logic.ts';
+	import Rich from '#lib/components/Rich.svelte';
 
 	let ready = $state(false);
 	let confirmingBurn = $state(false);
@@ -31,7 +31,7 @@
 	onMount(() => {
 		game.restore();
 		// Each paper opened and each surface shown is a step the Back button can undo.
-		game.onNavigate = (state) => pushState('', state);
+		game.onNavigate = (state) => goto('', { shallow: true, state });
 		ready = true;
 		// When another tab (the dev tools) puts a different save in place, take it up here, so that this tab does not write its own over it.
 		const swapped = (event: StorageEvent): void => {
@@ -124,9 +124,9 @@
 						<label><input type="checkbox" checked={game.save.settings.tips} onchange={() => game.toggle('tips')} /> {UI_TEXT.labels.Frame.tipsForTheNextStep}</label>
 						<label><input type="checkbox" checked={game.save.settings.plain} onchange={() => game.toggle('plain')} /> {UI_TEXT.labels.Frame.plainLetteringInDocuments}</label>
 						<label><input type="checkbox" checked={game.save.settings.sound} onchange={() => game.toggle('sound')} /> {UI_TEXT.labels.Frame.sound}</label>
-						<a href="{base}/review">{UI_TEXT.labels.Frame.reviewTheWriting}</a>
+						<a href={resolve('/review')}>{UI_TEXT.labels.Frame.reviewTheWriting}</a>
 						<!-- Not the game's own text, so not in UI_TEXT. -->
-						{#if devToolsOpen()}<a href="{base}/dev">Milestones</a>{/if}
+						{#if devToolsOpen()}<a href={resolve('/dev')}>Milestones</a>{/if}
 						{#if confirmingBurn}
 							<span>{UI_TEXT.labels.Frame.eraseAllProgress}</span>
 							<button onclick={() => { game.burn(); confirmingBurn = false; }}>{UI_TEXT.labels.Frame.yesBurnIt}</button>

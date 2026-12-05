@@ -1,5 +1,5 @@
-import { SECTIONS } from '$lib/case/content';
-import type { Save } from '$lib/game/logic';
+import { SECTIONS } from '#lib/case/content/index.ts';
+import type { Save } from '#lib/game/logic.ts';
 
 /**
  * Saves kept as files in a folder the developer chooses, so that several

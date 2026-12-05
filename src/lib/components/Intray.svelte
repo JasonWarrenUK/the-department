@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { DOCUMENT_BY_ID, UI_TEXT } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import { fill } from '$lib/game/markup';
+	import { DOCUMENT_BY_ID, UI_TEXT } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { fill } from '#lib/game/markup.ts';
 	import DocumentSheet from './DocumentSheet.svelte';
 	import Explain from './Explain.svelte';
 

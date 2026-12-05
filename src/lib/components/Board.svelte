@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { UI_TEXT } from '$lib/case/content';
-	import { DOCUMENTS, LIKENESS_BY_ID, PERSONS, RELATIONS, STRING_TYPES, WITHHELD_PERSON } from '$lib/case/content';
-	import type { StringType } from '$lib/case/types';
-	import { game } from '$lib/game/game.svelte';
-	import { cardSitter, type Card } from '$lib/game/logic';
+	import { fill } from '#lib/game/markup.ts';
+	import { UI_TEXT } from '#lib/case/content/index.ts';
+	import { DOCUMENTS, LIKENESS_BY_ID, PERSONS, RELATIONS, STRING_TYPES, WITHHELD_PERSON } from '#lib/case/content/index.ts';
+	import type { StringType } from '#lib/case/types.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import { cardSitter, type Card } from '#lib/game/logic.ts';
 	import Explain from './Explain.svelte';
 	import Portrait from './Portrait.svelte';
 	import SlipBlank from './SlipBlank.svelte';

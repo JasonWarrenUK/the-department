@@ -1,6 +1,6 @@
-import { nameLevel, type NameLevel } from '$lib/case/content';
-import { identify, knownLevel, slipLabelFor, type Save } from '$lib/game/logic';
-import { addedLine, marksIn, slipLabel, type PlayerTokens } from '$lib/game/markup';
+import { nameLevel, type NameLevel } from '#lib/case/content/index.ts';
+import { identify, knownLevel, slipLabelFor, type Save } from '#lib/game/logic.ts';
+import { addedLine, marksIn, slipLabel, type PlayerTokens } from '#lib/game/markup.ts';
 import { shortName, type Author, type Hand } from './hands';
 
 /** What a hand that gives no name is called. */

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
-	import { replaceState } from '$app/navigation';
-	import { DOCUMENT_BY_ID, RECORD_CLASSES, SECTIONS } from '$lib/case/content';
-	import { formatDate } from '$lib/case/calendar';
-	import { devToolsOpen } from '$lib/dev/flag';
-	import { canChooseFolder, chooseFolder, folderOf, reconnect, rememberedFolder, browserSlot } from '$lib/dev/folder';
-	import { bring, chainOf, describe, needsOf, reach, rollBack, type Brought, type Milestone, type Origin, type Reach } from '$lib/dev/reach';
-	import { connect, keep, listSaves, load, parseSave, readManifest, setDefault, summarise, unload, writeBack, type Folder, type KeptSave, type Outcome } from '$lib/dev/saves';
-	import { SAVE_KEY, newSave, type Save } from '$lib/game/logic';
-	import { playerTokens, slipLabel } from '$lib/game/markup';
+	import { resolve } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { DOCUMENT_BY_ID, RECORD_CLASSES, SECTIONS } from '#lib/case/content/index.ts';
+	import { formatDate } from '#lib/case/calendar.ts';
+	import { devToolsOpen } from '#lib/dev/flag.ts';
+	import { canChooseFolder, chooseFolder, folderOf, reconnect, rememberedFolder, browserSlot } from '#lib/dev/folder.ts';
+	import { bring, chainOf, describe, needsOf, reach, rollBack, type Brought, type Milestone, type Origin, type Reach } from '#lib/dev/reach.ts';
+	import { connect, keep, listSaves, load, parseSave, readManifest, setDefault, summarise, unload, writeBack, type Folder, type KeptSave, type Outcome } from '#lib/dev/saves.ts';
+	import { SAVE_KEY, newSave, type Save } from '#lib/game/logic.ts';
+	import { playerTokens, slipLabel } from '#lib/game/markup.ts';
 
 	// Not part of the game: this page's wording is not in UI_TEXT and is not listed in the writing review.
 	/** The save as it stood before the last change made here, so that the change can be undone. */
@@ -125,7 +125,7 @@
 
 	function show(next: Pane): void {
 		pane = next;
-		replaceState(`#${next}`, {});
+		goto(`#${next}`, { shallow: true, replace: true, state: {} });
 	}
 
 	/** Takes up the save in play as the browser holds it now. */
@@ -259,7 +259,7 @@
 				No save in play.
 			{/if}
 		</p>
-		<a href="{base}/" data-sveltekit-reload>Back to the game</a>
+		<a href={resolve('/')} data-sveltekit-reload>Back to the game</a>
 	</header>
 
 	{#if !devToolsOpen()}

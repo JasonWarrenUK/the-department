@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/markup';
-import { PARSED, PARSED_IS_COMPLETE, fillTokens, parseBody, type Block } from '$lib/game/markup';
+import { PARSED, PARSED_IS_COMPLETE, fillTokens, parseBody, type Block } from '#lib/game/markup.ts';
 import { annotatorsIn } from './hands';
 import { plainMarkup } from './items';
 import { SYNTAX_MARKS } from './syntax';

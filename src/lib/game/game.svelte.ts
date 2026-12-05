@@ -1,5 +1,5 @@
-import { RELATIONS, STRING_TYPES, DOCUMENT_BY_ID, SLIP_BY_ID, UI_TEXT } from '$lib/case/content';
-import type { RecordClass, RepublicanDate, StringType } from '$lib/case/types';
+import { RELATIONS, STRING_TYPES, DOCUMENT_BY_ID, SLIP_BY_ID, UI_TEXT } from '#lib/case/content/index.ts';
+import type { RecordClass, RepublicanDate, StringType } from '#lib/case/types.ts';
 import { playCue, setAmbience } from './audio';
 import * as logic from './logic';
 import type { BlankValue, IndexResult, Save, Verdict } from './logic';

@@ -1,6 +1,6 @@
-import type { CaseDocument, DocumentForm } from '$lib/case/types';
-import type { Save } from '$lib/game/logic';
-import type { PlayerTokens } from '$lib/game/markup';
+import type { CaseDocument, DocumentForm } from '#lib/case/types.ts';
+import type { Save } from '#lib/game/logic.ts';
+import type { PlayerTokens } from '#lib/game/markup.ts';
 import { UNKNOWN_HAND } from './hand-names';
 import { handLabel, handsOfDocument, makerOf, numberOf, type Hand, type Register } from './hands';
 import { choiceOf, describeMaking, FORM_LABELS, formsKnown, makersKnown, waysKnown, type Maker, type Way } from './making';

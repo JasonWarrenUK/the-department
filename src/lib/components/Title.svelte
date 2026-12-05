@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { fill } from '$lib/game/markup';
-	import { base } from '$app/paths';
-	import { SECTIONS, UI_TEXT } from '$lib/case/content';
-	import { game } from '$lib/game/game.svelte';
-	import type { Gender } from '$lib/game/markup';
+	import { fill } from '#lib/game/markup.ts';
+	import { resolve } from '$app/paths';
+	import { SECTIONS, UI_TEXT } from '#lib/case/content/index.ts';
+	import { game } from '#lib/game/game.svelte.ts';
+	import type { Gender } from '#lib/game/markup.ts';
 
 	type Step = 'menu' | 'card' | 'confirm';
 	let step = $state<Step>('menu');
@@ -147,7 +147,7 @@
 					<button class="entry first" onclick={() => (step = 'card')}><span>{UI_TEXT.labels.Title.openTheFile}</span></button>
 				{/if}
 				<button class="entry" onclick={() => (game.dialog = 'intro')}><span>{UI_TEXT.labels.Title.howToPlay}</span></button>
-				{#if saved}<a class="review" href="{base}/review">{UI_TEXT.labels.Title.reviewTheWriting}</a>{/if}
+				{#if saved}<a class="review" href={resolve('/review')}>{UI_TEXT.labels.Title.reviewTheWriting}</a>{/if}
 			</nav>
 		{:else if step === 'confirm'}
 			<section class="card" aria-labelledby="confirm-title">
