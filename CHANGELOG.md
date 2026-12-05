@@ -7,9 +7,7 @@ All notable changes to The Department are recorded here. The format follows [Kee
 
 ## [0.1.1] - 2026-12-05
 
-### Changed
-
-- The writing review's paper credits are now held in place by a test: the Department's own stationery stays listed on its officers' documents.
+No user-facing changes.
 
 ## [0.1.0] - 2026-12-05
 

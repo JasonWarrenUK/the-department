@@ -408,16 +408,17 @@
 		"updated": "2026-11-29T22:00:37.776Z"
 	},
 	"paper:minute": {
-		"status": "rebuilt",
+		"status": "corrected",
 		"title": "Registrar's minute",
 		"where": "Paper, filed under \"The Lamp file\"",
 		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters, who are frightened by the things they have read, to this Department.\n\nMr Hask requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
+		"text": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters (who tend to become skittish when it comes to matters of this sort) to this Department.\n\nMr Hask requests that you make your Findings on the forms provided. Send each up once it's entirely filled; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
 		"note": "[1] if we already have an established legal document/mechanism named in our worldbuilding, it should be inserted here. If not, work with me to name one.",
-		"updated": "2026-12-02T14:56:39.000Z",
 		"known": {
 			"Author": "Pell, O.",
 			"Annotator 1": "Pell, O."
-		}
+		},
+		"updated": "2026-12-05T17:42:05.977Z"
 	},
 	"light:minute": {
 		"status": "rebuilt",
