@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as fixtures from '../../../tests/fixtures/saves-desk';
@@ -50,6 +50,23 @@ describe('the dev server saves desk', () => {
 		answer(folder, fixtures.post('ada.json', '{"kept":true}'));
 		expect(answer(folder, fixtures.post('ada.json', 'not json')).status).toBe(400);
 		expect(readFileSync(join(folder, 'ada.json'), 'utf8')).toBe('{"kept":true}');
+	});
+
+	it('replaces a save whole, leaving nothing half written beside it', () => {
+		const folder = fixtures.folder();
+		answer(folder, fixtures.post('ada.json', '{"version":1}'));
+		answer(folder, fixtures.post('ada.json', '{"version":2}'));
+		expect(readFileSync(join(folder, 'ada.json'), 'utf8')).toBe('{"version":2}');
+		expect(readdirSync(folder)).toEqual(['ada.json']);
+	});
+
+	it('keeps the old save, and does not list the remains, when a write was cut short', () => {
+		const folder = fixtures.folder();
+		answer(folder, fixtures.post('ada.json', '{"kept":true}'));
+		// What a write stopped part way through leaves behind.
+		writeFileSync(join(folder, 'ada.json.tmp'), '{"kep');
+		expect(answer(folder, fixtures.get('ada.json')).body).toBe('{"kept":true}');
+		expect(JSON.parse(answer(folder, fixtures.get()).body).names).toEqual(['ada.json']);
 	});
 
 	it('passes over files that are not saves when listing', () => {

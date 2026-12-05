@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 /**
@@ -51,6 +51,9 @@ export function answer(folder: string, request: DeskRequest): DeskReply {
 	}
 	if (!isSaveName(sent.name)) return reply(400, { error: 'bad name' });
 	mkdirSync(folder, { recursive: true });
-	writeFileSync(join(folder, sent.name), sent.text);
+	// Written beside the save and then put in its place, so that a write cut short (the server stopped, the machine asleep) leaves the old save whole. The listing passes over the `.tmp` file.
+	const path = join(folder, sent.name);
+	writeFileSync(`${path}.tmp`, sent.text);
+	renameSync(`${path}.tmp`, path);
 	return reply(200, { saved: true });
 }
