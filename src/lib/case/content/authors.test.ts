@@ -144,7 +144,7 @@ describe('the register of authors', () => {
 		]);
 	});
 
-	it("shows the Department's own stationery on its officers' papers, where the Registry's own stock is not shown (Jason, 2026-12-05)", () => {
+	it("shows the Department's own stationery on its officers' papers (Jason, 2026-12-05)", () => {
 		const onDepartmentPaper = DOCUMENTS.filter((document) => paperSourceOf(register, document)?.author === 'department-stationery');
 		expect(onDepartmentPaper.length).toBeGreaterThan(0);
 		for (const document of onDepartmentPaper) {
