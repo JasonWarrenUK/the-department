@@ -468,6 +468,7 @@ const STORES: Author = {
 	],
 };
 
+// No `institution`, on purpose: its paper is shown on its own officers' documents, unlike the Registry's (Jason, 2026-12-05).
 const DEPARTMENT_STATIONERY: Author = {
 	who: "The Department's stationery: issue paper and copy-flimsy",
 	name: "The Department's stationery",

@@ -144,6 +144,14 @@ describe('the register of authors', () => {
 		]);
 	});
 
+	it("shows the Department's own stationery on its officers' papers (Jason, 2026-12-05)", () => {
+		const onDepartmentPaper = DOCUMENTS.filter((document) => paperSourceOf(register, document)?.author === 'department-stationery');
+		expect(onDepartmentPaper.length).toBeGreaterThan(0);
+		for (const document of onDepartmentPaper) {
+			expect(creditsFor(register, document).find((credit) => credit.hand === 'paper')?.author, document.id).toBe('department-stationery');
+		}
+	});
+
 	it('gives every author markers to match a new document against', () => {
 		for (const [id, author] of Object.entries(register.authors)) expect(author.markers?.length ?? 0, id).toBeGreaterThan(0);
 	});
