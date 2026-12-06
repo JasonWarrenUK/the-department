@@ -24,7 +24,7 @@ I have been tasked with entrusting the Lamp file into your care. It came up from
 
 [[hask|Mr Hask]] requests that you make your Findings on the forms provided. Send each up once it's entirely filled; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.
 
-To aid you in your efforts, you are now cleared to browse the Card Index of [[registry|the Registry]]. Clearance to requisition the Department's own records will follow, one class at a time, as your Findings show you to have need of them.
+To aid you in your efforts, you are now cleared to browse the Card Index of [[registry|the Registry]].
 
 You are, of course, required to ensure your records adhere to the modern calendar (as stipulated by [[measures-act|the Measures and Days (Rationalisation) Act of Year Two]]). This may require a little mental agility when dealing with counter-revolutionary materials.
 

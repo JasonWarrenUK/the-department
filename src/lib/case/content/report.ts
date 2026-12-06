@@ -74,7 +74,7 @@ export const SECTIONS: Section[] = [
 			{ id: 's4-giver', kind: 'alias', answer: 'sub-d' },
 			{ id: 's4-taker', kind: 'person', answer: 'nell' }
 		],
-		countersign: 'I have thought it proper to send for Mr Gribble. I expect that he will have a great deal to say on the subject of his evening, and I intend to give him every opportunity of saying it. In the meantime I send down a standing file of Mr Hask\'s, which he has been slow to part with and which I had not thought it useful to put before you until the evening was accounted for.',
+		countersign: 'I have thought it proper to send for Mr Gribble. I expect that he will have a great deal to say on the subject of his evening, and I intend to give him every opportunity of saying it. In the meantime I send down a standing file of Mr Hask\'s, which I had not thought it useful to put before you until the evening was accounted for.',
 		releasesBox: 4
 	},
 	{
