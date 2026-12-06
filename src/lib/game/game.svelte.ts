@@ -269,6 +269,17 @@ class Game {
 		this.persist();
 	}
 
+	/** Sends the notebook's links up for the Registrar to reconcile. Nothing rests on it. */
+	submitIdentities(): Verdict {
+		const verdict = logic.submitIdentities(this.save);
+		if (verdict.ticked > 0) {
+			playCue('stamp');
+			logic.record(this.save, `${UI_TEXT.labels.Notebook.whoIsWho}: ${verdict.note}`);
+		}
+		this.persist();
+		return verdict;
+	}
+
 	submitLedger(): Verdict {
 		const verdict = logic.submitLedger(this.save);
 		this.announce('Schedule A', verdict, 'ledger');
