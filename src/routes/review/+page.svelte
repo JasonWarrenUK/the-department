@@ -155,8 +155,8 @@
 	function choose(item: ReviewItem): void {
 		open = item.id;
 		draft = corrections[item.id]?.text ?? item.text;
-		// A reopened piece starts a fresh review: the earlier note is shown beside it, not carried into the new one.
-		note = reopened(item) ? '' : (corrections[item.id]?.note ?? '');
+		// A rebuilt piece starts a fresh review: its note was handled when it was rebuilt, and is shown beside it only when reopened.
+		note = corrections[item.id]?.status === 'rebuilt' ? '' : (corrections[item.id]?.note ?? '');
 		const document = item.id.startsWith('paper:') ? DOCUMENT_BY_ID[item.id.slice('paper:'.length)] : undefined;
 		const entry = corrections[item.id]?.status === 'corrected' ? corrections[item.id] : undefined;
 		chooseMaking(document, entry);

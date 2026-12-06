@@ -281,7 +281,7 @@
 				{#each block.lines as line, row (row)}
 					{#if !(gathered && isTheirs(line))}
 					{@const theirs = line.kind === 'footnote' && line.by !== undefined}
-					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}">{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{theirs ? asterisks({ mark: line.mark }) : footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
+					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}" style:--depth={line.depth}>{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{theirs ? asterisks({ mark: line.mark }) : footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
 					{/if}
 				{/each}
 			</p>
@@ -715,6 +715,10 @@
 		padding-left: 1.5em;
 	}
 
+	.line.plain.subclause {
+		padding-left: calc(var(--depth, 1) * 2em);
+	}
+
 	.line.plain.strong {
 		font-weight: 700;
 		text-align: center;
@@ -788,6 +792,11 @@
 	.lettering-plain {
 		--lettering: var(--font-hand-plain);
 		--fit: 0.9;
+	}
+
+	.lettering-fair {
+		--lettering: var(--font-hand-fair);
+		--fit: 0.85;
 	}
 
 	.lettering-court {

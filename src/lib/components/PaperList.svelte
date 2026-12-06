@@ -17,8 +17,13 @@
 	const filed = $derived(game.save.pulled.filter((id) => game.save.read.includes(id)));
 	const visible = $derived(filed.filter(matches));
 	const laid = $derived(cabinet(game.save, visible));
+	/** Groups the player has opened or closed by hand, by key; the rest stand as their default. */
+	let toggled: Record<string, boolean> = $state({});
 	/** While a search is under way every group that holds a match is open, so that no match is hidden. */
-	const opened = (byDefault: boolean): boolean => !!wanted || byDefault;
+	const opened = (key: string, byDefault: boolean): boolean => !!wanted || (toggled[key] ?? byDefault);
+	const remember = (key: string) => (event: Event) => {
+		if (!wanted) toggled[key] = (event.currentTarget as HTMLDetailsElement).open;
+	};
 	const count = (ids: string[][]): number => ids.reduce((sum, list) => sum + list.length, 0);
 	const unmarked = (id: string): number => {
 		const marks = marksOf(game.save, id);
@@ -38,6 +43,17 @@
 	</li>
 {/snippet}
 
+<!-- A closed group still shows the documents in it that have items left to mark. -->
+{#snippet unfinished(key: string, byDefault: boolean, ids: string[])}
+	{#if !opened(key, byDefault) && ids.some((id) => unmarked(id) > 0)}
+		<ul class="unfinished">
+			{#each ids.filter((id) => unmarked(id) > 0) as id (id)}
+				{@render item(id)}
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
+
 <nav class="papers" aria-label="Your documents">
 	<label class="filter">
 		<span>{UI_TEXT.labels.PaperList.findInYourDocuments}</span>
@@ -48,10 +64,10 @@
 	{/if}
 
 	{#if laid.lampFile.length > 0}
-		<details class="part" open={opened(true)}>
+		<details class="part" open={opened('lamp-file', true)} ontoggle={remember('lamp-file')}>
 			<summary>{labels.lampFile} <span class="muted">({count(laid.lampFile.map((finding) => finding.ids))})</span></summary>
 			{#each laid.lampFile as finding (finding.section)}
-				<details class="drawer" open={opened(finding.current)}>
+				<details class="drawer" open={opened(`finding:${finding.section}`, finding.current)} ontoggle={remember(`finding:${finding.section}`)}>
 					<summary>{HEAD_LABELS[finding.section]} <span class="muted">({finding.ids.length})</span></summary>
 					<ul>
 						{#each finding.ids as id (id)}
@@ -59,18 +75,20 @@
 						{/each}
 					</ul>
 				</details>
+				{@render unfinished(`finding:${finding.section}`, finding.current, finding.ids)}
 			{/each}
 		</details>
+		{@render unfinished('lamp-file', true, laid.lampFile.flatMap((finding) => finding.ids))}
 	{/if}
 
 	{#if laid.referenceMaterials.length > 0}
-		<details class="part" open={opened(true)}>
+		<details class="part" open={opened('reference', true)} ontoggle={remember('reference')}>
 			<summary>{labels.referenceMaterials}</summary>
 			{#each laid.referenceMaterials as group (group.group)}
-				<details class="group" open={opened(true)}>
+				<details class="group" open={opened(`group:${group.group}`, true)} ontoggle={remember(`group:${group.group}`)}>
 					<summary>{labels[group.group]} <span class="muted">({count(group.drawers.map((drawer) => drawer.ids))})</span></summary>
 					{#each group.drawers as drawer (drawer.shelf)}
-						<details class="drawer" open={opened(false)}>
+						<details class="drawer" open={opened(`drawer:${drawer.shelf}`, false)} ontoggle={remember(`drawer:${drawer.shelf}`)}>
 							<summary>{shelfLabel(drawer.shelf)} <span class="muted">({drawer.ids.length})</span></summary>
 							<ul>
 								{#each drawer.ids as id (id)}
@@ -78,10 +96,13 @@
 								{/each}
 							</ul>
 						</details>
+						{@render unfinished(`drawer:${drawer.shelf}`, false, drawer.ids)}
 					{/each}
 				</details>
+				{@render unfinished(`group:${group.group}`, true, group.drawers.flatMap((drawer) => drawer.ids))}
 			{/each}
 		</details>
+		{@render unfinished('reference', true, laid.referenceMaterials.flatMap((group) => group.drawers.flatMap((drawer) => drawer.ids)))}
 	{/if}
 
 	<details class="part tracker" open>
@@ -153,6 +174,10 @@
 	}
 
 	.group > .drawer {
+		padding-left: var(--space);
+	}
+
+	.group > .unfinished {
 		padding-left: var(--space);
 	}
 

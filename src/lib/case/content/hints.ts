@@ -74,7 +74,7 @@ export const HINTS: HintTopic[] = [
 		tiers: [
 			["One of them has been examined, and was glad enough to talk. The other, I think, the watchers drew.", "One of them has been examined and was glad to talk. The watchers drew the other.", "One was examined. The watchers drew the other."],
 			["I should requisition Fenn's examination. He will not name the girl in his lodgings, but the matriculation roll is less discreet.", "Requisition Fenn's examination. He will not name the girl in his lodgings, but the matriculation roll will.", "Fenn's examination. Then the matriculation roll."],
-			["As I read it, Fenn carries parcels from the yard to the crypt, and Maud Orrin, of the same lodging-house, takes a satchel to the Schools. Nell Crake, whom they call Sparrow, brings the copy.", "Fenn carries parcels from the yard to the crypt. Maud Orrin, of the same lodging-house, takes a satchel to the Schools. Nell Crake, called Sparrow, brings the copy.", "Fenn carries. Orrin gives out. Nell Crake, called Sparrow, brings the copy."]
+			["As I read it, Fenn carries parcels from the yard to the crypt, and Maud Orrin, of the same lodging-house, takes a satchel to the Schools. The house is Thrupp's, on Sump Stairs. Nell Crake, whom they call Sparrow, brings the copy.", "Fenn carries parcels from the yard to the crypt. Maud Orrin, of the same lodging-house, takes a satchel to the Schools. The house is Thrupp's. Nell Crake, called Sparrow, brings the copy.", "Fenn carries. Orrin gives out. Both lodge at Thrupp's. Nell Crake, called Sparrow, brings the copy."]
 		]
 	},
 	{
@@ -82,7 +82,7 @@ export const HINTS: HintTopic[] = [
 		unit: "s3",
 		question: "The date in this Finding",
 		tiers: [
-			["Wick set the printer a day, if you look. Mr Hask, for his part, says which night the stone was wet.", "Wick set the printer a day. Mr Hask says which night the stone was wet.", "Wick set a day. Mr Hask says which night."],
+			["Wick set the printer a day, if you look. Mr Hask, for his part, says which afternoon the press was going.", "Wick set the printer a day. Mr Hask says which afternoon the press was going.", "Wick set a day. Mr Hask says which afternoon."],
 			["Wick wrote on a Thursday that it must be off the stone by Sunday. You will want to know which Sunday that is by the modern calendar.", "Wick wrote on a Thursday that it must be off the stone by Sunday. Which Sunday, by the modern calendar?", "Off the stone by Sunday. Which Sunday?"],
 			["Sunday the 16th of October is, by my reckoning, the 14th of Tallow.", "Sunday the 16th of October is the 14th of Tallow.", "14 Tallow."]
 		]
@@ -98,13 +98,23 @@ export const HINTS: HintTopic[] = [
 		]
 	},
 	{
+		id: "h-s4-porch",
+		unit: "s4",
+		question: "The young man and the porch",
+		tiers: [
+			["Each watcher drew the faces at the post, and only one of them had the letters to give. I should lay the two sheets of faces side by side.", "Each watcher drew the faces at the post. Only one of them had the letters. Compare the two sheets of faces.", "Two sheets of faces. One has the letters. Compare."],
+			["The young man at the chapel has a soldier's coat and a scarred cheek, and so has the fellow Post 4 calls C. The matriculation roll, I believe, describes a student with that scar. As to the porch, Post 7 wrote down who handed a packet to whom, at five to nine.", "The young man at the chapel has a soldier's coat and a scarred cheek. So has Post 4's C. The matriculation roll describes a student with that scar. For the porch, read Post 7 at five to nine.", "Soldier's coat, scarred cheek: Post 4's C. See the matriculation roll. For the porch, Post 7 at five to nine."],
+			["C is Tobias Fenn. In the porch it was the veiled Subject D who gave the packet, and the girl with the handcart, who is Nell Crake, that took it.", "C is Tobias Fenn. In the porch Subject D gave the packet and Nell Crake took it.", "C is Fenn. D gave. Nell Crake took."]
+		]
+	},
+	{
 		id: "h-ledger-sources",
 		unit: "ledger",
 		question: "Where the movements come from",
 		tiers: [
 			["Each cell wants the place a party was at the stroke of the hour. No one document will give you that, I am afraid; the watchers, a constable, a landlady, a publican and a porter each saw a part of it.", "Each cell is where the party was at the stroke of the hour. No one document gives you this. The watchers, a constable, a landlady, a publican and a porter each saw part of it.", "Where each was on the hour. No one document has it."],
 			["Besides the two watch returns, you may find these useful: Thrupp's door-book, the Bridge Watch day book, the slate of the Ram and Retort, the Quillet lodge book, and what Crake said under examination. Do mind which of them count by the old calendar.", "Useful besides the two watch returns: Thrupp's door-book, the Bridge Watch day book, the slate of the Ram and Retort, the Quillet lodge book, and what Crake said under examination. Mind which of them count by the old calendar.", "Door-book. Bridge day book. The slate. The lodge book. Crake's examination. Mind the old calendar."],
-			["I should keep in mind that Sunday the 16th of October is the night in question, and that Post 4 is of no use from a quarter to eight to a quarter past nine. A veiled lady who leaves the Quillet at 19.20 was, one supposes, still in it at seven.", "Remember that Sunday the 16th of October is the night in question, and that Post 4 is worthless from a quarter to eight to a quarter past nine. A veiled lady who leaves the Quillet at 19.20 was still in it at seven.", "The night is Sunday 16 October. Post 4 is worthless from a quarter to eight till a quarter past nine. Out of the Quillet at 19.20 means in it at seven."]
+			["I should keep in mind that Sunday the 16th of October is the night in question, and that Post 4 is of no use from a quarter to eight to a quarter past nine. A man who settles his slate at half past nine was, one supposes, still at the counter at nine.", "Remember that Sunday the 16th of October is the night in question, and that Post 4 is worthless from a quarter to eight to a quarter past nine. A man who settles his slate at half past nine was still at the counter at nine.", "The night is Sunday 16 October. Post 4 is worthless from a quarter to eight till a quarter past nine. Settled at half past nine means at the counter at nine."]
 		]
 	},
 	{
@@ -114,7 +124,7 @@ export const HINTS: HintTopic[] = [
 		tiers: [
 			["Fenn at eight was in chapel: he says as much, and Post 7 saw him. Crake at nine was in the public house, where the slate has him.", "Fenn at eight was in chapel: he says so, and Post 7 saw him. Crake at nine was in the public house: the slate has him.", "Fenn at eight: chapel. Crake at nine: the public house."],
 			["As far as I can make out, Nell was on the bridge at seven, in chapel at eight and nine, and home by ten. Fenn was at his lodgings at six and again at nine, and the curate was at the lodging-house at ten.", "Nell was on the bridge at seven, in chapel at eight and nine, home by ten. Fenn was at his lodgings at six and again at nine. The curate was at the lodging-house at ten.", "Nell: bridge, chapel, chapel, home. Fenn: lodgings at six and nine. The curate: the lodging-house at ten."],
-			["For Subject D, I make it the Quillet at seven and the chapel at eight and nine. For Subject F, the bridge at seven and the chapel at eight.", "Subject D: the Quillet at seven, the chapel at eight and nine. Subject F: the bridge at seven, the chapel at eight.", "D: Quillet, chapel, chapel. F: bridge, chapel."]
+			["For Subject D, I make it the chapel at eight and nine. For Subject F, the bridge at seven and the chapel at eight.", "Subject D: the chapel at eight and nine. Subject F: the bridge at seven, the chapel at eight.", "D: chapel, chapel. F: bridge, chapel."]
 		]
 	},
 	{
@@ -135,6 +145,16 @@ export const HINTS: HintTopic[] = [
 			["I should look LINNET up, and take note of where the money is left and of how LINNET writes.", "Look LINNET up. Note where the money is left, and how LINNET writes.", "Look LINNET up. Where is the money left? How does LINNET write?"],
 			["LINNET writes in block capitals, with hooked sevens and 'GENT.' So, I believe, does one other book you can call for from the Quillet.", "LINNET writes in block capitals with hooked sevens and 'GENT.' So does one other book you can call for from the Quillet.", "Block capitals, hooked sevens, 'GENT.' One other book, from the Quillet, is the same."],
 			["The lodge book is kept in that same hand by Silas Quode, the porter, who is also to be seen behind with the tray in the photograph.", "The lodge book is kept in the same hand by Silas Quode, the porter, who is also behind with the tray in the photograph.", "The lodge book. Silas Quode, the porter."]
+		]
+	},
+	{
+		id: "h-s5-information",
+		unit: "s5",
+		question: "The information of Year 24",
+		tiers: [
+			["The Faculty of Law lost one of its lecturers in that year. I should look at who was returned as teaching there, year by year.", "The Faculty of Law lost a lecturer in that year. Look at who was returned as teaching there, year by year.", "The Faculty of Law lost a lecturer that year. See who was returned."],
+			["Once you have the name that is no longer returned, I should ask the Card Index for it. A notice of removal is kept, and something is pinned behind it.", "Once you have the name that is no longer returned, look it up in the Card Index. A notice of removal is kept, with something pinned behind it.", "Look the missing name up. There is a notice of removal. Something is pinned behind it."],
+			["The man is Varley, Lecturer in Civil Law, removed in Year 24 and dead the year after. The information against him is filed with his notice.", "The man is Varley, Lecturer in Civil Law, removed in Year 24. The information against him is filed with his notice.", "Varley. The information is with his notice of removal."]
 		]
 	},
 	{

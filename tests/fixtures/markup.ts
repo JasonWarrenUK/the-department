@@ -26,6 +26,15 @@ export const extract = `6. An officer is deemed to have read it.
 
 **To be read aloud**`;
 
+/** A clause with a sub-clause, a sub-clause of that, and a line that only looks numbered. */
+export const clauses = `12. Infractions are graded.
+
+12b. A category two infraction is penalised.
+
+12bi. Remuneration forfeited is paid into the funds.
+
+1899. A year, not a clause.`;
+
 /** An instruction with two words of its own blacked out, and a tally pencilled at the end of a line. */
 export const redacted = `Inspection restricted to {redacted}, and (c) {redacted}.
 

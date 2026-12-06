@@ -47,7 +47,7 @@ describe('the dev tools: what can be reached by a milestone', () => {
 			const added = late.documents.filter((id) => !early.documents.includes(id));
 			for (const id of added) {
 				const origin = late.origins[id];
-				expect(origin.how === 'attachment' || (origin.how === 'box' && origin.after === section.id), id).toBe(true);
+				expect(origin.how === 'attachment' || ((origin.how === 'box' || origin.how === 'notice') && origin.after === section.id), id).toBe(true);
 			}
 			if (finding + 1 < SECTIONS.length) for (const id of late.documents) expect(all[finding * 2 + 2].documents, id).toContain(id);
 		}

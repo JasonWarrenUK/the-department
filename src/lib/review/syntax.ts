@@ -27,6 +27,7 @@ export const SYNTAX_MARKS: SyntaxMark[] = [
 	{ group: 'line', review: '**Heavy line**', source: '**Heavy line**', meaning: 'A line printed heavy and centred: a rubric, or an order at the head of a form.', covers: ['tone:strong'] },
 	{ group: 'line', review: '*Notice*', source: '*Notice*', meaning: 'A notice of what an extract leaves out, centred. Underlined on a typed or handwritten sheet, italic on a printed one.', covers: ['tone:omission'] },
 	{ group: 'line', review: '- Item', source: '- Item', meaning: 'An item in a list.', covers: ['tone:item'] },
+	{ group: 'line', review: '2a. Sub-clause', source: '2a. Sub-clause', meaning: 'A sub-clause, set in under its clause; 12bi. is set in twice.', covers: ['tone:subclause'] },
 	{ group: 'line', review: '~ Signature', source: '~ Signature', meaning: 'A signature.', covers: ['kind:signature'] },
 	{ group: 'line', review: '! Note', added: true, source: '! Note', meaning: 'A note by the annotator.', covers: ['kind:margin'] },
 	{ group: 'line', review: '!@2 Note', added: true, source: '!@2 Note', meaning: 'A note by the second annotator. Number any of these marks this way when more than one person has added to the sheet.', covers: ['kind:margin'] },

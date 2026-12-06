@@ -2,7 +2,7 @@
 	import { fill } from '#lib/game/markup.ts';
 	import { UI_TEXT } from '#lib/case/content/index.ts';
 	import { DOCUMENT_BY_ID, KIND_LABELS, RECORD_CLASSES } from '#lib/case/content/index.ts';
-	import { isWithdrawn } from '#lib/game/logic.ts';
+	import { clearedClasses, isWithdrawn } from '#lib/game/logic.ts';
 	import { formatDate } from '#lib/case/calendar.ts';
 	import type { RecordClass, RepublicanDate } from '#lib/case/types.ts';
 	import { game } from '#lib/game/game.svelte.ts';
@@ -24,7 +24,10 @@
 		if (lookedUp !== undefined) term = lookedUp;
 	});
 
-	let recordClass = $state<RecordClass>('watch');
+	/** The classes the Registrar has cleared the clerk for, in the order the slip lists them. */
+	const cleared = $derived((Object.keys(RECORD_CLASSES) as RecordClass[]).filter((id) => clearedClasses(game.save).includes(id)));
+	let chosenClass = $state<RecordClass>();
+	const recordClass = $derived(chosenClass && cleared.includes(chosenClass) ? chosenClass : (cleared[0] ?? 'examination'));
 	let subject = $state('');
 	let place = $state<string>();
 	let date = $state<RepublicanDate>();
@@ -75,6 +78,8 @@
 						? fill(UI_TEXT.templates.requisitionDead, { kind: RECORD_CLASSES[recordClass].toLowerCase(), details: dead.join(' or ') })
 						: UI_TEXT.templates.requisitionConflict
 			};
+		} else if (outcome.status === 'uncleared') {
+			returned = { asking, stamp: stamps.stampVague, tone: 'refused', note: UI_TEXT.templates.requisitionUncleared };
 		} else {
 			returned = { asking, stamp: stamps.stampVague, tone: 'refused', note: UI_TEXT.templates.requisitionVague };
 		}
@@ -153,13 +158,16 @@
 
 <section>
 	<h2>{UI_TEXT.labels.Registry.requisitionSlip}</h2>
+	{#if cleared.length === 0}
+		<p class="muted">{UI_TEXT.labels.Registry.noClassCleared}</p>
+	{:else}
 	<p class="muted">{UI_TEXT.labels.Registry.forWatchReturnsExaminationsOpenedPost}</p>
 	<form class="slip" onsubmit={requisition}>
 		<label>
 			<span>{UI_TEXT.labels.Registry.classOfRecord}</span>
-			<select bind:value={recordClass}>
-				{#each Object.entries(RECORD_CLASSES) as [id, name] (id)}
-					<option value={id}>{name}</option>
+			<select value={recordClass} onchange={(event) => (chosenClass = event.currentTarget.value as RecordClass)}>
+				{#each cleared as id (id)}
+					<option value={id}>{RECORD_CLASSES[id]}</option>
 				{/each}
 			</select>
 		</label>
@@ -195,6 +203,7 @@
 			</div>
 		{/if}
 	</div>
+	{/if}
 </section>
 
 <style>

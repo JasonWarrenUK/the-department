@@ -408,17 +408,15 @@
 		"updated": "2026-11-29T22:00:37.776Z"
 	},
 	"paper:minute": {
-		"status": "corrected",
+		"status": "accepted",
 		"title": "Registrar's minute",
 		"where": "Paper, filed under \"The Lamp file\"",
-		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters, who are frightened by the things they have read, to this Department.\n\nMr Hask requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
-		"text": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters (who tend to become skittish when it comes to matters of this sort) to this Department.\n\nMr Hask requests that you make your Findings on the forms provided. Send each up once it's entirely filled; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
-		"note": "[1] if we already have an established legal document/mechanism named in our worldbuilding, it should be inserted here. If not, work with me to name one.",
+		"original": "# DEPARTMENT OF CONTINUANCE\n## Registry, No. 9 Chancery Row, Scrivel Hook\n\n21 Tallow, RY 31.\n\nMinute to {title} Sault, Examining Clerk.\n\nI have been tasked with entrusting the Lamp file into your care. It came up from the Committee of Letters (who tend to become skittish when it comes to matters of this sort) to this Department.\n\nMr Hask requests that you make your Findings on the forms provided. Send each up once it's entirely filled; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.\n\nTo aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from the Registry.\n\nYou are, of course, required to ensure your records adhere to the modern calendar (as stipulated by the Measures and Days (Rationalisation) Act of Year Two). This may require a little mental agility when dealing with counter-revolutionary materials.\n\n~ O. Pell, Registrar\n\n! O.P.",
 		"known": {
 			"Author": "Pell, O.",
 			"Annotator 1": "Pell, O."
 		},
-		"updated": "2026-12-05T17:42:05.977Z"
+		"updated": "2026-12-05T17:52:57.490Z"
 	},
 	"light:minute": {
 		"status": "rebuilt",
@@ -743,10 +741,10 @@
 		"title": "Standing Orders of the Registry (extract)",
 		"where": "Paper, filed under \"Laws and instruments\"",
 		"original": "# Standing Orders of the Registry (extract)\n## Department of Continuance\n\n1. Other evidence notwithstanding, a Registry-filed record acts as official recognition regarding the veracity of a \"fact\". [^1]\n\n2. All conclusions and/or assertions must be signed off by the Registrar prior to basing any action upon them.\n\n2a. In the event that the Registrar is unable to sign off conclusions and/or assertions (pursuant to clause 2), remuneration for time lost will be sourced at twice the Registrar's hourly rate from the pay of the clerk that requested said sign off.\n\n3. Removal of Registry-filed items from Department premises is a category two infraction.\n\n4. Each withdrawal and/or requisition from the Registry is to be logged as a record in the Registry. [^2]\n\n5. Time spent by the Registry in the service of a clerk is chargeable to the clerk at the rate set out in clause 2a.\n\n5a. Definitions of \"in the service of a clerk\" are within the sole discretion of the Registrar.\n\n6. An officer engaged upon a matter is deemed to have read every record of the Registry that bears upon it, whether or not the record has been requisitioned. [^3]\n\n*Clauses 7, 7a, 7b & 8 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n9. Founders' Days are non-working days. Officers of the Registry are to attend on them and to take a day's rest in lieu, on a date to be agreed post-hoc.\n\n10. Correspondence addressed to the Registry is to be answered at the time and in the manner of the Registry's choosing.\n\n10a. A reminder is correspondence.\n\n*Clauses 11, 11a, 11b, 11c, 11d & 11e omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n12. Infractions of these Orders are graded from one to five.\n\n12a. A category one infraction is not officially recorded and may be dealt with by discussion.\n\n12b. A category two infraction is penalised by the forfeiture of one day's remuneration and by an entry in the officer's file. [^4]\n\n12bi. Remuneration forfeited pursuant to these Orders is to be paid into the funds of the Registry, to be applied to the cost of administering forfeitures.\n\n12c. An infraction of category three is penalised as the Registrar directs and/or as the Registry determines.\n\n*Clauses 12d, 12e & 13 omitted; summaries may be requisitioned at the discretion of the Registrar*\n\n14. These Orders take effect on the date of their issue and are to be treated as having been in force since the first infraction committed under them.\n\n[^1] Where a \"fact\" not contained within the Registry is asserted by documentation, said documentation is to be investigated by the Sub-Department of Supplementary Registration.\n\n[^2] This clause includes (but is not limited to) withdrawals and requisitions of records generated under this clause.\n\n[^3] Save the Registrar, who is deemed to have read every record and is not liable for any of them.\n\n[^4] An infraction that cannot be graded is a category two infraction.",
-		"updated": "2026-12-02T11:15:59.561Z",
 		"known": {
 			"Author": "The Registry's Standing Orders"
-		}
+		},
+		"updated": "2026-12-05T18:32:42.972Z"
 	},
 	"light:standing-orders": {
 		"status": "accepted",
@@ -964,12 +962,12 @@
 		"status": "rebuilt",
 		"title": "Bridge Watch conduct sheet: Lanyard",
 		"where": "Paper, filed under \"The establishment\"",
-		"original": "# Conduct sheet\n## Bridge Watch\n\nLANYARD, Hob. Constable of the Bridge Watch since Year 9.\n\nBeat: Bleed Bridge, both footways.\n\n### Service Record\n\nFined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. Pays the shilling. Dates as before.\n\nHas pulled eleven persons out of the Lye. Asked nothing for it. Was given a certificate, dated by the Republican calendar, which he has not hung.\n\n### Injunctions & Recommendations\n\nIs encouraged to improve his illustrative skills in order that his likenesses of persons are more consistently recognisable.",
+		"original": "# Conduct sheet\n## Bridge Watch\n\nLANYARD, Hob. Constable of the Bridge Watch since Year 9.\n\nBeat: Bleed Bridge, both footways.\n\n### Service Record\n\nFined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. <!pays each time, continues to date as before>\n\nHas pulled eleven persons out of the Lye. Asked nothing for it. Was given a certificate, dated by the Republican calendar <!allegedly stored in his loft>\n\n### Injunctions & Recommendations\n\nIs encouraged to improve his illustrative skills in order that his likenesses of persons are more consistently recognisable.",
 		"known": {
 			"Author": "A serjeant of the Bridge Watch",
 			"Made by": "The Registry's stationery"
 		},
-		"updated": "2026-12-02T21:58:08.990Z"
+		"updated": "2026-12-05T18:32:42.972Z"
 	},
 	"light:watch-conduct": {
 		"status": "accepted",
@@ -1012,5 +1010,165 @@
 		"where": "The note above a paper saying what it is made of",
 		"original": "Printed. Annotated in the margin in pencil.",
 		"updated": "2026-12-02T22:31:40.613Z"
+	},
+	"paper:card-scrivel-hook": {
+		"status": "rebuilt",
+		"title": "Scrivel Hook",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: SCRIVEL HOOK\n\n## Quarter\n\nOf: Ossmary\n\nContains: Chancery Row; Mantle Court; the ministries\n\nMinistries: 7 <!8>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:32:42.972Z"
+	},
+	"light:card-scrivel-hook": {
+		"status": "accepted",
+		"title": "Scrivel Hook: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T17:56:45.490Z"
+	},
+	"paper:card-chancery-row": {
+		"status": "rebuilt",
+		"title": "Chancery Row",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: CHANCERY ROW\n\n## Situation\n\nQuarter: Scrivel Hook\n\n### Notable Addresses\n\nNo. 9: Department of Continuance\n\n## Entrances\n\nFront: callers <!by appointment>\n\nSide: officers <!signed in and out>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:32:42.972Z"
+	},
+	"light:card-chancery-row": {
+		"status": "accepted",
+		"title": "Chancery Row: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T18:00:53.090Z"
+	},
+	"paper:names-pell": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Pell (entry 37)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 37\n## House of PELL\n\nQuarter: Scrivel Hook\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 1\n\nStruck Off: none",
+		"known": {
+			"Author": "The Registry"
+		},
+		"updated": "2026-12-05T18:02:28.140Z"
+	},
+	"light:names-pell": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Pell (entry 37): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw.",
+		"updated": "2026-12-05T18:02:31.222Z"
+	},
+	"paper:names-hask": {
+		"status": "rebuilt",
+		"title": "Nomenclatorial Register: Hask (entry 4980)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 4980\n## House of HASK\n\nQuarter: the Retorts\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 1 <!no kin entered>\n\nStruck Off: none",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:32:42.972Z"
+	},
+	"light:names-hask": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Hask (entry 4980): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T18:04:17.973Z"
+	},
+	"paper:card-booksellers": {
+		"status": "rebuilt",
+		"title": "Booksellers",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: BOOKSELLERS\n\n## Licence\n\nIssued By: Licensing Office\n\nKinds: shop; stall\n\n## Stalls\n\nLicensed: 41\n\nIn the Quillet: 13\n\nIn Tallowdrip: 12\n\nIn Canon Sump: 4\n\nIn St Vane's Liberty: 4\n\nIn Scrivel Hook: 2\n\nIn the Retorts: 1\n\nOn Bleed Bridge: <~9> <!~13> <!~27> <!5>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:48:02.367Z"
+	},
+	"light:card-booksellers": {
+		"status": "accepted",
+		"title": "Booksellers: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T18:18:50.934Z"
+	},
+	"paper:names-thackaberry": {
+		"status": "rebuilt",
+		"title": "Nomenclatorial Register: Thackaberry (entry 1582)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 1582\n## House of THACKABERRY-LISLE\n\nQuarter: Canon Sump <!house let since RY 6>\n\nFirst Entered: RY 1\n\nStandardised: RY 9, under the Edict of Nomenclatorial Parity\n\nHead Sworn: yes <!promptly>\n\nPersons Entered: 1\n\nStruck Off: none\n\n### Of the House at Standardisation\n\nThe head. No others entered.",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:32:42.972Z"
+	},
+	"light:names-thackaberry": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Thackaberry (entry 1582): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T18:20:12.184Z"
+	},
+	"paper:names-loake": {
+		"status": "rebuilt",
+		"title": "Nomenclatorial Register: Loake (entry 512)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 512\n## House of LOAKE\n\nQuarter: St Vane's Liberty\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 6\n\nStruck Off: 2",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:48:02.367Z"
+	},
+	"light:names-loake": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Loake (entry 512): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T18:21:17.684Z"
+	},
+	"paper:names-lanyard": {
+		"status": "rebuilt",
+		"title": "Nomenclatorial Register: Lanyard (entry 3391)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 3391\n## House of LANYARD\n\nQuarter: Tallowdrip\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 7\n\nStruck Off: 1 <!RY 28>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-05T18:32:42.972Z"
+	},
+	"light:names-lanyard": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Lanyard (entry 3391): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-05T18:22:16.134Z"
+	},
+	"paper:names-tibbs": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Tibbs (entry 1123)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 1123\n## House of TIBBS\n\nQuarter: Scrivel Hook\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 1\n\nStruck Off: none",
+		"known": {
+			"Author": "The Registry"
+		},
+		"updated": "2026-12-05T18:28:38.739Z"
+	},
+	"light:names-tibbs": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Tibbs (entry 1123): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw.",
+		"updated": "2026-12-05T18:28:41.584Z"
 	}
 }

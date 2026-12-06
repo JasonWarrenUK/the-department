@@ -75,7 +75,9 @@ export interface Line {
 	mark?: string;
 	/** Which of the document's annotators wrote the line, from 1. Absent where the author did. */
 	by?: number;
-	tone?: 'strong' | 'item' | 'omission' | 'inline';
+	tone?: 'strong' | 'item' | 'omission' | 'inline' | 'subclause';
+	/** For a sub-clause: how many steps it is set in (2a is one, 12bi two). */
+	depth?: number;
 	segments: Segment[];
 }
 
@@ -93,7 +95,7 @@ export interface Block {
 export const PARSED = {
 	segments: ['text', 'slip', 'correction', 'insert', 'footnote', 'redaction', 'heavy'],
 	kinds: ['plain', 'signature', 'margin', 'footnote'],
-	tones: ['strong', 'item', 'omission', 'inline'],
+	tones: ['strong', 'item', 'omission', 'inline', 'subclause'],
 	blocks: ['h1', 'h2', 'h3', 'p']
 } as const satisfies { segments: readonly Segment['type'][]; kinds: readonly Line['kind'][]; tones: readonly NonNullable<Line['tone']>[]; blocks: readonly Block['type'][] };
 
@@ -155,6 +157,8 @@ const NOTE_MARK_PATTERN = /\s*\[\^([A-Za-z0-9]+)\]|\{redacted\}/g;
  * footnote is the same two marks written as an addition: `{{+[^1]}}` in the line and `! [^1] ` at the foot.
  */
 const NOTE_PATTERN = /^\[\^([A-Za-z0-9]+)\]\s+(.*)$/;
+/** A sub-clause's number: the clause's figures, one letter, and lower-case roman numerals for a sub-clause of that. */
+const SUBCLAUSE_PATTERN = /^\d+[a-z]([ivx]*)\.\s/;
 
 /** Plain text, with any footnote marks in it set apart. */
 function textSegments(text: string, tokens: PlayerTokens): Segment[] {
@@ -282,6 +286,10 @@ export function parseBody(body: string, tokens: PlayerTokens): Block[] {
 			} else if (/^\*[^*].*[^*]\*$/.test(raw)) {
 				// A whole line between single asterisks is a notice from whoever made an extract, saying what has been left out.
 				paragraph.push({ kind: 'plain', tone: 'omission', segments: parseSegments(raw.slice(1, -1), tokens) });
+			} else if (SUBCLAUSE_PATTERN.test(raw)) {
+				// A sub-clause of an instrument (2a., 12bi.) is set in under its clause, a step for each part of its number after the first.
+				const [, numerals] = SUBCLAUSE_PATTERN.exec(raw) as RegExpExecArray;
+				paragraph.push({ kind: 'plain', tone: 'subclause', depth: numerals ? 2 : 1, segments: parseSegments(raw, tokens) });
 			} else {
 				paragraph.push({ kind: 'plain', segments: parseSegments(raw, tokens) });
 			}

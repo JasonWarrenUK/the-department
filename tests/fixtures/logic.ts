@@ -11,6 +11,13 @@ export function startedSave(): logic.Save {
 	return save;
 }
 
+/** A file with the first three Findings countersigned, so that every class of record is cleared. */
+export function clearedSave(): logic.Save {
+	const save = startedSave();
+	save.countersigned.push('s1', 's2', 's3');
+	return save;
+}
+
 /** Everything the clerk can currently read, as plain lower-case text. */
 function corpus(save: logic.Save): string {
 	const papers = save.pulled.map((id) => {
@@ -20,9 +27,8 @@ function corpus(save: logic.Save): string {
 	const heads = SECTIONS.filter((section) => logic.issuedSections(save).includes(section.id)).map(
 		(section) => section.text + (save.countersigned.includes(section.id) ? section.countersign : '')
 	);
-	return fillTokens([...papers, ...heads].join('\n'), tokens)
-		.replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, '$1')
-		.toLowerCase();
+	// Normalised as the index normalises what is asked of it, so that "Looking-Glass" read is "looking glass" asked for.
+	return logic.normaliseTerm(fillTokens([...papers, ...heads].join('\n'), tokens).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, '$1'));
 }
 
 const CLASSES: RecordClass[] = ['watch', 'examination', 'post', 'seizure'];

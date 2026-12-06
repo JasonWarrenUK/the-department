@@ -7,7 +7,7 @@ export const SECTIONS: Section[] = [
 		id: 's1',
 		numeral: 'I',
 		title: 'The Instrument',
-		text: 'The papers styled "The Unlit Lamp" are signed "{s1-alias}", an obvious alias. The sample we are aware of (taken on {s1-date}, upon {s1-place}, from the stall of {s1-person}, {s1-post}) claims to be the seventh edition. It is printed upon {s1-paper} paper, which is not publicly available for purchase.',
+		text: 'The papers styled "The Unlit Lamp" are signed "{s1-alias}", an obvious alias. The sample we are aware of claims to be the seventh edition; it was taken on {s1-date}, upon {s1-place}. It was found on the stall of {s1-person}, {s1-post}, and is printed upon {s1-paper} paper, which is not publicly available for purchase.',
 		blanks: [
 			{ id: 's1-alias', kind: 'alias', answer: 'wick' },
 			{ id: 's1-date', kind: 'date', answer: { month: 9, day: 5 } },
@@ -16,8 +16,9 @@ export const SECTIONS: Section[] = [
 			{ id: 's1-post', kind: 'post', answer: 'bookseller' },
 			{ id: 's1-paper', kind: 'thing', answer: 'canon-laid' }
 		],
-		countersign: 'I am pleased to see that you are able to read a watermark and to reconcile one calendar with another, which has not been true of every clerk entrusted with a first file. Mr Hask\'s returns are sent down to you herewith, although you may find that they bear rather more upon later Findings than upon the next. In the matter of the press, you may think it profitable to begin with the paper and with the question of to whom it is issued. Mr Tibbs has been good enough to lend you his concordance rule and to pin a blank almanac above your desk, so that the Department need not rely upon your arithmetic a second time.',
-		releasesBox: 1
+		countersign: 'I am pleased to see that you are able to read a watermark and to reconcile one calendar with another, which has not been true of every clerk entrusted with a first file. Mr Hask\'s returns are sent down to you herewith, although you may find that they bear rather more upon later Findings than upon the next. You are cleared, from this morning, to requisition examinations and opened post; the seizure lists and the watch returns I shall keep by me a little longer, it being my experience that a clerk upon a first file is better served by two classes of record than by four. In the matter of the press, you may think it profitable to begin with the paper and with the question of to whom it is issued. Mr Tibbs has been good enough to lend you his concordance rule and to pin a blank almanac above your desk, so that the Department need not rely upon your arithmetic a second time.',
+		releasesBox: 1,
+		clears: ['examination', 'post']
 	},
 	{
 		id: 's2',
@@ -37,7 +38,9 @@ export const SECTIONS: Section[] = [
 			{ id: 's2-priest-post', kind: 'post', answer: 'curate' },
 			{ id: 's2-priest-alias', kind: 'alias', answer: 'verger' }
 		],
-		countersign: 'It would appear that a believer in the Republic, an adherent of the late King and a priest have found it possible to share a single press. I trust you will not think it improper of me to observe that Mr Hask\'s theory of the affair made provision for only the second of them.'
+		countersign: 'It would appear that a believer in the Republic, an adherent of the late King and a priest have found it possible to share a single press. I trust you will not think it improper of me to observe that Mr Hask\'s theory of the affair made provision for only the second of them. You are now cleared to requisition the seizure lists, and I send down with this a day book which I had thought it prudent to keep by me until the press was found.',
+		releasesBox: 2,
+		clears: ['seizure']
 	},
 	{
 		id: 's3',
@@ -54,13 +57,15 @@ export const SECTIONS: Section[] = [
 			{ id: 's3-giver', kind: 'person', answer: 'orrin' },
 			{ id: 's3-lodging', kind: 'place', answer: 'thrupps' }
 		],
-		countersign: 'You have now followed the paper from a veil to a handcart, from a handcart to a crypt and from a crypt to a satchel, and I am obliged to you. I must next ask you to account for a single evening of it, hour by hour; Schedule A is accordingly issued with your next Finding.'
+		countersign: 'You have now followed the paper from a veil to a handcart, from a handcart to a crypt and from a crypt to a satchel, and I am obliged to you. I must next ask you to account for a single evening of it, hour by hour; Schedule A is accordingly issued with your next Finding. You are cleared to requisition the watch returns for the purpose, and two day books of that evening, which I have held until you should have a use for them, are sent down to you herewith.',
+		releasesBox: 3,
+		clears: ['watch']
 	},
 	{
 		id: 's4',
 		numeral: 'IV',
 		title: 'The Night of the Fourteenth',
-		text: 'The return of Post 4 cannot be relied upon for the period between a quarter to eight and a quarter past nine, its watcher ({s4-watcher}) having been absent from the post and present, for the whole of that period, at {s4-pub}. The young man observed at the chapel by Post 7 is the party designated {s4-letter}, whom we identify as {s4-man}. In the porch after evensong, the fair copy of the ninth edition was passed by {s4-giver} to {s4-taker}. The movements of the parties throughout the evening are set out in Schedule A.',
+		text: 'The return of Post 4 cannot be relied upon for the period between a quarter to eight and a quarter past nine, its watcher ({s4-watcher}) having been absent from the post and present, for the whole of that period, at {s4-pub}. The young man observed at the chapel by Post 7 is the party designated {s4-letter}. We identify him as {s4-man}; and in the porch after evensong, the fair copy of the ninth edition was passed by {s4-giver} to {s4-taker}. The movements of the parties throughout the evening are set out in Schedule A.',
 		blanks: [
 			{ id: 's4-watcher', kind: 'person', answer: 'gribble' },
 			{ id: 's4-pub', kind: 'place', answer: 'ram-retort' },
@@ -69,7 +74,8 @@ export const SECTIONS: Section[] = [
 			{ id: 's4-giver', kind: 'alias', answer: 'sub-d' },
 			{ id: 's4-taker', kind: 'person', answer: 'nell' }
 		],
-		countersign: 'I have thought it proper to send for Mr Gribble. I expect that he will have a great deal to say on the subject of his evening, and I intend to give him every opportunity of saying it.'
+		countersign: 'I have thought it proper to send for Mr Gribble. I expect that he will have a great deal to say on the subject of his evening, and I intend to give him every opportunity of saying it. In the meantime I send down a standing file of Mr Hask\'s, which he has been slow to part with and which I had not thought it useful to put before you until the evening was accounted for.',
+		releasesBox: 4
 	},
 	{
 		id: 's5',
@@ -104,18 +110,18 @@ export const SECTIONS: Section[] = [
 			{ id: 's6-younger', kind: 'person', answer: 'sault' }
 		],
 		countersign: 'I note that you have left nothing out, although Mr Hask was good enough to assure me that you would. One Finding remains to be made. The documents that bear upon it were, until this morning, in Mr Hask\'s keeping, and I have thought it best to relieve him of them.',
-		releasesBox: 3
+		releasesBox: 6
 	},
 	{
 		id: 's7',
 		numeral: 'VII',
 		title: 'Subject F',
-		text: 'The party designated Subject F is {s7-f}, {s7-post} of this Department. The file upon F was opened on {s7-date} by {s7-opener}. At nine o\'clock on the night of the Fourteenth, F was in fact at {s7-true} and cannot have been at {s7-false}. The line in the return of Post 4 which asserts otherwise is, on inspection, in the hand of {s7-forger}.',
+		text: 'The party designated Subject F is {s7-f}, {s7-post} of this Department, upon whom a file was opened by {s7-opener}. That file was opened on {s7-date}. At nine o\'clock on the night of the Fourteenth, F was in fact at {s7-true} and cannot have been at {s7-false}. The line in the return of Post 4 which asserts otherwise is, on inspection, in the hand of {s7-forger}.',
 		blanks: [
 			{ id: 's7-f', kind: 'person', answer: 'sault' },
 			{ id: 's7-post', kind: 'post', answer: 'examining-clerk' },
-			{ id: 's7-date', kind: 'date', answer: { month: 9, day: 2 } },
 			{ id: 's7-opener', kind: 'person', answer: 'hask' },
+			{ id: 's7-date', kind: 'date', answer: { month: 9, day: 2 } },
 			{ id: 's7-true', kind: 'place', answer: 'mantle-court' },
 			{ id: 's7-false', kind: 'place', answer: 'crakes-yard' },
 			{ id: 's7-forger', kind: 'person', answer: 'hask' }
@@ -139,6 +145,40 @@ export const IDENTITIES: { alias: string; is: string; blanks: string[] }[] = [
 	{ alias: 'sub-d', is: 'ambrose', blanks: ['s6-author', 's6-letter'] },
 	{ alias: 'sub-f', is: 'sault', blanks: ['s7-f'] }
 ];
+
+/**
+ * Identities no Finding asks for. The Registrar reconciles them a group at a
+ * time when the clerk sends the notebook's links up; none is needed to close
+ * the file. Each group has at least three, on the same rule as a Finding.
+ */
+export const SIDE_IDENTITIES: { alias: string; is: string }[][] = [
+	[
+		{ alias: 'sub-a', is: 'crake' },
+		{ alias: 'sub-b', is: 'nell' },
+		{ alias: 'sub-e', is: 'penhallow' }
+	],
+	[
+		{ alias: 'g-barnaby', is: 'hask' },
+		{ alias: 'g-octavia', is: 'pell' },
+		{ alias: 'g-dunmow', is: 'tibbs' }
+	],
+	[
+		{ alias: 'g-josiah', is: 'crake' },
+		{ alias: 'g-jonas', is: 'varley' },
+		{ alias: 'g-jabez', is: 'vetch' }
+	],
+	[
+		{ alias: 'magpie', is: 'loake' },
+		{ alias: 'corncrake', is: 'scrape' },
+		{ alias: 'd-writer', is: 'tibbs' }
+	]
+];
+
+/** The Registrar's note when every side identity stands. */
+export const SIDE_COUNTERSIGN = 'I find that your notebook now agrees with the Registry in every identity the Registry is in a position to vouch for. I had not asked it of you, and I have thought it proper to have the fact entered upon your file.';
+
+/** Where the Registrar's return on the notebook is kept among the returns. */
+export const SIDE_RETURN = 'who';
 
 export const SECTION_BY_ID: Record<string, Section> = Object.fromEntries(SECTIONS.map((section) => [section.id, section]));
 
@@ -179,8 +219,9 @@ export const LEDGER_CELLS: LedgerCell[] = [
 	open('fenn', 21, 'thrupps'),
 	closed('fenn', 22),
 
+	// Given, so that the Schedule can be completed without knowing who D is: that is Finding VI's to settle.
 	given('sub-d', 18, 'quillet'),
-	open('sub-d', 19, 'quillet'),
+	given('sub-d', 19, 'quillet'),
 	open('sub-d', 20, 'st-vanes'),
 	open('sub-d', 21, 'st-vanes'),
 	closed('sub-d', 22),

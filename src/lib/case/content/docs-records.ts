@@ -44,7 +44,7 @@ export const RECORD_DOCUMENTS: CaseDocument[] = [
 		face: 'scrawl',
 		medium: 'pencil-soft',
 		source: { type: 'record', recordClass: 'watch', keys: ['crakes-yard', 'gribble', 'sub-a', 'sub-b'], date: { month: 9, day: 12 } },
-		heads: ['s2'],
+		heads: [],
 		particulars: "Handwritten in soft pencil throughout, a scrawl.",
 		body: `# Post 4. [[crakes-yard|Crake's yard]]. 12 Tallow, Inkday
 
@@ -65,7 +65,7 @@ I am to say also that the loft leaks.
 		form: 'hand',
 		face: 'level',
 		source: { type: 'record', recordClass: 'watch', keys: ['st-vanes', 'scrape', 'sub-b', 'sub-d', 'sub-e', 'sub-f'], date: { month: 9, day: 14 } },
-		heads: ['s3', 's4', 's6', 's7'],
+		heads: ['s4', 's6', 's7'],
 		particulars: 'Handwritten in ink throughout, small and level. No line added or amended.',
 		body: `# Post 7. [[st-vanes|St Vane's chapel]]. 14 Tallow, Kilnday. They call it Sunday here and ring for it.
 
@@ -138,7 +138,7 @@ Q. You fought at the barricade in Year One.
 A. I did. I have the medal. I should like to know what else I got.
 
 Q. The night of the fourteenth.
-A. I was at my stone till the half after eight, washing the forme. Then I shut and went over to [[ram-retort|the Ram and Retort]] and stayed till I had settled. Ask them. Ask [[d-own-man|your own man]]: he was there before me and he was there when I left. My girl came in with the cart a little before ten.
+A. I was at my stone till the half after eight, washing the forme. Then I shut and went over to [[ram-retort|the Ram and Retort]] and stayed till I had settled. Ask them. Ask [[d-own-man|your own man]]: he was there before me. My girl came in with the cart a little before ten.
 
 Q. A person came to your yard door at nine and spoke with you.
 A. At nine I was looking at the bottom of a pot. Nobody came. Nobody comes to a printer's on a Sunday night but the bailiffs and you.
@@ -264,11 +264,11 @@ A. There are papers in every room. Paper is what [[liberty|the Liberty]] has in 
 		face: 'machine-9',
 		wear: ['pinned'],
 		source: { type: 'record', recordClass: 'seizure', keys: ['crakes-yard', 'crake', 'nell', 'marl'], date: { month: 9, day: 18 } },
-		heads: ['s2', 's3', 's6'],
+		heads: ['s3', 's6'],
 		particulars: 'Typewritten. The o is filled. One item is entered separately and pinned behind.',
 		body: `# Things seized at [[crakes-yard|Crake's yard]]. 18 Tallow, Bellday.
 
-1. One forme, standing on the stone, being the whole of Number Eight of [[unlit-lamp|the Unlit Lamp]]. Wet.
+1. One forme, standing on the stone, being the whole of Number Eight of [[unlit-lamp|the Unlit Lamp]]. Dry.
 
 2. Four reams, unopened. [[canon-laid|Canon laid]], bell mark.
 
@@ -508,7 +508,9 @@ He then drew a twelfth card, which you have not asked for and which is not relea
 export const PERSONAL_DOCUMENTS: CaseDocument[] = [
 	personalFile('loake', 'LOAKE, Phineas', [], `Bookseller, [[bleed-bridge|Bleed Bridge]]. Lost eye in Year One, circumstances unconfirmed.
 
-Sells almanacs, ballads, concordances and other miscellany. Holds stock.`),
+Sells almanacs, ballads, concordances and other miscellany. Holds stock.
+
+Has been of service to this Department since Year 27, upon the stalls of the bridge. Is paid two shillings, and the remainder at the cook-shop.`),
 	personalFile('crake', 'CRAKE, Josiah', ['s2'], `Master printer, [[tallowdrip|Tallowdrip]]. Fought at the [[bleed-bridge|Bleed Bridge]] barricade in Year One. Has voted in every election held.
 
 In Year 30 was heard to say in [[ram-retort|the Ram and Retort]] that he had not pulled down one carriage to be run over by another.
@@ -529,8 +531,6 @@ Is understood to hold that [[church|the Church]]'s blessing of the Authority is 
 
 Resident in [[liberty|the Liberty]]. The [[bishop|Bishop]] has not proceeded beyond admonition.`),
 	personalFile('ambrose', 'AMBROSE, Hesper, Dr', ['s6'], `[[lect-juris|Lecturer in Jurisprudence]], [[quillet|the Quillet]]. Appointed Year 22 on [[d-dean|the Dean]]'s nomination.
-
-Formerly SAULT: see the [[names-register|Nomenclatorial Register]], entry 4417.
 
 In Year 24 applied for leave to marry a lecturer of the same Faculty. The application lapsed upon his removal from it. No further application on file.
 

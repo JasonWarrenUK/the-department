@@ -83,7 +83,7 @@ export const UI_TEXT = {
 			"paragraphs": [
 				"Whilst you will be handed some documents, most of the evidence is held in the Registry and needs to be asked for.",
 				"### The Card Index\nHolds registers, lists, day books and files. Look up any term: a surname, a street, an institution, a thing (a full name works too). Each document it finds is laid out as a card below the index. Click a card to add its document to your Intray. You can also click a slip in your Tray and look it up from there.",
-				"### The Requisition Slip\nFetches the Department's own records: watch returns, examinations, opened post and seizure lists. You do not know their titles, so you describe the one you want with a record class along with a person, a place or a date. If several records fit, you'll need to add a detail."
+				"### The Requisition Slip\nFetches the Department's own records, which are not in the Card Index. They are kept by class, and the Registrar clears you for a class when she countersigns a Finding. You do not know their titles, so you describe the one you want with a record class along with a person, a place or a date. If several records fit, you'll need to add a detail."
 			]
 		},
 		"compare": {
@@ -98,7 +98,8 @@ export const UI_TEXT = {
 			"paragraphs": [
 				"Select words in any document and press \"Note Selected Prose\"; the passage is copied here with a link back and stays highlighted in the document.",
 				"\"Inventory of Aliases\" lists cover names, descriptions, initials and given names that appear on their own. Your answer is then written beside those words in every document.",
-				"Your links are in pencil. When the Finding itself states one of these identities and the Registrar confirms it, that one is written in ink."
+				"Your links are in pencil. When the Finding itself states one of these identities and the Registrar confirms it, that one is written in ink.",
+				"\"Send Up for Reconciliation\" sends your links to the Registrar. She checks the ones the Registry can vouch for, in groups, and writes those in ink too. No Finding depends on them."
 			]
 		},
 		"intray": {
@@ -114,7 +115,7 @@ export const UI_TEXT = {
 		"fill": "**Open the Finding**\nIt is a form with gaps; you can fill each gap with slips from your Tray.",
 		"send": "**Send the Finding Up to the Registrar**\nThe Registrar will check your Finding and confirm (or deny) your conclusions.",
 		"registry": "**Open the Registry and Search the Card Index**\nFinding I is countersigned and new documents are in your Intray. From here on, much of the information you require has to be fetched.",
-		"requisition": "**Send a Requisition Slip Down**\nWatch returns, examinations, opened post and seizure lists are not in the Card Index; they come by Requisition Slip, lower down in the Registry.",
+		"requisition": "**Send a Requisition Slip Down**\nThe Department's own records are not in the Card Index; the classes you're cleared for come by Requisition Slip, lower down in the Registry.",
 		"board": "**Attend to the Board**\nThe faces you marked are pinned there as cards. Each card has three gaps to fill from your Tray."
 	},
 	"labels": {
@@ -244,6 +245,7 @@ export const UI_TEXT = {
 			"fromThisSearch": "this search",
 			"withdrawnToTheRegistrarSStrongroom": "Withdrawn to the Registrar's strongroom",
 			"requisitionSlip": "Requisition Slip",
+			"noClassCleared": "No class of record cleared",
 			"forWatchReturnsExaminationsOpenedPost": "Particulars may be left blank if necessary.",
 			"classOfRecord": "Record Class",
 			"personOrCoverName": "Name or Alias",
@@ -297,7 +299,8 @@ export const UI_TEXT = {
 			"writeItDown": "Finish This Note",
 			"yourOwnNote": "Your own note",
 			"strikeOut": "Strike Out",
-			"orANoteOfYourOwn": "a note of your own"
+			"orANoteOfYourOwn": "a note of your own",
+			"sendUpForReconciliation": "Send Up for Reconciliation"
 		},
 		"Help": {
 			"help": "Assistance",
@@ -447,6 +450,7 @@ export const UI_TEXT = {
 		"requisitionDead": "No {kind} is filed under {details}.",
 		"requisitionConflict": "Each detail is good on its own, but not in this combination.",
 		"requisitionVague": "You must specify at least one detail besides the class.",
+		"requisitionUncleared": "You are not cleared for this class of record.",
 		"indexNothing": "Nothing is filed under \"{word}\".",
 		"indexFound": "Filed under \"{word}\": {n} added to the cards below.",
 		"indexAlready": "You already have the record for \"{word}\".",
@@ -515,6 +519,13 @@ export const UI_TEXT = {
 			"post": "position",
 			"body": "body/house",
 			"thing": "item"
+		},
+		"slipSorts": {
+			"general": "In General",
+			"house": "Houses",
+			"designation": "Designations",
+			"given": "Given Names",
+			"description": "Descriptions"
 		},
 		"emptyGap": {
 			"person": "No persons yet in your tray",
