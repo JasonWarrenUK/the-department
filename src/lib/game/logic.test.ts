@@ -363,6 +363,20 @@ describe('the Registry', () => {
 		expect(unsearched.pulled).not.toContain('strongroom-notice');
 	});
 
+	it("gives every Registrar's notice a document of the card index to answer for, held back and sent in no box", () => {
+		const notices = DOCUMENTS.filter((document) => document.source.type === 'notice');
+		expect(notices.length).toBeGreaterThan(0);
+		for (const notice of notices) {
+			const gate = notice.source.type === 'notice' ? notice.source.gate : '';
+			const held = DOCUMENTS.filter((document) => document.source.type === 'index' && document.source.gate === gate && document.source.box === undefined);
+			expect(held.length, notice.id).toBeGreaterThan(0);
+			// Its card on the counter is what sends the notice.
+			const save = fixtures.startedSave();
+			logic.searchIndex(save, held[0].source.type === 'index' ? held[0].source.terms[0] : '');
+			expect(logic.releaseNotices(save, gate), notice.id).toEqual([notice.id]);
+		}
+	});
+
 	it("files the Registrar's notice in the Lamp File under the Finding it follows", () => {
 		const save = fixtures.startedSave();
 		save.countersigned.push('s1', 's2', 's3', 's4', 's5');
