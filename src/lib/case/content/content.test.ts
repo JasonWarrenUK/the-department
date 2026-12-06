@@ -104,7 +104,7 @@ describe('the case content', () => {
 	it('uses the machine from the cupboard for one late paper and no other', () => {
 		const typed = DOCUMENTS.filter((document) => document.face === 'machine-17');
 		expect(typed.map((document) => document.id)).toEqual(['unsigned-note']);
-		expect(typed[0].source).toEqual({ type: 'box', box: 3 });
+		expect(typed[0].source).toEqual({ type: 'box', box: 6 });
 	});
 
 	it('gives the full name of no machine-holder outright', () => {

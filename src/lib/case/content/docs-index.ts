@@ -33,7 +33,7 @@ Drawn for St Vane's by [[d-curate|the curate]], [[penhallow|Fr A. Penhallow]], o
 		shelf: 'Laws and instruments',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['injunction', 'injunction touching the paper of the diocese', 'injunction touching paper', 'injunction of 1797', 'paper of the diocese'] },
+		source: { type: 'index', terms: ['injunction', 'injunction touching the paper of the diocese', 'injunction touching paper', 'injunction of 1797', 'paper of the diocese', 'stationery office', 'diocesan stationery office'] },
 		heads: [],
 		particulars: 'A Registry copy, typed without flaw, of an instrument kept by [[diocese|the Diocese]].',
 		body: `# [[paper-injunction|An Injunction Touching the Paper of the Diocese]]
@@ -68,7 +68,7 @@ IX. This Injunction to be read in every vestry of the Diocese upon the first Sun
 		form: 'typed',
 		face: 'machine-3',
 		wear: ['pinned'],
-		source: { type: 'index', terms: ['kalendar', 'kalendar of the feasts', 'ecclesiastical calendar', 'feasts', 'feast', 'michaelmas', 'trinity', 'octave', 'vigil', 'feria', 'easter'] },
+		source: { type: 'index', terms: ['kalendar', 'kalendar of the feasts', 'ecclesiastical calendar', 'feasts', 'feast', 'michaelmas', 'trinity', 'octave', 'vigil', 'feria', 'easter'], gate: 's6' },
 		heads: ['s7'],
 		particulars: 'A Registry copy, typed without flaw, of a table kept by [[diocese|the Diocese]]. Pinned to it: a paper tape, printed, in a slide.',
 		body: `# [[kalendar|A Kalendar of the Feasts]]
@@ -122,7 +122,7 @@ The tape sets out the moveable year from Septuagesima. It is to be slid until Ea
 		shelf: 'Laws and instruments',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['paschal canon', 'paschal', 'paschal term', 'easter day'] },
+		source: { type: 'index', terms: ['paschal canon', 'paschal', 'easter day'], gate: 's6' },
 		heads: ['s7'],
 		particulars: 'A Registry copy, typed without flaw, of an instrument kept by [[diocese|the Diocese]].',
 		body: `# [[paschal-canon|The Paschal Canon]]
@@ -151,7 +151,7 @@ VIII. The moveable feasts are hung upon Easter Day as [[kalendar|the Kalendar]] 
 		shelf: 'Laws and instruments',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['paschal letter', 'paschal letters'] },
+		source: { type: 'index', terms: ['paschal letter', 'paschal letters'], gate: 's6' },
 		heads: ['s7'],
 		particulars: 'A Registry copy, typed without flaw, of a letter of [[diocese|the Diocese]]. Annotated in pencil.',
 		body: `# [[paschal-letter|A Paschal Letter]]
@@ -267,7 +267,7 @@ Journeyman: one, a [[compositor|compositor]], not named in the licence, being un
 
 [[marl|MARL]], Ezekiel, [[compositor|compositor]]. Set the last [[royal-proclamation|Royal Proclamation]] and, it is said, kept the forme. Discharged without pension, having declined the Oath to [[republic|the Republic]]. Reason given: "I have taken one oath and it is not worn out."
 
-[[nance|NANCE, Thos.]], [[proof-reader|reader]]. Took the Oath twice, to be safe. Retained.`
+[[nance|NANCE, Thos.]], [[proof-reader|reader for the press]]. Took the Oath twice, to be safe. Retained.`
 	},
 	{
 		id: 'matriculation',
@@ -309,8 +309,8 @@ Believed to go about in the army greatcoat of a brother, since deceased at the f
 		shelf: 'Day books',
 		form: 'hand',
 		face: 'crabbed',
-		source: { type: 'index', terms: ['thrupp', 'coyle', 'sump stairs', "thrupp's", 'lodging-house', 'lodging house'] },
-		heads: ['s3', 's4'],
+		source: { type: 'index', terms: ['thrupp', 'coyle', 'sump stairs', "thrupp's", 'lodging-house', 'lodging house'], gate: 's3', box: 3 },
+		heads: ['s4'],
 		particulars: "The licence is a printed form. The door-book leaves are handwritten in ink, a rough hand, and dated by the old reckoning.",
 		body: `# Lodging-house licence No. 77
 
@@ -416,7 +416,7 @@ Resolved: to refer upward, the Department having greater powers at their disposa
 		form: 'typed',
 		face: 'machine-9',
 		wear: ['pinned'],
-		source: { type: 'index', terms: ['garrick', 'canon sump', 'looking-glass', 'the looking-glass'] },
+		source: { type: 'index', terms: ['garrick', 'canon sump', 'looking-glass', 'the looking-glass'], gate: 's4', box: 4 },
 		heads: ['s5'],
 		likenesses: ['lk-g', 'lk-g2'],
 		particulars: "Typewritten. The o is filled. Pinned to it: an engraving cut from a society sheet, the [[looking-glass|Ossmary Looking-Glass]], titled \"Citizen G__k's Thursday\". Annotated in red pencil.",
@@ -450,7 +450,7 @@ The engraving attached shows the hostess, and beside her a learned gentleman of 
 		face: 'block',
 		stock: 'ledger',
 		medium: 'pencil-hard',
-		source: { type: 'index', terms: ['quode', 'lodge', 'lodge book', 'the lodge', 'the quillet', 'quillet'] },
+		source: { type: 'index', terms: ['quode', 'lodge', 'lodge book', 'the lodge', 'the quillet', 'quillet'], gate: 's3', box: 3 },
 		heads: ['s4', 's5', 's6'],
 		particulars: 'Handwritten throughout in block capitals, hard black pencil. The sevens are hooked. "GENT." is written for gentleman.',
 		body: `# LODGE BOOK. KEPT BY [[quode|S. QUODE]], [[porter|PORTER]]
@@ -462,7 +462,7 @@ The engraving attached shows the hostess, and beside her a learned gentleman of 
 
 [[tolladay|PROF. TOLLADAY]] IN ALL DAY. SENT FOR COAL TWICE.
 
-[[ambrose|DR AMBROSE]] IN FROM 09.10. OUT 19.20 ON FOOT, VEILED, TOWARD [[liberty|THE LIBERTY]]. IN 21.25.
+[[ambrose|DR AMBROSE]] IN FROM 09.10. OUT 19.20 ON FOOT. IN 21.25.
 
 [[vetch|MR VETCH]] OUT 12.00, IN 12.07, HAVING FORGOT HIS HAT.
 
@@ -474,7 +474,7 @@ GATE OF [[quillet|THE QUILLET]] LOCKED 22.00. ALL GENT. AND LADIES ACCOUNTED SAV
 		shelf: 'Registers and lists',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['linnet', 'informants', 'payments', 'magpie', 'corncrake'] },
+		source: { type: 'index', terms: ['linnet', 'informants', 'payments'] },
 		heads: ['s5'],
 		particulars: 'Typed without flaw. Names are never entered in this book.',
 		body: `# Informants' Payments, Tallow quarter (extract)
@@ -494,7 +494,7 @@ GATE OF [[quillet|THE QUILLET]] LOCKED 22.00. ALL GENT. AND LADIES ACCOUNTED SAV
 		face: 'block',
 		medium: 'pencil-hard',
 		wear: ['pinned'],
-		source: { type: 'index', terms: ['linnet', 'law supper'] },
+		source: { type: 'index', terms: ['linnet'] },
 		heads: ['s5', 's6'],
 		likenesses: ['lk-p1', 'lk-p2', 'lk-p3', 'lk-p4'],
 		particulars: 'Handwritten throughout in block capitals, hard black pencil. The sevens are hooked. "GENT." is written for gentleman. Pinned to it: a group photograph, mounted on card.',
@@ -539,7 +539,7 @@ The information received is filed herewith. It is unsigned, as the best informat
 		form: 'typed',
 		face: 'machine-14',
 		stock: 'flimsy',
-		source: { type: 'index', terms: ['varley', 'information received'] },
+		source: { type: 'index', terms: ['varley', 'information received'], gate: 's4' },
 		heads: ['s5'],
 		particulars: "Typewritten on a Department-pattern machine. The a strikes high; the w prints faint. Paper: Department copy-flimsy. Unsigned.",
 		body: `# To the [[department|Department of Continuance]]
@@ -597,7 +597,7 @@ Head Sworn: yes
 
 Persons Entered: 4
 
-Struck Off: 2
+Struck Off: none
 
 ### Of the House at Standardisation
 
@@ -620,7 +620,7 @@ RY 19. The daughter Hesper takes by deed the part AMBROSE, "being my mother's an
 		face: 'fist',
 		stock: 'watch-blue',
 		medium: 'pencil-soft',
-		source: { type: 'index', terms: ['bleed bridge', 'bridge watch', 'loake', 'lanyard'] },
+		source: { type: 'index', terms: ['bleed bridge', 'bridge watch', 'loake', 'lanyard'], gate: 's2', box: 2 },
 		heads: ['s3', 's4'],
 		particulars: "Handwritten in pencil, a heavy fist. Paper: Watch issue, blue-lined. Dated by the old reckoning.",
 		body: `# Day book, [[bleed-bridge|Bleed Bridge]]
@@ -769,6 +769,8 @@ Allowance to the clerks' room: one scuttle a day from 1 Smoke to 30 Rime. {{+Not
 
 The scuttle of the clerks' room has been found full on four mornings when no coal was issued. Mr Tibbs states that it is the same coal each morning and that he is careful with it.
 
+One scuttle weekly is drawn out of season upon the vote for information and is not entered above. It is left at [[st-brannoc|St Brannoc by the Retorts]], a former ringer of that church having kept the key of the ringing-chamber.
+
 Resolved: that the scuttle be looked into.
 
 ! [^1] requisitions made/requisitions granted`
@@ -793,13 +795,14 @@ To the thirty-first the [[registrar|Registrar]] replied that it would be a matte
 	},
 	{
 		id: 'watch-conduct',
+		annotators: ['registry-stationery'],
 		title: 'Bridge Watch conduct sheet: Lanyard',
 		shelf: 'The establishment',
 		form: 'typed',
 		face: 'machine-3',
 		source: { type: 'index', terms: ['lanyard', 'constable', 'constables', 'conduct sheet'] },
 		heads: [],
-		particulars: "A Registry copy, typed without flaw, of the Watch's own sheet.",
+		particulars: "A Registry copy, typed without flaw, of the Watch's own sheet. Annotated in ink.",
 		body: `# Conduct sheet
 ## [[bridge-watch|Bridge Watch]]
 
@@ -809,9 +812,9 @@ Beat: [[bleed-bridge|Bleed Bridge]], both footways.
 
 ### Service Record
 
-Fined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. Pays the shilling. Dates as before.
+Fined one shilling in each of Years 28, 29 and 30 for dating his reports by the old reckoning. {{+pays each time, continues to date as before}}
 
-Has pulled eleven persons out of [[lye|the Lye]]. Asked nothing for it. Was given a certificate, dated by the Republican calendar, which he has not hung.
+Has pulled eleven persons out of [[lye|the Lye]]. Asked nothing for it. Was given a certificate, dated by the Republican calendar {{+allegedly stored in his loft}}
 
 ### Injunctions & Recommendations
 
@@ -948,6 +951,8 @@ Every house bearing such a name to be standardised to one part, and the standard
 The part retained to be chosen by the head of the house within thirty days of notice.
 
 In default of choice, the registering officer to choose. {{+generally chooses the shorter}}
+
+A member of the house of full age to be permitted, within the same thirty days, to elect the other part, and to be entered as a house of their own.
 
 ## ON THE RESUMPTION OF A PART PREVIOUSLY DISCARDED
 
@@ -1400,7 +1405,19 @@ Kinds: shop; stall
 
 Licensed: 41
 
-On [[bleed-bridge|Bleed Bridge]]: 9 {{+the Watch counts 12}}`
+In [[quillet|the Quillet]]: 13
+
+In [[tallowdrip|Tallowdrip]]: 12
+
+In [[canon-sump|Canon Sump]]: 4
+
+In [[liberty|St Vane's Liberty]]: 4
+
+In [[scrivel-hook|Scrivel Hook]]: 2
+
+In [[retorts|the Retorts]]: 1
+
+On [[bleed-bridge|Bleed Bridge]]: {{9=>}} {{+~13}} {{+~27}} {{+5}}`
 	},
 	{
 		id: 'card-salons',
@@ -1469,6 +1486,82 @@ Appointed By: the [[bishop|Bishop]]
 Duties: the choir; the order of service
 
 Sits On: [[committee-of-letters|Committee of Letters]] {{+for the Church}}`
+	},
+	{
+		id: 'card-incumbent',
+		title: "Incumbent of St Vane's",
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ["incumbent of st vane's", 'incumbent of st vanes'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw.',
+		body: `# Registry Card: [[incumbent|INCUMBENT OF ST VANE'S]]
+
+## Office
+
+Of: [[st-vanes|St Vane's]], [[liberty|St Vane's Liberty]]
+
+Appointed By: the [[bishop|Bishop]]
+
+Tenure: for life`
+	},
+	{
+		id: 'card-st-audrey',
+		title: 'St Audrey, Scrivel Hook',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['st audrey', 'st audrey, scrivel hook'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw.',
+		body: `# Registry Card: [[st-audrey|ST AUDREY, SCRIVEL HOOK]]
+
+## Church
+
+Quarter: [[scrivel-hook|Scrivel Hook]]
+
+Diocese: [[diocese|Diocese of Ossmary]]
+
+Congregation: 260
+
+Attended Chiefly By: officers of the ministries`
+	},
+	{
+		id: 'card-crown-wove',
+		title: 'Crown wove',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['crown wove'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw.',
+		body: `# Registry Card: [[crown-wove|CROWN WOVE]]
+
+## Paper
+
+Kind: wove, crown size
+
+Sold By: any stationer
+
+Used For: correspondence; forms`
+	},
+	{
+		id: 'card-looking-glass',
+		title: 'Ossmary Looking-Glass',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['looking-glass', 'the looking-glass', 'ossmary looking-glass'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw.',
+		body: `# Registry Card: [[looking-glass|OSSMARY LOOKING-GLASS]]
+
+## Periodical
+
+Kind: weekly; illustrated
+
+Licensed By: [[committee-of-letters|Committee of Letters]]`
 	},
 	{
 		id: 'card-night-porter',
@@ -1550,6 +1643,8 @@ Tables Kept: 14 {{+the war is not tabulated}}`
 
 Quarter: [[scrivel-hook|Scrivel Hook]]
 
+### Notable Addresses
+
 No. 9: [[department|Department of Continuance]]
 
 ## Entrances
@@ -1600,7 +1695,7 @@ Of: [[ossmary|Ossmary]]
 
 Contains: [[chancery-row|Chancery Row]]; [[mantle-court|Mantle Court]]; the ministries
 
-Ministries: 7 {{+8 by the Registry's reckoning}}`
+Ministries: 7 {{+8}}`
 	},
 	{
 		id: 'card-ossmary',
@@ -1904,7 +1999,7 @@ For hearing a toast and not reporting it within three days: as for drinking. {{+
 		shelf: 'Laws and instruments',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['measures and days', 'measures and days act', 'rationalisation act', 'rationalisation', 'calendar', 'modern calendar', 'rational time', 'measures'] },
+		source: { type: 'index', terms: ['measures and days', 'measures and days act', 'rationalisation act', 'rationalisation', 'calendar', 'modern calendar', 'measures'] },
 		heads: [],
 		particulars: "A Registry-issue index card, typed without flaw. Annotated in pencil.",
 		body: `# [[measures-act|MEASURES AND DAYS (RATIONALISATION) ACT]], RY 2

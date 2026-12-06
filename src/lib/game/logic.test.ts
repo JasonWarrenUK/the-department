@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DOCUMENTS, PERSONS, PERSON_BY_ID, RELATIONS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
 import * as fixtures from '../../../tests/fixtures/logic';
-import { HINTS, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
+import { HINTS, IDENTITIES, SIDE_IDENTITIES, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
 import * as logic from './logic';
 import { slipLabel } from './markup';
 
@@ -57,11 +57,43 @@ describe('the Registrar', () => {
 			expect(parts.flat().length).toBe(section.blanks.length);
 			for (const part of parts) expect(part.length, section.id).toBeGreaterThanOrEqual(3);
 		}
-		expect(logic.ledgerParts()).toEqual([['crake'], ['nell'], ['fenn'], ['sub-d'], ['penhallow', 'sub-f']]);
+		expect(logic.ledgerParts()).toEqual([['crake'], ['nell'], ['fenn'], ['sub-d', 'penhallow', 'sub-f']]);
 		const save = fixtures.startedSave();
 		save.report['s1-alias'] = 'wick';
 		expect(logic.submitSection(save, 's1')).toMatchObject({ outcome: 'incomplete', ticked: 0 });
 		expect(save.ticked).toEqual([]);
+	});
+
+	it('reconciles the side identities from the notebook in groups of three or more, and needs none of them (Jason, 2026-12-05)', () => {
+		const stated = IDENTITIES.map((identity) => identity.alias);
+		for (const group of SIDE_IDENTITIES) {
+			expect(group.length).toBeGreaterThanOrEqual(3);
+			for (const identity of group) {
+				expect(SLIPS.find((slip) => slip.id === identity.alias)?.kind, identity.alias).toBe('alias');
+				expect(logic.LINKABLE_KINDS, identity.is).toContain(SLIPS.find((slip) => slip.id === identity.is)?.kind);
+				expect(stated, identity.alias).not.toContain(identity.alias);
+			}
+		}
+
+		const save = fixtures.startedSave();
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', ticked: 0 });
+		const [first] = SIDE_IDENTITIES;
+		for (const identity of first) save.slips.push(identity.alias, identity.is);
+		logic.linkSlips(save, first[0].alias, first[0].is);
+		logic.linkSlips(save, first[1].alias, first[1].is);
+		expect(logic.submitIdentities(save).ticked).toBe(0);
+		logic.linkSlips(save, first[2].alias, first[0].is);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'near', ticked: 0 });
+		expect(logic.inkedIdentities(save)).toEqual({});
+		logic.linkSlips(save, first[2].alias, first[2].is);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'progress', ticked: 1 });
+		expect(logic.inkedIdentities(save)).toEqual(Object.fromEntries(first.map((identity) => [identity.alias, identity.is])));
+
+		const closed = fixtures.startedSave();
+		fixtures.playThrough(closed);
+		expect(closed.ended).toBe(true);
+		expect(closed.reconciled).toEqual([]);
+		for (const identity of SIDE_IDENTITIES.flat()) expect(closed.slips, identity.alias).toContain(identity.alias);
 	});
 
 	it('says whether what remains is close or far, and never which point is wrong', () => {
@@ -190,7 +222,7 @@ describe('the Registry', () => {
 	it('finds a head whatever its case, article or possessive, and inside a fuller phrase', () => {
 		const save = fixtures.startedSave();
 		expect(ids(logic.searchIndex(save, ' Canon Laid. ').found)).toEqual(['allocation']);
-		expect(ids(logic.searchIndex(save, 'The Quillet').found)).toEqual(['lodge-book']);
+		expect(ids(logic.searchIndex(save, 'The Quillet').withdrawn)).toEqual(['lodge-book']);
 		expect(ids(logic.searchIndex(save, 'Josiah Crake').found)).toEqual(['licence-register', 'names-crake']);
 		expect(ids(logic.searchIndex(save, "Crake's yard").found)).toEqual(['licence-register', 'names-crake']);
 		expect(ids(logic.searchIndex(save, 'canon laid paper').found)).toEqual(['allocation']);
@@ -255,6 +287,32 @@ describe('the Registry', () => {
 		expect(nothing).toEqual([]);
 	});
 
+	it('never files a word under one document alone when that document is the only place the word is read (Jason, 2026-12-05)', () => {
+		// A head the clerk can only have read in the one document it finds would lead nowhere new, so it must find a second.
+		// A document's own title and opening heading are exempt: the clerk sees those only once the document is in hand.
+		const save = { ...fixtures.startedSave(), countersigned: SECTIONS.map((section) => section.id) };
+		const padded = (text: string): string => ` ${logic.normaliseTerm(text)} `;
+		const readIn = (document: (typeof DOCUMENTS)[number]): string => {
+			const text = logic.documentText(document).split('\n').filter((line) => !line.startsWith('# '));
+			return padded(text.slice(1).join('\n'));
+		};
+		const texts = new Map(DOCUMENTS.map((document) => [document.id, readIn(document)]));
+		const findings = padded(SECTIONS.map((section) => `${section.text} ${section.countersign ?? ''}`).join('\n'));
+		const heads = [
+			...DOCUMENTS.flatMap((document) => (document.source.type === 'index' ? document.source.terms : [])),
+			...SLIPS.filter((slip) => slip.kind !== 'alias').map((slip) => logic.slipHead(slip.kind, slipLabel(slip.id, fixtures.tokens, 0)))
+		];
+		const deadEnds = [...new Set(heads)].filter((head) => {
+			const result = logic.searchIndex(structuredClone(save), head);
+			const found = [...result.found, ...result.withdrawn].map((document) => document.id);
+			if (found.length !== 1) return false;
+			const word = ` ${logic.normaliseTerm(head)} `;
+			const readWhere = DOCUMENTS.filter((document) => texts.get(document.id)!.includes(word)).map((document) => document.id);
+			return readWhere.length > 0 && readWhere.every((id) => id === found[0]) && !findings.includes(word);
+		});
+		expect(deadEnds).toEqual([]);
+	});
+
 	it('finds something for every slip that is not a mystery, from the word its look-up button asks for', () => {
 		// A cover name, a description, a set of initials or a loose given name is something the clerk is meant to work out, so the index holds nothing under it.
 		const nothing = SLIPS.filter((slip) => slip.kind !== 'alias')
@@ -269,7 +327,8 @@ describe('the Registry', () => {
 	it('finds the same cards from a slip as from the plain word typed', () => {
 		const ids = (term: string): string[] => logic.searchIndex(fixtures.startedSave(), term).found.map((document) => document.id);
 		expect(ids(logic.slipHead('person', 'Crake (Nell)'))).toEqual(ids('crake'));
-		expect(ids(logic.slipHead('body', 'the house of Garrick-Thorne'))).toEqual(ids('garrick'));
+		// A doubled house is looked up by both its parts, so it finds both houses entered at its division.
+		expect(ids(logic.slipHead('body', 'the house of Garrick-Thorne'))).toEqual([...new Set([...ids('garrick'), ...ids('thorne')])]);
 		// Only its own card: the bare "No. 9" does not turn up the register of machines.
 		expect(ids(logic.slipHead('place', 'No. 9 Chancery Row'))).toEqual(['card-chancery-row']);
 		expect(ids('No. 9')).toEqual(['service-9', 'issue-9']);
@@ -292,8 +351,78 @@ describe('the Registry', () => {
 		expect(ids(logic.searchIndex(save, '4417').found)).toEqual(['names-register']);
 	});
 
-	it('releases a record only when the slip means one record', () => {
+	it("sends the Registrar's notice to the Intray when a countersignature frees a card already on the counter (Jason, 2026-12-05)", () => {
+		const searched = fixtures.startedSave();
+		logic.searchIndex(searched, '4417');
+		expect(logic.releaseNotices(searched, 's5')).toEqual(['strongroom-notice']);
+		expect(searched.pulled).toContain('strongroom-notice');
+		expect(searched.read).not.toContain('strongroom-notice');
+
+		const unsearched = fixtures.startedSave();
+		expect(logic.releaseNotices(unsearched, 's5')).toEqual([]);
+		expect(unsearched.pulled).not.toContain('strongroom-notice');
+	});
+
+	it("files the Registrar's notice in the Lamp File under the Finding it follows", () => {
 		const save = fixtures.startedSave();
+		save.countersigned.push('s1', 's2', 's3', 's4', 's5');
+		save.ledgerSigned = true;
+		const shelved = logic.cabinet(save, ['strongroom-notice']);
+		expect(shelved.lampFile.map((entry) => [entry.section, entry.ids])).toEqual([['s5', ['strongroom-notice']]]);
+		expect(shelved.referenceMaterials).toEqual([]);
+	});
+
+	it('clears the clerk for no class of record at first, and for each as its Finding is countersigned', () => {
+		const save = fixtures.startedSave();
+		expect(logic.clearedClasses(save)).toEqual([]);
+		expect(logic.requisition(save, 'examination', ['loake'])).toEqual({ status: 'uncleared' });
+		expect(save.pulled).not.toContain('exam-loake');
+		save.countersigned.push('s1');
+		expect(logic.clearedClasses(save)).toEqual(['examination', 'post']);
+		expect(logic.requisition(save, 'examination', ['loake'])).toMatchObject({ status: 'released' });
+		expect(logic.requisition(save, 'seizure', ['thrupps'])).toEqual({ status: 'uncleared' });
+		save.countersigned.push('s2', 's3');
+		expect([...logic.clearedClasses(save)].sort()).toEqual(['examination', 'post', 'seizure', 'watch']);
+	});
+
+	it('issues no Finding that a document bears on before the document can be had', () => {
+		const issuedAt = (sectionId: string): number => SECTIONS.findIndex((section) => section.id === sectionId);
+		const early: string[] = [];
+		for (const document of DOCUMENTS) {
+			const source = document.source;
+			// The Finding whose countersignature makes the document available: none for what is open from the start.
+			const after = source.type === 'record' ? SECTIONS.find((section) => section.clears?.includes(source.recordClass))?.id : source.type === 'index' ? source.gate : source.type === 'box' ? SECTIONS.find((section) => section.releasesBox === source.box)?.id : undefined;
+			if (!after) continue;
+			for (const head of document.heads) if (issuedAt(head) <= issuedAt(after)) early.push(`${document.id} bears on ${head} but waits on ${after}`);
+		}
+		expect(early).toEqual([]);
+	});
+
+	it('sends down in its box a document held back from the card index, and takes its card off the counter', () => {
+		const save = fixtures.startedSave();
+		expect(ids(logic.searchIndex(save, 'bleed bridge').withdrawn)).toEqual(['bridge-book']);
+		expect(save.indexCards.map((card) => card.document)).toContain('bridge-book');
+		save.countersigned.push('s1');
+		for (const blank of SECTIONS[1].blanks) save.report[blank.id] = blank.answer;
+		const verdict = logic.submitSection(save, 's2');
+		expect(verdict.released).toEqual(['bridge-book']);
+		expect(save.indexCards.map((card) => card.document)).not.toContain('bridge-book');
+		expect(logic.cabinet(save, ['bridge-book']).lampFile).toEqual([{ section: 's3', current: true, ids: ['bridge-book'] }]);
+	});
+
+	it('gives every countersignature before the last something to send down or a class to clear', () => {
+		const save = fixtures.startedSave();
+		const empty: string[] = [];
+		for (const section of SECTIONS.slice(0, -1)) {
+			const gated = DOCUMENTS.some((document) => document.source.type === 'index' && document.source.gate === section.id);
+			if (section.releasesBox === undefined && !section.clears?.length && !gated) empty.push(section.id);
+			if (section.releasesBox !== undefined) expect(logic.releaseBox(save, section.releasesBox).length, section.id).toBeGreaterThan(0);
+		}
+		expect(empty).toEqual([]);
+	});
+
+	it('releases a record only when the slip means one record', () => {
+		const save = fixtures.clearedSave();
 		expect(logic.requisition(save, 'watch', []).status).toBe('vague');
 		expect(logic.requisition(save, 'watch', ['crakes-yard'])).toEqual({ status: 'several', count: 2 });
 		expect(logic.requisition(save, 'watch', [], { month: 9, day: 14 })).toEqual({ status: 'several', count: 2 });
@@ -304,14 +433,14 @@ describe('the Registry', () => {
 	});
 
 	it('names the particular that spoiled an over-careful slip', () => {
-		const save = fixtures.startedSave();
+		const save = fixtures.clearedSave();
 		expect(logic.requisition(save, 'examination', ['loake', 'quillet'])).toEqual({ status: 'none', dead: ['quillet'] });
 		expect(logic.requisition(save, 'examination', ['loake'], { month: 9, day: 3 })).toEqual({ status: 'none', dead: ['date'] });
 		expect(logic.requisition(save, 'examination', ['loake', 'thrupps'])).toEqual({ status: 'none', dead: [] });
 	});
 
 	it('brings up what is pinned behind a seizure list', () => {
-		const save = fixtures.startedSave();
+		const save = fixtures.clearedSave();
 		logic.requisition(save, 'seizure', ['thrupps']);
 		expect(save.pulled).toContain('essay');
 	});

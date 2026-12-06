@@ -64,6 +64,7 @@
 		record: 'By requisition',
 		personal: 'Personal files',
 		cross: 'Cross-index sheets',
+		notice: "Registrar's notices",
 		attachment: 'Attached to another paper'
 	};
 	const stateOf = (id: string): string => (save.read.includes(id) ? 'read' : save.pulled.includes(id) ? 'in the Cabinet' : 'not yet had');

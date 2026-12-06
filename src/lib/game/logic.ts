@@ -17,6 +17,9 @@ import {
 	SECTION_BY_ID,
 	SLIP_BY_ID,
 	STRING_TYPES,
+	SIDE_COUNTERSIGN,
+	SIDE_IDENTITIES,
+	SIDE_RETURN,
 	UI_TEXT,
 	WITHHELD_PERSON
 } from '#lib/case/content/index.ts';
@@ -112,6 +115,8 @@ export interface Save {
 	 * initials, and the slip the clerk takes it to be the same as.
 	 */
 	links: Record<string, string>;
+	/** Cover names and the like that the Registrar has reconciled from the notebook: side identities, asked for by no Finding. */
+	reconciled: string[];
 	notes: Note[];
 	hints: Record<string, number>;
 	/** Every hint given, in the order it was asked for, as "topic#step". Mr Tibbs's manner at the time decides its wording. */
@@ -156,6 +161,7 @@ export function newSave(): Save {
 		strings: [],
 		lexicon: {},
 		links: {},
+		reconciled: [],
 		notes: [],
 		hints: {},
 		hintOrder: [],
@@ -311,11 +317,36 @@ export function tidyBoard(save: Save, columns: number): void {
 	}
 }
 
-/** Sends down every paper of a numbered box. */
+/** Whether a paper is sent down in a numbered box: a boxed paper, or one held back from the card index until the box goes. */
+function inBox(document: CaseDocument, box: number): boolean {
+	const source = document.source;
+	return (source.type === 'box' || source.type === 'index') && source.box === box;
+}
+
+/** Sends down every paper of a numbered box. A card already on the counter for one of them goes with it. */
 export function releaseBox(save: Save, box: number): string[] {
-	return DOCUMENTS.filter((document) => document.source.type === 'box' && document.source.box === box).flatMap((document) =>
-		pullDocument(save, document.id)
-	);
+	const sent = DOCUMENTS.filter((document) => inBox(document, box)).flatMap((document) => pullDocument(save, document.id));
+	save.indexCards = save.indexCards.filter((card) => !sent.includes(card.document));
+	return sent;
+}
+
+/** The classes of record the clerk is cleared to requisition, each granted by a countersigned Finding. */
+export function clearedClasses(save: Save): RecordClass[] {
+	return SECTIONS.filter((section) => save.countersigned.includes(section.id)).flatMap((section) => section.clears ?? []);
+}
+
+/**
+ * The Registrar's notice that a countersigned Finding has returned papers from
+ * the strongroom, sent only when a card for one is already on the counter: a
+ * clerk who never turned the card up is told nothing of what was held back.
+ */
+export function releaseNotices(save: Save, sectionId: string): string[] {
+	const waiting = save.indexCards.some((card) => {
+		const source = DOCUMENT_BY_ID[card.document]?.source;
+		return source?.type === 'index' && source.gate === sectionId && source.box === undefined;
+	});
+	if (!waiting) return [];
+	return DOCUMENTS.filter((document) => document.source.type === 'notice' && document.source.gate === sectionId).flatMap((document) => pullDocument(save, document.id));
 }
 
 /** Begins the file: the clerk's particulars are entered and the first box is on the desk. */
@@ -425,12 +456,14 @@ function plain(markup: string): string {
 		.replace(/\{\{[^=}]*=>([^}]*)\}\}/g, '$1');
 }
 
+/** What the clerk can read of a document: its title, its text and its physical particulars, marks and all, unnormalised. */
+export function documentText(document: CaseDocument): string {
+	return `${document.title}\n${plain(document.body)}\n${plain(document.particulars)}`;
+}
+
 /** Everything the clerk has in front of them, as lower-case text. */
 function readableText(save: Save): string {
-	const papers = save.pulled.map((id) => {
-		const document = DOCUMENT_BY_ID[id];
-		return `${document.title}\n${plain(document.body)}\n${plain(document.particulars)}`;
-	});
+	const papers = save.pulled.map((id) => documentText(DOCUMENT_BY_ID[id]));
 	const heads = SECTIONS.filter((section) => issuedSections(save).includes(section.id)).map(
 		(section) => section.text + (save.countersigned.includes(section.id) ? ` ${section.countersign}` : '')
 	);
@@ -519,7 +552,9 @@ export type RequisitionResult =
 	/** Nothing answers to all of it. `dead` lists the particulars that, alone, find nothing in this class. */
 	| { status: 'none'; dead: (string | 'date')[] }
 	| { status: 'several'; count: number }
-	| { status: 'vague' };
+	| { status: 'vague' }
+	/** The clerk has not been cleared for this class of record. */
+	| { status: 'uncleared' };
 
 function recordsMatching(recordClass: RecordClass, keys: string[], date?: RepublicanDate): CaseDocument[] {
 	return DOCUMENTS.filter((document) => {
@@ -530,8 +565,9 @@ function recordsMatching(recordClass: RecordClass, keys: string[], date?: Republ
 	});
 }
 
-/** A requisition is honoured only when the class and particulars mean one record and one only. */
+/** A requisition is honoured only for a class the clerk is cleared for, and only when the class and particulars mean one record and one only. */
 export function requisition(save: Save, recordClass: RecordClass, keys: string[], date?: RepublicanDate): RequisitionResult {
+	if (!clearedClasses(save).includes(recordClass)) return { status: 'uncleared' };
 	if (keys.length === 0 && !date) return { status: 'vague' };
 	const matches = recordsMatching(recordClass, keys, date);
 	if (matches.length === 0) {
@@ -677,7 +713,7 @@ export function submitSection(save: Save, sectionId: string): Verdict {
 
 	save.countersigned.push(sectionId);
 	delete save.returns[sectionId];
-	const released = section.releasesBox !== undefined ? releaseBox(save, section.releasesBox) : [];
+	const released = [...(section.releasesBox !== undefined ? releaseBox(save, section.releasesBox) : []), ...releaseNotices(save, sectionId)];
 	if (sectionId === SECTIONS[SECTIONS.length - 1].id) {
 		save.ended = true;
 		for (const card of save.cards) {
@@ -873,6 +909,21 @@ export function tieString(save: Save, from: string, to: string, type: StringType
 	return true;
 }
 
+export type SlipSort = keyof typeof UI_TEXT.terms.slipSorts;
+
+/**
+ * The sort a slip is listed under where a gap offers many: by what it says and
+ * how it is written, never by whether it answers anything. A house is known by
+ * its label, so that a doubled house sits with the rest.
+ */
+export function slipSort(slipId: string, label: string): SlipSort {
+	if (label.startsWith('house of ')) return 'house';
+	if (slipId.startsWith('sub-')) return 'designation';
+	if (slipId.startsWith('g-')) return 'given';
+	if (slipId.startsWith('d-')) return 'description';
+	return 'general';
+}
+
 /** Kinds of slip that a cover name or description can be said to be the same as. */
 export const LINKABLE_KINDS = ['person', 'place', 'alias'];
 
@@ -901,7 +952,45 @@ export function inkedIdentities(save: Save): Record<string, string> {
 	for (const identity of IDENTITIES) {
 		if (identity.blanks.every((blank) => save.ticked.includes(blank))) inked[identity.alias] = identity.is;
 	}
+	for (const identity of SIDE_IDENTITIES.flat()) {
+		if (save.reconciled.includes(identity.alias)) inked[identity.alias] = identity.is;
+	}
 	return inked;
+}
+
+/**
+ * Sends the notebook's links up to the Registrar, who reconciles the side
+ * identities a group at a time: a group stands when the clerk has every cover
+ * name in it and each is linked, directly or through others, to the right
+ * slip. Nothing here is needed to close the file.
+ */
+export function submitIdentities(save: Save): Verdict {
+	const settled = (group: { alias: string }[]): boolean => group.every((identity) => save.reconciled.includes(identity.alias));
+	let ticked = 0;
+	let wrong = 0;
+	let unfilled = false;
+	for (const group of SIDE_IDENTITIES) {
+		if (settled(group)) continue;
+		if (group.some((identity) => !save.slips.includes(identity.alias) || identify(save, identity.alias) === undefined)) {
+			unfilled = true;
+			continue;
+		}
+		const mistakes = group.filter((identity) => identify(save, identity.alias)?.is !== identity.is).length;
+		if (mistakes === 0) {
+			ticked += 1;
+			for (const identity of group) save.reconciled.push(identity.alias);
+		} else {
+			wrong += mistakes;
+		}
+	}
+	const standing = SIDE_IDENTITIES.filter(settled).length;
+	if (standing === SIDE_IDENTITIES.length) {
+		save.returns[SIDE_RETURN] = SIDE_COUNTERSIGN;
+		return { outcome: ticked > 0 ? 'countersigned' : 'incomplete', note: SIDE_COUNTERSIGN, released: [], ticked };
+	}
+	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, wrong, unfilled, 'group');
+	save.returns[SIDE_RETURN] = verdict.note;
+	return { ...verdict, released: [], ticked };
 }
 
 export interface Identification {
@@ -1157,11 +1246,14 @@ export function cabinet(save: Save, ids: string[]): Cabinet {
 	const shelved = new Map<string, string[]>();
 	for (const id of ids) {
 		const source = DOCUMENT_BY_ID[id].source;
-		if (source.type === 'box') {
+		if (source.type === 'box' || (source.type === 'index' && source.box !== undefined)) {
 			// A box for a Finding not yet issued is kept with the latest one, so that no unissued title is shown.
-			const index = issued.indexOf(findingOfBox(source.box) ?? '');
+			const index = issued.indexOf(findingOfBox(source.box ?? 0) ?? '');
 			const section = issued[index < 0 ? latest : index];
 			boxed.set(section, [...(boxed.get(section) ?? []), id]);
+		} else if (source.type === 'notice') {
+			// The Registrar's notice is kept under the Finding whose countersignature it follows.
+			boxed.set(source.gate, [...(boxed.get(source.gate) ?? []), id]);
 		} else {
 			const shelf = DOCUMENT_BY_ID[id].shelf;
 			shelved.set(shelf, [...(shelved.get(shelf) ?? []), id]);
@@ -1203,7 +1295,7 @@ export function coachKey(save: Save): keyof typeof UI_TEXT.coach | undefined {
 		return 'registry';
 	}
 	const hasRecord = save.pulled.some((id) => DOCUMENT_BY_ID[id].source.type === 'record');
-	if (!hasRecord && save.read.includes('hask-schedule')) {
+	if (!hasRecord && clearedClasses(save).length > 0 && save.read.includes('hask-schedule')) {
 		return 'requisition';
 	}
 	if (save.cards.length > 1 && !save.cards.some((card) => card.name || card.post)) {
