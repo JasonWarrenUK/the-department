@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DOCUMENTS, PERSONS, PERSON_BY_ID, RELATIONS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
+import { DOCUMENTS, PERSONS, PERSON_BY_ID, RELATIONS, RETURNS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
 import * as fixtures from '../../../tests/fixtures/logic';
 import { HINTS, IDENTITIES, SIDE_IDENTITIES, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
 import * as logic from './logic';
@@ -83,7 +83,7 @@ describe('the Registrar', () => {
 		logic.linkSlips(save, first[1].alias, first[1].is);
 		expect(logic.submitIdentities(save).ticked).toBe(0);
 		logic.linkSlips(save, first[2].alias, first[0].is);
-		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'near', ticked: 0 });
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'returned', note: expect.stringContaining(RETURNS.amiss), ticked: 0 });
 		expect(logic.inkedIdentities(save)).toEqual({});
 		logic.linkSlips(save, first[2].alias, first[2].is);
 		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'progress', ticked: 1 });
@@ -98,13 +98,38 @@ describe('the Registrar', () => {
 
 	it('says whether what remains is close or far, and never which point is wrong', () => {
 		const save = fixtures.startedSave();
-		fill(save, 0);
-		save.report['s1-person'] = 'hask';
-		save.report['s1-date'] = { month: 9, day: 7 };
-		expect(logic.submitSection(save, 's1').outcome).toBe('near');
-		save.report['s1-place'] = 'quillet';
-		expect(logic.submitSection(save, 's1').outcome).toBe('returned');
-		expect(save.ticked).toEqual([]);
+		save.countersigned.push('s1');
+		fill(save, 1);
+		const large = logic.partsOf(SECTIONS[1]).find((part) => part.length > 3)!;
+		const spoil = (blank: (typeof large)[number]): void => {
+			save.report[blank.id] = typeof blank.answer === 'string' ? 'no-such-slip' : { month: 1, day: 1 };
+		};
+		spoil(large[0]);
+		expect(logic.submitSection(save, 's2')).toMatchObject({ outcome: 'progress' });
+		expect(save.returns.s2).toContain(RETURNS.near);
+		spoil(large[1]);
+		spoil(large[2]);
+		expect(logic.submitSection(save, 's2').note).toContain(RETURNS.far);
+		for (const blank of large) expect(save.ticked).not.toContain(blank.id);
+	});
+
+	it('gives a part of three one note, however many of its points are wrong', () => {
+		const notes = [1, 2, 3].map((mistakes) => {
+			const save = fixtures.startedSave();
+			fill(save, 0);
+			const [part] = logic.partsOf(SECTIONS[0]);
+			expect(part).toHaveLength(3);
+			for (const blank of part.slice(0, mistakes)) {
+				save.report[blank.id] = typeof blank.answer === 'string' ? 'no-such-slip' : { month: 1, day: 1 };
+			}
+			const verdict = logic.submitSection(save, 's1');
+			for (const blank of part) expect(save.ticked).not.toContain(blank.id);
+			return verdict.note;
+		});
+		expect(new Set(notes).size).toBe(1);
+		expect(notes[0]).toContain(RETURNS.amiss);
+		expect(notes[0]).not.toContain(RETURNS.near);
+		expect(notes[0]).not.toContain(RETURNS.far);
 	});
 
 	it('countersigns when every part stands, and sends down the next box', () => {
@@ -410,6 +435,15 @@ describe('the Registry', () => {
 			for (const head of document.heads) if (issuedAt(head) <= issuedAt(after)) early.push(`${document.id} bears on ${head} but waits on ${after}`);
 		}
 		expect(early).toEqual([]);
+	});
+
+	it('holds every boxed document of the card index behind the Finding that sends its box', () => {
+		const boxed = DOCUMENTS.filter((document) => document.source.type === 'index' && document.source.box !== undefined);
+		expect(boxed.length).toBeGreaterThan(0);
+		for (const document of boxed) {
+			const source = document.source as { gate?: string; box?: number };
+			expect(SECTIONS.find((section) => section.releasesBox === source.box)?.id, document.id).toBe(source.gate);
+		}
 	});
 
 	it('sends down in its box a document held back from the card index, and takes its card off the counter', () => {

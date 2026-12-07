@@ -246,6 +246,7 @@ export const RETURNS = {
 	incomplete: 'Returned unprocessed. Kindly do not make demands of my time until you have more significant progress to report.',
 	near: 'In the other particulars, one or two points seem founded on shaky logic.',
 	far: 'As for the other particulars, this seems a fantastical concoction of the most base assumptions.',
+	amiss: 'As for the other particulars, I regret that I have not found the documents to bear you out.',
 	unfilled: 'You have given me nothing else to consider thus far.'
 };
 
