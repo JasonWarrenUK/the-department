@@ -710,7 +710,7 @@ export function submitSection(save: Save, sectionId: string): Verdict {
 	const standing = parts.filter(settled).length;
 
 	if (standing < parts.length) {
-		const verdict = partial(ticked, standing, parts.length, amiss, unfilled,'part');
+		const verdict = partial(ticked, standing, parts.length, amiss, unfilled, 'part');
 		save.returns[sectionId] = verdict.note;
 		return { ...verdict, released: [], ticked };
 	}
@@ -759,7 +759,7 @@ export function submitLedger(save: Save): Verdict {
 	}
 	const standing = parts.filter(settled).length;
 	if (standing < parts.length) {
-		const verdict = partial(ticked, standing, parts.length, amiss, unfilled,'part');
+		const verdict = partial(ticked, standing, parts.length, amiss, unfilled, 'part');
 		save.returns.ledger = verdict.note;
 		return { ...verdict, released: [], ticked };
 	}
@@ -992,7 +992,7 @@ export function submitIdentities(save: Save): Verdict {
 		save.returns[SIDE_RETURN] = SIDE_COUNTERSIGN;
 		return { outcome: ticked > 0 ? 'countersigned' : 'incomplete', note: SIDE_COUNTERSIGN, released: [], ticked };
 	}
-	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, amiss, unfilled,'group');
+	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, amiss, unfilled, 'group');
 	save.returns[SIDE_RETURN] = verdict.note;
 	return { ...verdict, released: [], ticked };
 }
