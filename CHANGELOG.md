@@ -5,6 +5,31 @@ All notable changes to The Department are recorded here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Staged access to the case: records are requisitioned by class, each class is cleared by a countersigned Finding and every countersignature before the last sends something down.
+- Registrar's notices in the Intray when a withdrawn paper whose card is already on the counter can be had again.
+- Side puzzles: identities that no Finding asks for can be sent up from the Notebook for reconciliation, and none is needed to close the file.
+- Two new hint topics.
+
+### Changed
+
+- Three Findings now confirm in parts, so a part that is right is ticked without the whole.
+- The Registrar's return on a submission that is not yet right no longer hints at how many gaps are wrong.
+- A gap's list of slips is grouped by sort when it holds more than one.
+- A closed Filing Cabinet drawer still lists its documents with items left to mark, and remembers whether it was opened or closed by hand.
+- The Finding that issues Schedule A stays the current one in the Filing Cabinet until the Schedule is signed.
+- Numbered sub-clauses are indented under their clause.
+- A Registry copyist's notes are drawn in a hand of their own.
+- One cell of Schedule A is now given.
+
+### Fixed
+
+- Lines in five documents that gave away a late answer or contradicted another paper.
+- A rebuilt correction in the writing review opened with a note that had already been acted on.
+
 ## [0.1.1] - 2026-12-05
 
 No user-facing changes.
@@ -31,6 +56,7 @@ No user-facing changes.
 
 - Cleared three advisories raised against the old framework version; none could reach the published game.
 
-[Unreleased]: https://github.com/JasonWarrenUK/the-department/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/JasonWarrenUK/the-department/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JasonWarrenUK/the-department/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JasonWarrenUK/the-department/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JasonWarrenUK/the-department/releases/tag/v0.1.0
