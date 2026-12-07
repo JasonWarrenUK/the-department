@@ -96,40 +96,27 @@ describe('the Registrar', () => {
 		for (const identity of SIDE_IDENTITIES.flat()) expect(closed.slips, identity.alias).toContain(identity.alias);
 	});
 
-	it('says whether what remains is close or far, and never which point is wrong', () => {
-		const save = fixtures.startedSave();
-		save.countersigned.push('s1');
-		fill(save, 1);
-		const large = logic.partsOf(SECTIONS[1]).find((part) => part.length > 3)!;
-		const spoil = (blank: (typeof large)[number]): void => {
-			save.report[blank.id] = typeof blank.answer === 'string' ? 'no-such-slip' : { month: 1, day: 1 };
-		};
-		spoil(large[0]);
-		expect(logic.submitSection(save, 's2')).toMatchObject({ outcome: 'progress' });
-		expect(save.returns.s2).toContain(RETURNS.near);
-		spoil(large[1]);
-		spoil(large[2]);
-		expect(logic.submitSection(save, 's2').note).toContain(RETURNS.far);
-		for (const blank of large) expect(save.ticked).not.toContain(blank.id);
-	});
-
-	it('gives a part of three one note, however many of its points are wrong', () => {
-		const notes = [1, 2, 3].map((mistakes) => {
-			const save = fixtures.startedSave();
-			fill(save, 0);
-			const [part] = logic.partsOf(SECTIONS[0]);
-			expect(part).toHaveLength(3);
-			for (const blank of part.slice(0, mistakes)) {
-				save.report[blank.id] = typeof blank.answer === 'string' ? 'no-such-slip' : { month: 1, day: 1 };
+	it('gives a part one note, however many of its points are wrong and whichever they are', () => {
+		SECTIONS.forEach((section, head) => {
+			for (const part of logic.partsOf(section)) {
+				const notes = part.flatMap((_, first) =>
+					part.slice(first).map((_, extra) => {
+						const save = fixtures.startedSave();
+						save.countersigned.push(...SECTIONS.slice(0, head).map((earlier) => earlier.id));
+						save.ledgerSigned = true;
+						fill(save, head);
+						for (const blank of part.slice(first, first + extra + 1)) {
+							save.report[blank.id] = typeof blank.answer === 'string' ? 'no-such-slip' : { month: 1, day: 1 };
+						}
+						const verdict = logic.submitSection(save, section.id);
+						for (const blank of part) expect(save.ticked, blank.id).not.toContain(blank.id);
+						return verdict.note;
+					})
+				);
+				expect(new Set(notes).size, section.id).toBe(1);
+				expect(notes[0], section.id).toContain(RETURNS.amiss);
 			}
-			const verdict = logic.submitSection(save, 's1');
-			for (const blank of part) expect(save.ticked).not.toContain(blank.id);
-			return verdict.note;
 		});
-		expect(new Set(notes).size).toBe(1);
-		expect(notes[0]).toContain(RETURNS.amiss);
-		expect(notes[0]).not.toContain(RETURNS.near);
-		expect(notes[0]).not.toContain(RETURNS.far);
 	});
 
 	it('countersigns when every part stands, and sends down the next box', () => {

@@ -656,7 +656,7 @@ export function ledgerIssued(save: Save): boolean {
 }
 
 export interface Verdict {
-	outcome: 'countersigned' | 'progress' | 'near' | 'returned' | 'incomplete';
+	outcome: 'countersigned' | 'progress' | 'returned' | 'incomplete';
 	note: string;
 	/** Papers newly sent down. */
 	released: string[];
@@ -665,36 +665,17 @@ export interface Verdict {
 }
 
 /**
- * A part of this many points or fewer is too small to be told how far out it
- * is: "far" would mean every point wrong, and the note would then turn on a
- * single point.
+ * Builds the Registrar's note for a partly right submission. `amiss` says
+ * only that some part sent up has a mistake in it. How many mistakes is never
+ * said: a note that turned on the count would turn on a single point.
  */
-const SMALL_PART = 3;
-
-/** What the Registrar found wrong in the parts sent up and not ticked. */
-interface Faults {
-	/** Mistakes in the parts large enough to be told how far out they are. */
-	wrong: number;
-	/** True when a small part has a mistake in it; how many is never said. */
-	amiss: boolean;
-}
-
-/** Enters one part's mistakes, by the size of the part. */
-function fault(faults: Faults, size: number, mistakes: number): void {
-	if (size > SMALL_PART) faults.wrong += mistakes;
-	else faults.amiss = true;
-}
-
-/** Builds the Registrar's note for a partly right submission. */
-function partial(ticked: number, standing: number, total: number, faults: Faults, unfilled: boolean, unit: string): Pick<Verdict, 'outcome' | 'note'> {
-	const { wrong, amiss } = faults;
+function partial(ticked: number, standing: number, total: number, amiss: boolean, unfilled: boolean, unit: string): Pick<Verdict, 'outcome' | 'note'> {
 	const parts: string[] = [];
 	if (ticked > 0) parts.push(`I have ticked ${ticked === 1 ? `one ${unit}` : `${ticked} ${unit}s`}: ${standing} of ${total} now stand.`);
 	else if (standing > 0) parts.push(`Nothing new to tick: ${standing} of ${total} ${unit}s stand.`);
-	if (wrong > 0) parts.push(wrong <= 2 ? RETURNS.near : RETURNS.far);
-	else if (amiss) parts.push(RETURNS.amiss);
-	if (unfilled) parts.push(ticked > 0 || wrong > 0 || amiss ? RETURNS.unfilled : RETURNS.incomplete);
-	const outcome = ticked > 0 ? 'progress' : wrong === 0 && !amiss ? 'incomplete' : wrong > 0 && wrong <= 2 ? 'near' : 'returned';
+	if (amiss) parts.push(RETURNS.amiss);
+	if (unfilled) parts.push(ticked > 0 || amiss ? RETURNS.unfilled : RETURNS.incomplete);
+	const outcome = ticked > 0 ? 'progress' : amiss ? 'returned' : 'incomplete';
 	return { outcome, note: parts.join(' ') || RETURNS.incomplete };
 }
 
@@ -710,7 +691,7 @@ export function submitSection(save: Save, sectionId: string): Verdict {
 	const parts = partsOf(section);
 	const settled = (part: Blank[]): boolean => part.every((blank) => save.ticked.includes(blank.id));
 	let ticked = 0;
-	const faults: Faults = { wrong: 0, amiss: false };
+	let amiss = false;
 	let unfilled = false;
 	for (const part of parts) {
 		if (settled(part)) continue;
@@ -723,13 +704,13 @@ export function submitSection(save: Save, sectionId: string): Verdict {
 			ticked += 1;
 			for (const blank of part) if (!save.ticked.includes(blank.id)) save.ticked.push(blank.id);
 		} else {
-			fault(faults, part.length, mistakes);
+			amiss = true;
 		}
 	}
 	const standing = parts.filter(settled).length;
 
 	if (standing < parts.length) {
-		const verdict = partial(ticked, standing, parts.length, faults, unfilled, 'part');
+		const verdict = partial(ticked, standing, parts.length, amiss, unfilled,'part');
 		save.returns[sectionId] = verdict.note;
 		return { ...verdict, released: [], ticked };
 	}
@@ -757,7 +738,7 @@ export const ledgerKey = (row: string, hour: number): string => `${row}@${hour}`
 export function submitLedger(save: Save): Verdict {
 	if (!ledgerIssued(save) || save.ledgerSigned) return { outcome: 'incomplete', note: RETURNS.incomplete, released: [], ticked: 0 };
 	let ticked = 0;
-	const faults: Faults = { wrong: 0, amiss: false };
+	let amiss = false;
 	let unfilled = false;
 	const parts = ledgerParts();
 	const settled = (part: string[]): boolean => part.every((row) => save.ledgerRows.includes(row));
@@ -773,12 +754,12 @@ export function submitLedger(save: Save): Verdict {
 			ticked += 1;
 			save.ledgerRows.push(...part);
 		} else {
-			fault(faults, cells.length, mistakes);
+			amiss = true;
 		}
 	}
 	const standing = parts.filter(settled).length;
 	if (standing < parts.length) {
-		const verdict = partial(ticked, standing, parts.length, faults, unfilled, 'part');
+		const verdict = partial(ticked, standing, parts.length, amiss, unfilled,'part');
 		save.returns.ledger = verdict.note;
 		return { ...verdict, released: [], ticked };
 	}
@@ -990,7 +971,7 @@ export function inkedIdentities(save: Save): Record<string, string> {
 export function submitIdentities(save: Save): Verdict {
 	const settled = (group: { alias: string }[]): boolean => group.every((identity) => save.reconciled.includes(identity.alias));
 	let ticked = 0;
-	const faults: Faults = { wrong: 0, amiss: false };
+	let amiss = false;
 	let unfilled = false;
 	for (const group of SIDE_IDENTITIES) {
 		if (settled(group)) continue;
@@ -1003,7 +984,7 @@ export function submitIdentities(save: Save): Verdict {
 			ticked += 1;
 			for (const identity of group) save.reconciled.push(identity.alias);
 		} else {
-			fault(faults, group.length, mistakes);
+			amiss = true;
 		}
 	}
 	const standing = SIDE_IDENTITIES.filter(settled).length;
@@ -1011,7 +992,7 @@ export function submitIdentities(save: Save): Verdict {
 		save.returns[SIDE_RETURN] = SIDE_COUNTERSIGN;
 		return { outcome: ticked > 0 ? 'countersigned' : 'incomplete', note: SIDE_COUNTERSIGN, released: [], ticked };
 	}
-	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, faults, unfilled, 'group');
+	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, amiss, unfilled,'group');
 	save.returns[SIDE_RETURN] = verdict.note;
 	return { ...verdict, released: [], ticked };
 }
