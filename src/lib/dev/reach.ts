@@ -384,6 +384,10 @@ export function needsOf(found: Reach, wanted: string[], stand = false): Needs {
 			}
 		}
 		if ((origin.how === 'box' || origin.how === 'notice') && origin.after) sections(SECTIONS.findIndex((section) => section.id === origin.after) + 1);
+		// A record waits on the Finding that clears its class, and a document held back from the card index on its gate.
+		if (origin.how === 'record') sections(SECTIONS.findIndex((section) => section.clears?.includes(origin.recordClass)) + 1);
+		const source = DOCUMENT_BY_ID[id].source;
+		if (origin.how === 'index' && source.type === 'index' && source.gate) sections(SECTIONS.findIndex((section) => section.id === source.gate) + 1);
 	}
 	wanted.forEach(document);
 	// To stand at the milestone itself, every Finding before it is countersigned, whether or not anything came down with it.
