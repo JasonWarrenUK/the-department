@@ -88,6 +88,20 @@ describe('what an extract leaves out', () => {
 	});
 });
 
+describe('the sub-clauses of an instrument', () => {
+	const lines = parseBody(fixtures.clauses, fixtures.tokens).map((block) => block.lines[0]);
+
+	it('sets a lettered sub-clause in one step and a numeralled one two, leaving the clause and its numbering as written', () => {
+		expect(lines.map((line) => [line.tone, line.depth])).toEqual([
+			[undefined, undefined],
+			['subclause', 1],
+			['subclause', 2],
+			[undefined, undefined]
+		]);
+		expect(lines[2].segments).toEqual([{ type: 'text', text: '12bi. Remuneration forfeited is paid into the funds.' }]);
+	});
+});
+
 describe('words the Department has blacked out', () => {
 	const blocks = parseBody(fixtures.redacted, fixtures.tokens);
 

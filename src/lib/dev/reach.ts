@@ -21,7 +21,9 @@ export type Origin =
 	| { how: 'personal'; person: string }
 	/** `relations` are the connections (indices into RELATIONS) confirmed on the Board when the sheet came up. */
 	| { how: 'cross'; strings: number; relations: number[] }
-	| { how: 'attachment'; parent: string };
+	| { how: 'attachment'; parent: string }
+	/** The Registrar's notice that a countersignature returned a withdrawn card already on the counter. */
+	| { how: 'notice'; after: string };
 
 export interface Search {
 	term: string;
@@ -90,10 +92,11 @@ export function reach(milestone: Milestone, given: string, gender: Gender): Reac
 	logic.startGame(sim, given, gender);
 	note([...sim.pulled], { how: 'box', box: 0 });
 
-	const textOf = (document: CaseDocument): string => fillTokens(plain(`${document.title}\n${document.body}\n${document.particulars}`), tokens).toLowerCase();
+	// Normalised as the index normalises what is asked of it, so that "Looking-Glass" read is "looking glass" asked for.
+	const textOf = (document: CaseDocument): string => logic.normaliseTerm(fillTokens(plain(`${document.title}\n${document.body}\n${document.particulars}`), tokens));
 	const findingText = (sectionId: string): string => {
 		const section = SECTIONS.find((candidate) => candidate.id === sectionId)!;
-		return (section.text + (sim.countersigned.includes(sectionId) ? ` ${section.countersign}` : '')).toLowerCase();
+		return logic.normaliseTerm(section.text + (sim.countersigned.includes(sectionId) ? ` ${section.countersign}` : ''));
 	};
 	/** The first thing on the Desk in which a test passes. */
 	const sighting = (test: (text: string) => boolean): Sighting | undefined => {
@@ -109,7 +112,10 @@ export function reach(milestone: Milestone, given: string, gender: Gender): Reac
 			if (typeof blank.answer !== 'string' || sim.slips.includes(blank.answer)) sim.report[blank.id] = blank.answer;
 		}
 		const verdict = logic.submitSection(sim, section.id);
-		if (verdict.outcome === 'countersigned' && section.releasesBox !== undefined) note(verdict.released, { how: 'box', box: section.releasesBox, after: section.id });
+		if (verdict.outcome !== 'countersigned') return;
+		const notices = verdict.released.filter((id) => DOCUMENT_BY_ID[id].source.type === 'notice');
+		note(notices, { how: 'notice', after: section.id });
+		if (section.releasesBox !== undefined) note(verdict.released.filter((id) => !notices.includes(id)), { how: 'box', box: section.releasesBox, after: section.id });
 	};
 
 	let guessing = false;
@@ -140,7 +146,7 @@ export function reach(milestone: Milestone, given: string, gender: Gender): Reac
 		const keys = sim.slips.filter((id) => KEY_KINDS.includes(SLIP_BY_ID[id].kind));
 		for (const document of DOCUMENTS) {
 			const source = document.source;
-			if (source.type !== 'record' || sim.pulled.includes(document.id)) continue;
+			if (source.type !== 'record' || sim.pulled.includes(document.id) || !logic.clearedClasses(sim).includes(source.recordClass)) continue;
 			const mine = source.keys.filter((key) => keys.includes(key));
 			const pairs = mine.flatMap((first, index) => mine.slice(index + 1).map((second) => [first, second]));
 			const implied = IMPLIED_DATES.find((entry) => sim.pulled.includes(entry.document) && entry.date.month === source.date.month && entry.date.day === source.date.day);
@@ -297,6 +303,8 @@ export function describe(origin: Origin | undefined, label: (slip: string) => st
 			return `cross-index sheet, sent up when ${origin.strings} Strings were confirmed`;
 		case 'attachment':
 			return `pinned to ${titleOf(origin.parent)}`;
+		case 'notice':
+			return `the Registrar's notice when Finding ${SECTIONS.find((section) => section.id === origin.after)?.numeral} was countersigned, a withdrawn card being on the counter`;
 	}
 }
 
@@ -375,7 +383,11 @@ export function needsOf(found: Reach, wanted: string[], stand = false): Needs {
 				person(RELATIONS[index].to);
 			}
 		}
-		if (origin.how === 'box' && origin.after) sections(SECTIONS.findIndex((section) => section.id === origin.after) + 1);
+		if ((origin.how === 'box' || origin.how === 'notice') && origin.after) sections(SECTIONS.findIndex((section) => section.id === origin.after) + 1);
+		// A record waits on the Finding that clears its class, and a document held back from the card index on its gate.
+		if (origin.how === 'record') sections(SECTIONS.findIndex((section) => section.clears?.includes(origin.recordClass)) + 1);
+		const source = DOCUMENT_BY_ID[id].source;
+		if (origin.how === 'index' && source.type === 'index' && source.gate) sections(SECTIONS.findIndex((section) => section.id === source.gate) + 1);
 	}
 	wanted.forEach(document);
 	// To stand at the milestone itself, every Finding before it is countersigned, whether or not anything came down with it.
@@ -435,6 +447,10 @@ export function bring(save: logic.Save, found: Reach, wanted: string[], allSlips
 			if (save.pulled.includes(id)) continue;
 			const origin = found.origins[id];
 			if (origin.how === 'box' && !origin.after) logic.pullDocument(save, id);
+			// A notice comes only if a card it answers for is on the counter when the Finding is countersigned.
+			if (origin.how === 'notice') {
+				for (const held of DOCUMENTS) if (held.source.type === 'index' && held.source.gate === origin.after && held.source.box === undefined) logic.searchIndex(save, held.source.terms[0]);
+			}
 			if (origin.how === 'index' && onDesk(origin.seenIn)) {
 				logic.searchIndex(save, origin.term);
 				logic.takeIndexCard(save, id);

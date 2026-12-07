@@ -443,8 +443,9 @@ const REGISTRY_STATIONERY: Author = {
 	name: "The Registry's stationery",
 	institution: "registry",
 	wit: "None. A sheet or a form has no voice: it is only what the text was put on.",
-	markers: ["A Registry copy, typed without flaw", "A Registry-issue index card", "Registry stock"],
+	markers: ["A Registry copy, typed without flaw", "A Registry-issue index card", "Registry stock", "a copyist's note in ink on a copy, saying what the original does not"],
 	typed: { own: "machine-3" },
+	handAnnotated: ANNOTATORS['registry-stationery'],
 	stocks: [
 		{
 			id: "registry",
@@ -612,6 +613,15 @@ export const REGISTER: Register = {
 	means: MEANS,
 	documents: {
 		minute: {
+			body: "pell",
+		},
+		"strongroom-notice": {
+			body: "pell",
+		},
+		"strongroom-notice-4": {
+			body: "pell",
+		},
+		"strongroom-notice-6": {
 			body: "pell",
 		},
 		"tibbs-note": {

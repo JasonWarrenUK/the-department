@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fill } from '#lib/game/markup.ts';
 	import { UI_TEXT } from '#lib/case/content/index.ts';
-	import { DOCUMENT_BY_ID, KIND_LABELS } from '#lib/case/content/index.ts';
+	import { DOCUMENT_BY_ID, KIND_LABELS, SIDE_RETURN } from '#lib/case/content/index.ts';
 	import type { SlipKind } from '#lib/case/types.ts';
 	import { LINKABLE_KINDS, inkedIdentities } from '#lib/game/logic.ts';
 	import { game } from '#lib/game/game.svelte.ts';
@@ -44,6 +44,14 @@
 			{/if}
 		</div>
 	{/each}
+	{#if aliases.length > 0}
+		<p class="actions">
+			<button onclick={() => game.submitIdentities()}>{UI_TEXT.labels.Notebook.sendUpForReconciliation}</button>
+		</p>
+		<p class="red-pencil" aria-live="polite">
+			{#if game.save.returns[SIDE_RETURN]}{game.save.returns[SIDE_RETURN]} O.P.{/if}
+		</p>
+	{/if}
 </section>
 
 <section>
@@ -81,6 +89,9 @@
 		font-size: 1.2rem;
 	}
 
+	.actions {
+		margin-top: calc(var(--space) * 2);
+	}
 	form {
 		display: flex;
 		flex-direction: column;

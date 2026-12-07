@@ -20,13 +20,88 @@ export const BOX_DOCUMENTS: CaseDocument[] = [
 
 Minute to [[sault|{title} Sault]], [[examining-clerk|Examining Clerk]].
 
-I have been tasked with entrusting the Lamp file into your care. It came up from [[committee-of-letters|the Committee of Letters]], who are frightened by the things they have read, to this Department.
+I have been tasked with entrusting the Lamp file into your care. It came up from [[committee-of-letters|the Committee of Letters]] (who tend to become skittish when it comes to matters of this sort) to this Department.
 
-[[hask|Mr Hask]] requests that you make your Findings on the form provided. Send each up as you fill it; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.
+[[hask|Mr Hask]] requests that you make your Findings on the forms provided. Send each up once it's entirely filled; while you grow accustomed to your new role, we would like to ensure your deductions are verifiable before you progress too far down any fruitless lines of investigation.
 
-To aid you in your efforts, you are now cleared to browse the Card Index and requisition additional documents from [[registry|the Registry]].
+To aid you in your efforts, you are now cleared to browse the Card Index of [[registry|the Registry]].
 
 You are, of course, required to ensure your records adhere to the modern calendar (as stipulated by [[measures-act|the Measures and Days (Rationalisation) Act of Year Two]]). This may require a little mental agility when dealing with counter-revolutionary materials.
+
+~ [[pell|O. Pell]], [[registrar|Registrar]]
+
+! [[d-op|O.P.]]`
+	},
+	{
+		// Not boxed: sent when Finding V is countersigned, and only if a card it returns from the strongroom is already on the counter (`releaseNotices`).
+		id: 'strongroom-notice',
+		annotators: ['pell'],
+		title: "Registrar's notice: papers returned from the strongroom",
+		shelf: 'The Lamp file',
+		form: 'typed',
+		face: 'machine-3',
+		stock: 'registry',
+		source: { type: 'notice', gate: 's5' },
+		heads: [],
+		particulars: 'Typewritten on an apparently flawless machine. Initialled in red pencil.',
+		body: `# [[department|DEPARTMENT OF CONTINUANCE]]
+## Registry, [[chancery-row|No. 9 Chancery Row]], [[scrivel-hook|Scrivel Hook]]
+
+21 Tallow, RY 31.
+
+Minute to [[sault|{title} Sault]], [[examining-clerk|Examining Clerk]].
+
+Your Finding V having been countersigned, I have thought it proper to return to the card index those papers which were withdrawn to my strongroom pending it, the Registry not having judged it fitting that they should come before an examining clerk whilst that Finding remained open. I trust you will find them in good order, and that you will not think the precaution unkind.
+
+~ [[pell|O. Pell]], [[registrar|Registrar]]
+
+! [[d-op|O.P.]]`
+	},
+	{
+		// Sent as the notice above is, when Finding IV is countersigned.
+		id: 'strongroom-notice-4',
+		annotators: ['pell'],
+		title: "Registrar's notice: a paper returned to the card index",
+		shelf: 'The Lamp file',
+		form: 'typed',
+		face: 'machine-3',
+		stock: 'registry',
+		source: { type: 'notice', gate: 's4' },
+		heads: [],
+		particulars: 'Typewritten on an apparently flawless machine. Initialled in red pencil.',
+		body: `# [[department|DEPARTMENT OF CONTINUANCE]]
+## Registry, [[chancery-row|No. 9 Chancery Row]], [[scrivel-hook|Scrivel Hook]]
+
+21 Tallow, RY 31.
+
+Minute to [[sault|{title} Sault]], [[examining-clerk|Examining Clerk]].
+
+I observe that you have had occasion to ask the card index for a paper which I was at that time keeping in my strongroom. Your Finding IV having now been countersigned, I have thought it proper to return what was held there pending it, and I should be obliged if you would kindly regard its absence until this morning as a matter of order and of no other kind.
+
+~ [[pell|O. Pell]], [[registrar|Registrar]]
+
+! [[d-op|O.P.]]`
+	},
+	{
+		// Sent as the notices above are, when Finding VI is countersigned.
+		id: 'strongroom-notice-6',
+		annotators: ['pell'],
+		title: "Registrar's notice: counter-revolutionary matter returned",
+		shelf: 'The Lamp file',
+		form: 'typed',
+		face: 'machine-3',
+		stock: 'registry',
+		source: { type: 'notice', gate: 's6' },
+		heads: [],
+		particulars: 'Typewritten on an apparently flawless machine. Initialled in red pencil.',
+		body: `# [[department|DEPARTMENT OF CONTINUANCE]]
+## Registry, [[chancery-row|No. 9 Chancery Row]], [[scrivel-hook|Scrivel Hook]]
+
+21 Tallow, RY 31.
+
+Minute to [[sault|{title} Sault]], [[examining-clerk|Examining Clerk]].
+
+It is the practice of this Registry to keep under lock such instruments of the counter-revolutionary reckoning as it is obliged to hold, and to release them to an officer only upon cause shown. Your Finding VI having been countersigned, I am satisfied that cause now exists, and I have accordingly returned to the card index what you were formerly refused. I trust you will consult it for the purposes of the file and for no other.
 
 ~ [[pell|O. Pell]], [[registrar|Registrar]]
 
@@ -216,7 +291,7 @@ Mr Hask to the [[examining-clerk|Examining Clerk]].
 
 You will want these and will not know to ask. They bear on the carriage and on one night. The press you may find without me.
 
-Watch. Post 4 on [[crakes-yard|Crake's yard]], [[tallowdrip|Tallowdrip]], kept by [[gribble|A. Gribble]], [[watcher|watcher]], from 9 Tallow. Post 7 on [[st-vanes|St Vane's chapel]], kept by [[scrape|O. Scrape]], watcher, from 9 Tallow. Returns are filed by post and by day. The night of 14 Tallow is the one that {{maters=>matters}}: the stone was wet that afternoon and dry by morning.
+Watch. Post 4 on [[crakes-yard|Crake's yard]], [[tallowdrip|Tallowdrip]], kept by [[gribble|A. Gribble]], [[watcher|watcher]], from 9 Tallow. Post 7 on [[st-vanes|St Vane's chapel]], kept by [[scrape|O. Scrape]], watcher, from 9 Tallow. Returns are filed by post and by day. The night of 14 Tallow is the one that {{maters=>matters}}: the press was going that afternoon and has not been heard since.
 
 Designations. The watchers write letters, not names, names being conclusions. [[sub-a|Subject A]], [[d-master|the master of the yard]]. [[sub-b|Subject B]], [[d-girl|the girl with the handcart]]. [[sub-c|Subject C]], [[d-soldier|a young man in a soldier's coat]]. [[sub-d|Subject D]], [[d-veiled|a veiled woman]] who comes from the Quillet side. [[sub-e|Subject E]], [[d-curate|the curate]]. [[sub-f|Subject F]] is my own affair and need not trouble your Finding.
 
@@ -285,34 +360,35 @@ F. As [[hask|Mr Hask]] directed. Greatcoat, hat pulled down, muffler. Face not g
 ~ [[scrape|O. Scrape]]`
 	},
 
-	// Box 3: Mr Hask's own papers, taken from him when the sixth head is countersigned.
+	// Boxes 2, 3 and 4 hold papers of the card index, kept back until Findings II, III and IV are countersigned (`box` on an index source).
+	// Box 6: Mr Hask's own papers, taken from him when the sixth head is countersigned.
 	{
 		id: 'hask-memo',
-		annotators: ['pell'],
+		annotators: ['pell', 'hask'],
 		title: 'Most private: Mr Hask to the Registrar',
 		shelf: 'Documents taken from Mr Hask',
 		form: 'typed',
 		face: 'machine-9',
-		source: { type: 'box', box: 3 },
+		source: { type: 'box', box: 6 },
 		heads: ['s7'],
-		particulars: 'Typewritten. The o is filled. Undated. Minuted at the foot in red pencil.',
+		particulars: 'Typewritten. The o is filled. Undated. A note at the foot in purple copying-pencil, in a hand that slopes backward. Minuted beneath it in red pencil.',
 		body: `# Most private
 
 [[registrar|Registrar]],
 
 I ask leave to open a file upon a servant of this Department, to be styled [[sub-f|Subject F]].
 
-The grounds are three. F is of one blood with the person I now take to be the author of the Lamp: see the [[names-register|Nomenclatorial Register]], entry 4417, which I have marked. F hears evensong at the chapel of [[d-curate|the curate]] who supplies the paper. F stops each evening at the stall where the numbers are left.
+The grounds are three. F is of one blood with a lecturer of the Faculty of Law who was to have married a man removed from it in Year 24: see the [[names-register|Nomenclatorial Register]], entry 4417, which I have marked. F hears evensong in [[liberty|the Liberty]], where [[the-watch|the Watch]] enters by courtesy. F stops each evening at a stall upon [[bleed-bridge|Bleed Bridge]], as [[magpie|MAGPIE]] reports.
 
 Each of these may be innocent. I have found that three innocent things are generally one guilty one.
-
-I ask further that F be given the Lamp file to work. A clerk who is clean will find everything. A clerk who is not will leave something out, and I shall see what.
 
 I have put [[gribble|Gribble]] on F from the day of opening.
 
 ~ [[hask|B. Hask]], [[examiner|Examiner]]
 
-! Leave is given, with some reluctance. I should prefer that the Findings themselves be allowed to serve as the test. [[d-op|O.P.]]`
+!@2 8 Tallow. The Lamp file is come up from [[committee-of-letters|the Committee]]. I ask that F be given it to work. A clerk who is clean will find everything. A clerk who is not will leave something out, and I shall see what. H.
+
+! Leave is given for both, and for the second with some reluctance. I should prefer that the Findings themselves be allowed to serve as the test. [[d-op|O.P.]]`
 	},
 	{
 		id: 'signing-out',
@@ -322,7 +398,7 @@ I have put [[gribble|Gribble]] on F from the day of opening.
 		face: 'copybook',
 		stock: 'ledger',
 		wear: ['penknife'],
-		source: { type: 'box', box: 3 },
+		source: { type: 'box', box: 6 },
 		heads: ['s7'],
 		docket: "Found in Mr Hask's drawer, and not in the book it was cut from.",
 		particulars: 'Handwritten in ink, a neat hand. A leaf cut from a book with a penknife.',
@@ -349,7 +425,7 @@ The [[registrar|Registrar]], out 19.00. Does not sign. Is entered.
 		face: 'rough',
 		stock: 'ledger',
 		wear: ['penknife'],
-		source: { type: 'box', box: 3 },
+		source: { type: 'box', box: 6 },
 		heads: ['s7'],
 		docket: "Found in Mr Hask's drawer with the other leaf.",
 		particulars: 'Handwritten in ink, a rough hand. Dated by the old reckoning. A leaf cut from a book with a penknife.',
@@ -370,7 +446,7 @@ Garret, the [[gas-augur|gas-augur]]: in after midnight, singing. Spoken to.`
 		shelf: 'Documents taken from Mr Hask',
 		form: 'hand',
 		face: 'scrawl',
-		source: { type: 'box', box: 3 },
+		source: { type: 'box', box: 6 },
 		heads: ['s7'],
 		particulars: "Handwritten in ink, a scrawl.",
 		body: `# Statement of [[gribble|A. Gribble]], [[watcher|watcher]], made to the [[registrar|Registrar]] at her asking
@@ -394,7 +470,7 @@ I do not know where F was at 9. I know where F was not.
 		form: 'typed',
 		face: 'machine-17',
 		stock: 'flimsy',
-		source: { type: 'box', box: 3 },
+		source: { type: 'box', box: 6 },
 		heads: [],
 		docket: "Found under the Registrar's door before Mr Hask's drawer was opened. Sent down with what was in it.",
 		particulars: 'Typewritten on a Department-pattern machine that skips a space after every full stop. Paper: Department copy-flimsy. Unsigned.',

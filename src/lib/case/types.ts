@@ -18,11 +18,17 @@ export type RecordClass = 'watch' | 'examination' | 'post' | 'seizure';
 
 export type DocumentSource =
 	| { type: 'box'; box: number }
-	| { type: 'index'; terms: string[]; gate?: string }
+	/**
+	 * Filed in the card index. With `gate`, held in the strongroom until that Finding is countersigned.
+	 * With `box` as well, sent down in that box on the countersignature, whether or not its card was ever turned up.
+	 */
+	| { type: 'index'; terms: string[]; gate?: string; box?: number }
 	| { type: 'record'; recordClass: RecordClass; keys: string[]; date: RepublicanDate }
 	| { type: 'personal'; person: string }
 	/** Sent up from the Registry's cross-index once this many strings on the board are confirmed. */
 	| { type: 'cross'; strings: number }
+	/** The Registrar's notice, sent when this Finding is countersigned if a card it releases from the strongroom is already on the counter. */
+	| { type: 'notice'; gate: string }
 	| { type: 'attachment'; parent: string };
 
 export type DocumentForm = 'typed' | 'hand' | 'print';
@@ -121,6 +127,8 @@ export interface Section {
 	countersign: string;
 	/** Box of papers sent down on countersignature, if any. */
 	releasesBox?: number;
+	/** Classes of record the clerk is cleared to requisition once this Finding is countersigned. */
+	clears?: RecordClass[];
 }
 
 export interface LedgerCell {

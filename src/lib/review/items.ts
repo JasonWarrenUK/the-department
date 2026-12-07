@@ -6,6 +6,8 @@ import {
 	LEDGER_COUNTERSIGN,
 	RETURNS,
 	SECTIONS,
+	SIDE_COUNTERSIGN,
+	SIDE_IDENTITIES,
 	TIBBS_MANNER,
 	UI_TEXT
 } from '#lib/case/content/index.ts';
@@ -83,6 +85,15 @@ export function reviewItems(save: Save): ReviewItem[] {
 		});
 	}
 	items.push({ id: 'countersign:ledger', group: 'The Registrar', subgroup: 'Countersignatures', title: 'On countersigning Schedule A', where: 'Pop-up when Schedule A is countersigned', text: LEDGER_COUNTERSIGN, seen: save.ledgerSigned });
+	items.push({
+		id: 'countersign:notebook',
+		group: 'The Registrar',
+		subgroup: 'Countersignatures',
+		title: 'On reconciling the Notebook',
+		where: 'Red pencil in the Notebook when every link sent up is reconciled',
+		text: SIDE_COUNTERSIGN,
+		seen: SIDE_IDENTITIES.flat().every((identity) => save.reconciled.includes(identity.alias))
+	});
 	for (const [key, text] of Object.entries(RETURNS)) {
 		items.push({ id: `return:${key}`, group: 'The Registrar', subgroup: 'Returns', title: `Return: ${key}`, where: 'Red pencil under a section sent up and not yet right', text, seen: true });
 	}
