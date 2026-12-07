@@ -729,7 +729,7 @@ export function submitSection(save: Save, sectionId: string): Verdict {
 	const standing = parts.filter(settled).length;
 
 	if (standing < parts.length) {
-		const verdict = partial(ticked, standing, parts.length, faults, unfilled,'part');
+		const verdict = partial(ticked, standing, parts.length, faults, unfilled, 'part');
 		save.returns[sectionId] = verdict.note;
 		return { ...verdict, released: [], ticked };
 	}
@@ -778,7 +778,7 @@ export function submitLedger(save: Save): Verdict {
 	}
 	const standing = parts.filter(settled).length;
 	if (standing < parts.length) {
-		const verdict = partial(ticked, standing, parts.length, faults, unfilled,'part');
+		const verdict = partial(ticked, standing, parts.length, faults, unfilled, 'part');
 		save.returns.ledger = verdict.note;
 		return { ...verdict, released: [], ticked };
 	}
@@ -1011,7 +1011,7 @@ export function submitIdentities(save: Save): Verdict {
 		save.returns[SIDE_RETURN] = SIDE_COUNTERSIGN;
 		return { outcome: ticked > 0 ? 'countersigned' : 'incomplete', note: SIDE_COUNTERSIGN, released: [], ticked };
 	}
-	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, faults, unfilled,'group');
+	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, faults, unfilled, 'group');
 	save.returns[SIDE_RETURN] = verdict.note;
 	return { ...verdict, released: [], ticked };
 }
@@ -1282,10 +1282,12 @@ export function cabinet(save: Save, ids: string[]): Cabinet {
 			shelved.set(shelf, [...(shelved.get(shelf) ?? []), id]);
 		}
 	}
+	// The Finding that issues Schedule A stays current until the Schedule is signed: nothing later is issued before then.
+	const open = (section: string): boolean => !save.countersigned.includes(section) || (section === LEDGER_SECTION && !save.ledgerSigned);
 	const lampFile = [...issued]
 		.reverse()
 		.filter((section) => boxed.has(section))
-		.map((section) => ({ section, current: section === issued[latest] && !save.countersigned.includes(section), ids: sorted(boxed.get(section) ?? []) }));
+		.map((section) => ({ section, current: section === issued[latest] && open(section), ids: sorted(boxed.get(section) ?? []) }));
 	const referenceMaterials = REFERENCE_MATERIALS.map((group) => ({
 		group: group.label,
 		drawers: group.drawers.filter((drawer) => shelved.has(drawer.shelf)).map((drawer) => ({ shelf: drawer.shelf, ids: sorted(shelved.get(drawer.shelf) ?? []) }))

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DOCUMENTS, PERSONS, PERSON_BY_ID, RELATIONS, RETURNS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
+import { DOCUMENTS, LEDGER_SECTION, PERSONS, PERSON_BY_ID, RELATIONS, RETURNS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
 import * as fixtures from '../../../tests/fixtures/logic';
 import { HINTS, IDENTITIES, SIDE_IDENTITIES, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
 import * as logic from './logic';
@@ -160,6 +160,23 @@ describe('the Registrar', () => {
 		expect(logic.submitLedger(save)).toMatchObject({ outcome: 'progress', ticked: 1 });
 		expect(save.ledgerRows).toEqual(['crake']);
 		expect(save.ledgerSigned).toBe(false);
+	});
+
+	it('gives a part of Schedule A with three cells one note, however many are wrong', () => {
+		const cells = ['crake@19', 'crake@20', 'crake@21'];
+		const notes = [1, 2, 3].map((mistakes) => {
+			const save = fixtures.startedSave();
+			save.countersigned.push('s1', 's2', 's3');
+			save.ledger['crake@19'] = 'crakes-yard';
+			save.ledger['crake@20'] = 'crakes-yard';
+			save.ledger['crake@21'] = 'ram-retort';
+			for (const cell of cells.slice(0, mistakes)) save.ledger[cell] = 'no-such-place';
+			const verdict = logic.submitLedger(save);
+			expect(save.ledgerRows).toEqual([]);
+			return verdict.note;
+		});
+		expect(new Set(notes).size).toBe(1);
+		expect(notes[0]).toContain(RETURNS.amiss);
 	});
 });
 
@@ -442,6 +459,7 @@ describe('the Registry', () => {
 		expect(boxed.length).toBeGreaterThan(0);
 		for (const document of boxed) {
 			const source = document.source as { gate?: string; box?: number };
+			expect(source.gate, document.id).toBeDefined();
 			expect(SECTIONS.find((section) => section.releasesBox === source.box)?.id, document.id).toBe(source.gate);
 		}
 	});
@@ -876,6 +894,18 @@ describe('listing documents', () => {
 			['s1', false]
 		]);
 		expect(laid.lampFile[0].ids.sort()).toEqual(boxed(1).sort());
+	});
+
+	it('keeps the latest Finding open while Schedule A is still to be signed', () => {
+		const save = fixtures.startedSave();
+		const schedule = SECTIONS.findIndex((section) => section.id === LEDGER_SECTION);
+		save.countersigned.push(...SECTIONS.slice(0, schedule + 1).map((section) => section.id));
+		const ids = DOCUMENTS.filter((document) => document.source.type === 'box').map((document) => document.id);
+		expect(logic.cabinet(save, ids).lampFile[0]).toMatchObject({ section: LEDGER_SECTION, current: true });
+		save.ledgerSigned = true;
+		const after = logic.cabinet(save, ids).lampFile;
+		expect(after[0]).toMatchObject({ section: SECTIONS[schedule + 1].id, current: true });
+		expect(after.filter((finding) => finding.current)).toHaveLength(1);
 	});
 
 	it('names no Finding that has not been issued', () => {
