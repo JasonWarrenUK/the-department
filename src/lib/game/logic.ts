@@ -637,6 +637,34 @@ export function ledgerParts(): string[][] {
 	return gather(LEDGER_ROWS.map((row) => row.id), (row) => openCells(row).length);
 }
 
+/**
+ * Takes back the ticks of any part that a save holds only some of, where too
+ * few gaps are left in it to be settled together. The parts can be cut afresh
+ * between versions of the case, and a save from before then may have ticks in
+ * most of a part: sending the rest up would settle fewer than three gaps. What
+ * the clerk wrote in the gaps is kept, so the part can be sent up again whole.
+ */
+export function mendParts(save: Save): void {
+	for (const section of SECTIONS) {
+		if (save.countersigned.includes(section.id)) continue;
+		for (const part of partsOf(section)) {
+			const left = part.filter((blank) => !save.ticked.includes(blank.id)).length;
+			if (left === 0 || left >= LEAST_TOGETHER) continue;
+			const ids = part.map((blank) => blank.id);
+			save.ticked = save.ticked.filter((id) => !ids.includes(id));
+			// Her last note counted the parts that stood, and no longer holds.
+			delete save.returns[section.id];
+		}
+	}
+	if (save.ledgerSigned) return;
+	for (const part of ledgerParts()) {
+		const left = part.filter((row) => !save.ledgerRows.includes(row)).reduce((sum, row) => sum + openCells(row).length, 0);
+		if (left === 0 || left >= LEAST_TOGETHER) continue;
+		save.ledgerRows = save.ledgerRows.filter((row) => !part.includes(row));
+		delete save.returns.ledger;
+	}
+}
+
 /** Where the browser keeps the save in play. */
 export const SAVE_KEY = 'the-department.save.v2';
 

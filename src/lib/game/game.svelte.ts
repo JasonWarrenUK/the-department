@@ -40,6 +40,8 @@ function load(): Save {
 				}
 				// A string of a kind the game no longer has is taken down.
 				save.strings = save.strings.filter((string) => string.type in STRING_TYPES);
+				// The parts of a Finding may have been cut afresh since the save was made.
+				logic.mendParts(save);
 				return save;
 			}
 		}
