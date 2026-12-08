@@ -4,6 +4,7 @@
 	import { DOCUMENT_BY_ID, HEAD_LABELS, shelfLabel } from '#lib/case/content/index.ts';
 	import { game } from '#lib/game/game.svelte.ts';
 	import { cabinet, marksOf, tracker } from '#lib/game/logic.ts';
+	import * as drawers from './drawers.ts';
 
 	const labels = UI_TEXT.labels.PaperList;
 
@@ -18,16 +19,11 @@
 	const visible = $derived(filed.filter(matches));
 	const laid = $derived(cabinet(game.save, visible));
 	/** Groups the player has opened or closed by hand, by key; the rest stand as their default. */
-	let toggled: Record<string, boolean> = $state({});
+	let toggled: drawers.Toggled = $state({});
 	/** While a search is under way every group that holds a match is open, so that no match is hidden. */
-	const opened = (key: string, byDefault: boolean): boolean => !!wanted || (toggled[key] ?? byDefault);
-	/** Only a departure from the default is kept: the toggle fired when a group is first drawn, or when its default changes, records nothing. */
-	const remember = (key: string, byDefault: boolean) => (event: Event) => {
-		if (wanted) return;
-		const open = (event.currentTarget as HTMLDetailsElement).open;
-		if (open === byDefault) delete toggled[key];
-		else toggled[key] = open;
-	};
+	const opened = (key: string, byDefault: boolean): boolean => drawers.opened(toggled, key, byDefault, !!wanted);
+	/** Only a departure from the default is kept (`drawers.ts`). */
+	const remember = (key: string, byDefault: boolean) => (event: Event) => drawers.remember(toggled, key, byDefault, (event.currentTarget as HTMLDetailsElement).open, !!wanted);
 	const count = (ids: string[][]): number => ids.reduce((sum, list) => sum + list.length, 0);
 	const unmarked = (id: string): number => {
 		const marks = marksOf(game.save, id);
