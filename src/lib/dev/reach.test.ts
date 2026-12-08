@@ -97,6 +97,19 @@ describe('the dev tools: what can be reached by a milestone', () => {
 		expect(save.pulled.length).toBeLessThan(found.documents.length);
 	});
 
+	it('counts the Finding a held document waits on among what it needs', () => {
+		const found = all[all.length - 1];
+		let held = 0;
+		for (const document of DOCUMENTS) {
+			const source = document.source;
+			if (source.type !== 'index' || source.gate === undefined || !found.origins[document.id]) continue;
+			held += 1;
+			const gate = source.gate;
+			expect(needsOf(found, [document.id]).findings, document.id).toBeGreaterThanOrEqual(SECTIONS.findIndex((section) => section.id === gate) + 1);
+		}
+		expect(held).toBeGreaterThan(0);
+	});
+
 	it('files every slip of the wanted documents when asked', () => {
 		const found = before[1];
 		const save = logic.newSave();
