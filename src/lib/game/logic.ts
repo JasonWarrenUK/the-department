@@ -652,6 +652,8 @@ export function mendParts(save: Save): void {
 			if (left === 0 || left >= LEAST_TOGETHER) continue;
 			const ids = part.map((blank) => blank.id);
 			save.ticked = save.ticked.filter((id) => !ids.includes(id));
+			// Her last note counted the parts that stood, and no longer holds.
+			delete save.returns[section.id];
 		}
 	}
 	if (save.ledgerSigned) return;
@@ -659,6 +661,7 @@ export function mendParts(save: Save): void {
 		const left = part.filter((row) => !save.ledgerRows.includes(row)).reduce((sum, row) => sum + openCells(row).length, 0);
 		if (left === 0 || left >= LEAST_TOGETHER) continue;
 		save.ledgerRows = save.ledgerRows.filter((row) => !part.includes(row));
+		delete save.returns.ledger;
 	}
 }
 

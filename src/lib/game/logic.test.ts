@@ -79,6 +79,26 @@ describe('the Registrar', () => {
 		expect(signed.ticked).toEqual(half);
 	});
 
+	it('clears the note under a Finding or Schedule A whose ticks were taken back, and keeps it otherwise', () => {
+		const [first, second] = SECTIONS;
+		const mended = fixtures.startedSave();
+		mended.ticked = logic.partsOf(first)[0].slice(1).map((blank) => blank.id);
+		mended.returns[first.id] = 'a note that counted the parts';
+		mended.returns[second.id] = 'a note on a Finding left alone';
+		mended.ledgerRows = ['sub-d', 'penhallow'];
+		mended.returns.ledger = 'a note that counted the rows';
+		logic.mendParts(mended);
+		expect(mended.returns).toEqual({ [second.id]: 'a note on a Finding left alone' });
+
+		const whole = fixtures.startedSave();
+		whole.ticked = logic.partsOf(first)[0].map((blank) => blank.id);
+		whole.returns[first.id] = 'a note that still holds';
+		whole.ledgerRows = ['sub-d', 'penhallow', 'sub-f'];
+		whole.returns.ledger = 'a note that still holds';
+		logic.mendParts(whole);
+		expect(whole.returns).toEqual({ [first.id]: 'a note that still holds', ledger: 'a note that still holds' });
+	});
+
 	it('takes back the rows of a part of Schedule A that an older save holds too much of', () => {
 		for (const part of logic.ledgerParts()) {
 			for (let held = 0; held <= part.length; held += 1) {
