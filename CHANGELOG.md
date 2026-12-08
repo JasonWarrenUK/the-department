@@ -5,6 +5,13 @@ All notable changes to The Department are recorded here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08
+
+### Fixed
+
+- A save begun before 0.2.0 could hold a Finding or a part of Schedule A with only one or two gaps left to settle. On loading, the ticks of such a part are now taken back and what was written in its gaps is kept, so the part is sent up whole again.
+- The Registrar's note under a Finding or Schedule A is cleared when its ticks are taken back, since it counted parts that no longer stand.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
@@ -56,7 +63,8 @@ No user-facing changes.
 
 - Cleared three advisories raised against the old framework version; none could reach the published game.
 
-[Unreleased]: https://github.com/JasonWarrenUK/the-department/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/JasonWarrenUK/the-department/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/JasonWarrenUK/the-department/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/JasonWarrenUK/the-department/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JasonWarrenUK/the-department/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JasonWarrenUK/the-department/releases/tag/v0.1.0
