@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DOCUMENTS, LEDGER_SECTION, PERSONS, PERSON_BY_ID, RELATIONS, RETURNS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
+import { DOCUMENTS, LEDGER_CELLS, LEDGER_SECTION, PERSONS, PERSON_BY_ID, RELATIONS, RETURNS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
 import * as fixtures from '../../../tests/fixtures/logic';
 import { HINTS, IDENTITIES, SIDE_IDENTITIES, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
 import * as logic from './logic';
@@ -49,6 +49,52 @@ describe('the Registrar', () => {
 		expect(verdict.note).toContain('1 of 3 now stand');
 		expect(save.ticked.sort()).toEqual(['s2-comp', 's2-comp-post', 's2-office']);
 		expect(save.countersigned).toEqual(['s1']);
+	});
+
+	it('takes back the ticks of a part that an older save holds too much of to settle the rest together', () => {
+		for (const section of SECTIONS) {
+			for (const part of logic.partsOf(section)) {
+				const ids = part.map((blank) => blank.id);
+				// Every way of holding the first or the last few gaps of the part and no others.
+				for (let held = 0; held <= ids.length; held += 1) {
+					for (const ticks of [ids.slice(0, held), ids.slice(ids.length - held)]) {
+						const save = fixtures.startedSave();
+						save.ticked = [...ticks, 'a-gap-the-case-no-longer-has'];
+						for (const id of ids) save.report[id] = 'written';
+						logic.mendParts(save);
+						const left = ids.filter((id) => !save.ticked.includes(id)).length;
+						expect(left === 0 || left >= 3, `${section.id}: ${held} of ${ids.length}`).toBe(true);
+						// A part that could still be settled together keeps its ticks, and nothing written is lost.
+						if (held === ids.length || ids.length - held >= 3) expect(save.ticked).toEqual([...ticks, 'a-gap-the-case-no-longer-has']);
+						for (const id of ids) expect(save.report[id]).toBe('written');
+					}
+				}
+			}
+		}
+		const signed = fixtures.startedSave();
+		const half = logic.partsOf(SECTIONS[0])[0].slice(1).map((blank) => blank.id);
+		signed.countersigned.push(SECTIONS[0].id);
+		signed.ticked = [...half];
+		logic.mendParts(signed);
+		expect(signed.ticked).toEqual(half);
+	});
+
+	it('takes back the rows of a part of Schedule A that an older save holds too much of', () => {
+		for (const part of logic.ledgerParts()) {
+			for (let held = 0; held <= part.length; held += 1) {
+				const save = fixtures.startedSave();
+				save.ledgerRows = part.slice(0, held);
+				logic.mendParts(save);
+				const open = (row: string): number => LEDGER_CELLS.filter((cell) => cell.row === row && cell.state === 'open').length;
+				const left = part.filter((row) => !save.ledgerRows.includes(row)).reduce((sum, row) => sum + open(row), 0);
+				expect(left === 0 || left >= 3, `${part.join()}: ${held}`).toBe(true);
+			}
+		}
+		const signed = fixtures.startedSave();
+		signed.ledgerSigned = true;
+		signed.ledgerRows = ['sub-d'];
+		logic.mendParts(signed);
+		expect(signed.ledgerRows).toEqual(['sub-d']);
 	});
 
 	it('never settles fewer than three gaps at once, in any head or in the schedule', () => {
