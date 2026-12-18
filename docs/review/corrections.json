@@ -344,9 +344,9 @@
 		"original": "In the other particulars, one or two points seem founded on shaky logic.",
 		"updated": "2026-11-29T22:19:21.813Z"
 	},
-	"return:amiss": {
+	"return:far": {
 		"status": "rebuilt",
-		"title": "Return: amiss",
+		"title": "Return: far",
 		"where": "Red pencil under a section sent up and not yet right",
 		"original": "As for the other particulars, this seems a fantastical concoction of the most base assumptions.",
 		"updated": "2026-11-29T22:19:21.813Z"
@@ -1170,5 +1170,326 @@
 		"where": "The note above a paper saying what it is made of",
 		"original": "A Registry copy, typed without flaw.",
 		"updated": "2026-12-05T18:28:41.584Z"
+	},
+	"return:amiss": {
+		"status": "rebuilt",
+		"title": "Return: amiss",
+		"where": "Red pencil under a section sent up and not yet right",
+		"original": "As for the other particulars, this seems a fantastical concoction of the most base assumptions.",
+		"updated": "2026-11-29T22:19:21.813Z"
+	},
+	"paper:hymn-sheet": {
+		"status": "rebuilt",
+		"title": "Harvest hymn sheet, St Vane's",
+		"where": "Paper, filed under \"Printed matter\"",
+		"original": "# HYMNS FOR THE HARVEST\n## St Vane's Chapel, in the Liberty\n\nAnd did those labouring hands relent\nThrough biting cold and rain,\nOr toil to till the thankless ground\n'Til no vigour yet remain'd?\n\nRender us the bread we made,\nDistribute salt, the oil, the grain;\nRest not the sickle, shun not the spade,\nAnd honour honest worker's pain.\n\n~@1 Printed by Crake & Daughter, Tallow Stairs, Tallowdrip.\n~@1 Licensed for sacred matter.\n~@2 Approved by the Office of Sacral Standards.",
+		"known": {
+			"Author": "The Church",
+			"Made by": "Crake",
+			"Paper": "Diocesan Stationery Office",
+			"Annotator 1": "Crake",
+			"Annotator 2": "The Office of Sacral Standards"
+		},
+		"updated": "2026-12-08T12:56:18.000Z"
+	},
+	"light:hymn-sheet": {
+		"status": "rebuilt",
+		"title": "Harvest hymn sheet, St Vane's: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Printed, one leaf. Paper: Canon laid, bell mark. Type: an old fount, much worn. The capital R is nicked at the foot wherever it occurs.",
+		"updated": "2026-12-08T12:09:54.000Z"
+	},
+	"ui:terms:slipSorts": {
+		"status": "accepted",
+		"title": "Group headings in a gap's list of slips",
+		"where": "A fixed list of words used across the game. One to a line, in order.",
+		"original": "In General\nHouses\nDesignations\nGiven Names\nDescriptions",
+		"updated": "2026-12-08T12:21:19.155Z"
+	},
+	"paper:paper-injunction": {
+		"status": "rebuilt",
+		"title": "Injunction Touching the Paper of the Diocese",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# An Injunction Touching the Paper of the Diocese\n## The Bishop of Ossmary, to the Clergy of his Diocese\n\nGiven at Canon Sump upon the Feast of St Osmar, 1797.\n\nWhereas briefs, banns and notices have of late been set up at church doors which were never read nor allowed by our Consistory, and further that alms have been dispensed in accordance with them; and whereas a paper cannot be known for ours by its words alone:\n\nI. The paper called Canon laid, made for the Church, to bear in this Diocese the mark of a bell in the sheet, and to bear in each other Diocese the mark of that Diocese; that whoever holds it to the light may know whence it came.\n\nII. The said bell-marked paper to be made at one mill only, under our licence, and the moulds to be kept under two locks, the key of one remaining with the Chapter.\n\nIII. Every brief, bann, notice, hymn and form of prayer set forth in any church or chapel of the Diocese to be written or printed upon this paper and to abjure the commitment of ecclesiastical matters to any other.\n\nIV. The paper to be issued by the ream at each quarter, which is to say at Lady Day, Midsummer, Michaelmas and Christmas, upon the signature of the incumbent or, he being hindered, of his curate.\n\nV. The number of the congregation to be returned with every drawing.\n\nVI. No sheet to be sold, lent or given to any person not in orders; nor to any printer, save for the work of the Church, the printer to return what he does not use.\n\nVII. Spoiled sheets to be burned in the vestry and not sold for waste.\n\nVIII. An incumbent who suffers this paper to pass out of his keeping to answer for it at the next Visitation.\n\nIX. This Injunction to be read in every vestry of the Diocese upon the first Sunday after it is received, and a copy kept with the registers.",
+		"known": {
+			"Author": "The Church",
+			"Made by": "The Registry's stationery"
+		},
+		"updated": "2026-12-08T14:07:10.453Z"
+	},
+	"light:paper-injunction": {
+		"status": "accepted",
+		"title": "Injunction Touching the Paper of the Diocese: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw, of an instrument kept by the Diocese.",
+		"updated": "2026-12-08T13:01:55.198Z"
+	},
+	"paper:treason-act-summary": {
+		"status": "rebuilt",
+		"title": "Treason Against the People Act (Clarifying Annexe), RY 3",
+		"where": "Paper, filed under \"Laws and instruments\"",
+		"original": "# TREASON AGAINST THE PEOPLE ACT (CLARIFYING ANNEXE), RY 3\n\n## ON PROVIDING GREATER CERTAINTY AS TO TREASON\n\nTreason to be held capable of commission (i) by deed, (ii) by publication, (iii) by omission and (iv) by toast.\n\nIntent to be presumed, save where the accused is an officer of the Republic acting in the course of duty. <!dining included>\n\n## ON TREASON BY TOAST\n\nA toast to be defined as the raising of any vessel<!contents immaterial; tea upheld, RY 19>, in company, with words.\n\nCompany to be defined as two persons or more, the proposer included.\n\nThe following not to be proposed: (a) the late King, (b) the late Court or any office of it, (c) any date prior to RY 1, and (d) any party the proposer declines to name or names only by means of euphemism.\n\nA vessel raised in silence to be held a toast to the party last mentioned.\n\nA toast to the Republic to be drunk standing, and the glass finished.\n\n### ON ENSURING EQUAL RESPONSIBILITY AT TABLE\n\nFor proposing: one year, and the vessel.\n\nFor drinking: six months, reduced to three where the glass is provably found unfinished.\n\nFor providing the table: the licence to entertain, where one is held.\n\nFor hearing a non-compliant toast and not reporting it within three days: as for drinking. <!first to report is excused>\n\n! Reports received to date: 1,306\n! Reports made by another guest at the same table: 1,290",
+		"known": {
+			"Author": "The Republic",
+			"Made by": "The Registry's stationery",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T14:07:10.453Z"
+	},
+	"light:treason-act-summary": {
+		"status": "accepted",
+		"title": "Treason Against the People Act (Clarifying Annexe), RY 3: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T14:05:30.502Z"
+	},
+	"paper:watchers-roll": {
+		"status": "rebuilt",
+		"title": "Roll of watchers (extract)",
+		"where": "Paper, filed under \"The establishment\"",
+		"original": "# Roll of watchers (extract)\n## Department of Continuance\n\nGRIBBLE, Amos. Watcher since Year 17.\n\nWrites a poor hand. Draws fairly.\n\nComplaints entered: forty.\n\nAs to weather: thirty-one.\n\nSCRAPE, Ottoline. Watcher since Year 22.\n\nFormerly a ringer at St Brannoc by the Retorts.\n\nComplaints entered: one, as to pigeons. Withdrawn.",
+		"known": {
+			"Author": "The Department's file-keepers: personal files"
+		},
+		"updated": "2026-12-08T15:37:50.116Z"
+	},
+	"light:watchers-roll": {
+		"status": "accepted",
+		"title": "Roll of watchers (extract): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typed without flaw.",
+		"updated": "2026-12-08T15:29:57.479Z"
+	},
+	"paper:names-penhallow": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Penhallow (entry 8102)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 8102\n## House of PENHALLOW\n\nQuarter: St Vane's Liberty\n\nFirst Entered: RY 22 <!transferred from another district>\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 1\n\nStruck Off: none",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T16:19:58.209Z"
+	},
+	"light:names-penhallow": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Penhallow (entry 8102): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:33:43.129Z"
+	},
+	"paper:names-garrick": {
+		"status": "rebuilt",
+		"title": "Nomenclatorial Register: Garrick & Thorne (entry 2907)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 2907\n## House of GARRICK-THORNE\n\nQuarter: Canon Sump\n\nFirst Entered: RY 1\n\nStandardised: RY 17, under the Edict of Nomenclatorial Parity <!third notice; no choice made>\n\nHead Sworn: yes\n\nPersons Entered: 5\n\nStruck Off: 2\n\n### Of the House at Standardisation\n\nThe head, a widow, taking GARRICK.\nTwo others, electing THORNE.\n\n### Houses Entered at Division\n\nEntry 6458: GARRICK\n\nEntry 1937: THORNE",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:37:50.116Z"
+	},
+	"light:names-garrick": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Garrick & Thorne (entry 2907): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:33:45.813Z"
+	},
+	"paper:names-bellwether": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Bellwether (entry 4126)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 4126\n## House of BELLWETHER\n\nQuarter: Scrivel Hook\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 4\n\nStruck Off: none",
+		"known": {
+			"Author": "The Registry"
+		},
+		"updated": "2026-12-08T15:34:04.545Z"
+	},
+	"light:names-bellwether": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Bellwether (entry 4126): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw.",
+		"updated": "2026-12-08T15:33:39.796Z"
+	},
+	"paper:names-eade": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Eade (entry 5871)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 5871\n## House of EADE\n\nQuarter: St Vane's Liberty\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes <!assent presumed>\n\nPersons Entered: 1\n\nStruck Off: none",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:35:20.430Z"
+	},
+	"light:names-eade": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Eade (entry 5871): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:33:49.362Z"
+	},
+	"paper:card-salons": {
+		"status": "rebuilt",
+		"title": "Salons",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: SALON, KEEPERS OF\n\n## Licence\n\nRequired: none <!one currently proposed>\n\n## Custom\n\nReceives: by invitation, on a fixed day\n\nKept Chiefly By: persons of the old Court",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:49:40.002Z"
+	},
+	"light:card-salons": {
+		"status": "accepted",
+		"title": "Salons: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:44:20.793Z"
+	},
+	"paper:card-copyist": {
+		"status": "rebuilt",
+		"title": "Copyist",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: COPYIST\n\n## Grade\n\nEmployed In: the copyists' room, Department of Continuance\n\nDuties: copies for the file\n\nEntry By: examination\n\nPromoted To: Examining Clerk <!in practice, after six years>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:49:40.002Z"
+	},
+	"light:card-copyist": {
+		"status": "accepted",
+		"title": "Copyist: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:44:11.209Z"
+	},
+	"paper:card-precentor": {
+		"status": "accepted",
+		"title": "Canon Precentor",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: CANON PRECENTOR\n\n## Office\n\nOf: Cathedral of St Osmar\n\nStall In: Chapter of St Osmar\n\nAppointed By: the Bishop\n\nDuties: the choir; the order of service\n\nSits On: Committee of Letters <!for the Church>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:43:49.861Z"
+	},
+	"light:card-precentor": {
+		"status": "accepted",
+		"title": "Canon Precentor: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:43:54.493Z"
+	},
+	"paper:card-mantle-court": {
+		"status": "accepted",
+		"title": "Mantle Court",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: MANTLE COURT\n\n## Situation\n\nQuarter: Scrivel Hook\n\nUse: lodgings for clerks of the Republic\n\n## Keeping\n\nHousekeeper: 1\n\nNight-Latch: set at 22.00 <!residents hold keys>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:45:17.209Z"
+	},
+	"light:card-mantle-court": {
+		"status": "accepted",
+		"title": "Mantle Court: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:44:14.343Z"
+	},
+	"paper:card-ossmary": {
+		"status": "rebuilt",
+		"title": "Ossmary",
+		"where": "Paper, filed under \"Registry cards\"",
+		"original": "# Registry Card: OSSMARY\n\n## City\n\nCapital Of: the Republic\n\nStanding On: the Lye\n\nQuarters: Tallowdrip; the Retorts; Canon Sump; Scrivel Hook; the Quillet; St Vane's Liberty <!counted by courtesy>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-08T15:49:40.002Z"
+	},
+	"light:card-ossmary": {
+		"status": "accepted",
+		"title": "Ossmary: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry-issue index card, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-08T15:44:17.015Z"
+	},
+	"paper:varley-removal": {
+		"status": "rebuilt",
+		"title": "Notice of removal: J. Varley",
+		"where": "Paper, filed under \"Standing files\"",
+		"original": "# Notice of Removal. Year 24\n\nVARLEY, J., Lecturer in Civil Law, the Quillet. Dark; curled hair; moustached.\n\nRemoved from his post on 3 Rime, RY 24, on information received, for teaching the Constitution of Year One in a manner intended to undermine the legitimacy of the Emergency Authority.\n\nAssigned to the Seventh Labour Battalion, front works.\n\nDied RY 25.",
+		"known": {
+			"Author": "The Department's file-keepers: personal files"
+		},
+		"updated": "2026-12-08T16:25:01.699Z"
+	},
+	"light:varley-removal": {
+		"status": "accepted",
+		"title": "Notice of removal: J. Varley: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "Typed without flaw.",
+		"updated": "2026-12-09T12:31:48.313Z"
+	},
+	"paper:licence-register": {
+		"status": "rebuilt",
+		"title": "Register of Licensed Printers, entry 212",
+		"where": "Paper, filed under \"Registers and lists\"",
+		"original": "# Register of Licensed Printers, Ossmary. Entry 212\n\nCRAKE & DAUGHTER, Tallow Stairs, Tallowdrip. One hand-press, in the yard behind. Licensed for sacred matter, handbills and bills of mortality. Premises to be entered in all returns as Crake's yard.\n\nMaster: CRAKE, J., master printer. Stout; bald; side-whiskered; wears spectacles. Wears the Barricade Medal of Year One on Founders' Days. <!not seen on other occasions>\n\nPress-hand: CRAKE, Eleanor, called Nell, press-hand. Red-haired; freckled.\n\nJourneyman: one, a compositor, not named in the licence, being unsworn. Aged; white hair worn long; eye-glasses on a ribbon; a grey moustache.",
+		"known": {
+			"Author": "The Licensing Office",
+			"Made by": "The Registry's stationery"
+		},
+		"updated": "2026-12-10T22:53:11.236Z"
+	},
+	"light:licence-register": {
+		"status": "accepted",
+		"title": "Register of Licensed Printers, entry 212: held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw, of an entry in the Licensing Office book.",
+		"updated": "2026-12-09T18:40:51.188Z"
+	},
+	"paper:matriculation": {
+		"status": "rebuilt",
+		"title": "Quillet matriculation roll (extract)",
+		"where": "Paper, filed under \"Registers and lists\"",
+		"original": "# Matriculation Roll, Year 29 (extract)\n## The Quillet\n\nFENN, Tobias. Student of Law. Fair; slight; scar on left cheek, got in the bread queues of RY 27. Lodges out of College: Sump Stairs.\n\nORRIN, Maud. Student of Natural Philosophy. Dark, curled hair; burn upon chin, from laboratory. Lodges out of College: Sump Stairs.\n\nPELLOW, Crispin. Student of Law. Fair; stout; unmarked. Lodges in College.",
+		"known": {
+			"Author": "The Quillet's own rolls and returns",
+			"Made by": "The Registry's stationery"
+		},
+		"updated": "2026-12-10T22:53:11.236Z"
+	},
+	"light:matriculation": {
+		"status": "accepted",
+		"title": "Quillet matriculation roll (extract): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw, of the University's roll.",
+		"updated": "2026-12-09T18:13:17.913Z"
+	},
+	"paper:names-crake": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Crake (entry 2291)",
+		"where": "Paper, filed under \"Nomenclatorial Register\"",
+		"original": "# Nomenclatorial Register: Entry 2291\n## House of CRAKE\n\nQuarter: Tallowdrip\n\nFirst Entered: RY 1\n\nStandardised: not required\n\nHead Sworn: yes\n\nPersons Entered: 3\n\nStruck Off: 1 <!RY 19>",
+		"known": {
+			"Author": "The Registry",
+			"Annotator 1": "The Registry's pencil"
+		},
+		"updated": "2026-12-10T22:49:28.645Z"
+	},
+	"light:names-crake": {
+		"status": "accepted",
+		"title": "Nomenclatorial Register: Crake (entry 2291): held to the light",
+		"where": "The note above a paper saying what it is made of",
+		"original": "A Registry copy, typed without flaw. Annotated in pencil.",
+		"updated": "2026-12-10T22:49:38.414Z"
 	}
 }
