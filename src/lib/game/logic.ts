@@ -20,6 +20,7 @@ import {
 	SIDE_COUNTERSIGN,
 	SIDE_IDENTITIES,
 	SIDE_RETURN,
+	SIDE_RETURNS,
 	UI_TEXT,
 	WITHHELD_PERSON
 } from '#lib/case/content/index.ts';
@@ -984,45 +985,67 @@ export function inkedIdentities(save: Save): Record<string, string> {
 	for (const identity of IDENTITIES) {
 		if (identity.blanks.every((blank) => save.ticked.includes(blank))) inked[identity.alias] = identity.is;
 	}
-	for (const identity of SIDE_IDENTITIES.flat()) {
+	for (const identity of SIDE_IDENTITIES) {
 		if (save.reconciled.includes(identity.alias)) inked[identity.alias] = identity.is;
 	}
 	return inked;
 }
 
+/** The fewest identities the Registrar will rule on at once, on the same rule as a Finding. */
+export const FEWEST_IDENTITIES = 3;
+
 /**
- * Sends the notebook's links up to the Registrar, who reconciles the side
- * identities a group at a time: a group stands when the clerk has every cover
- * name in it and each is linked, directly or through others, to the right
- * slip. Nothing here is needed to close the file.
+ * True while a Finding not yet countersigned asks for the slip this identity
+ * comes to. Ruling on it from the notebook would confirm that Finding's
+ * answer by a side door, so it waits for the Finding.
+ */
+export function heldIdentity(save: Save, identity: { is: string }): boolean {
+	return SECTIONS.some((section) => !save.countersigned.includes(section.id) && section.blanks.some((blank) => blank.answer === identity.is));
+}
+
+/**
+ * Sends the notebook's links up to the Registrar. She rules on every link
+ * that comes, directly or through others, to a slip that is not itself an
+ * alias, three or more at once, and inks them only if every one is right: any
+ * mistake gets the one note, however many there are. A link whose answer a
+ * Finding still open asks for is not ruled on, nor one the Finding itself
+ * states. When fewer than three identities are left in all, those are ruled
+ * on together. Nothing here is needed to close the file.
  */
 export function submitIdentities(save: Save): Verdict {
-	const settled = (group: { alias: string }[]): boolean => group.every((identity) => save.reconciled.includes(identity.alias));
-	let ticked = 0;
-	let amiss = false;
-	let unfilled = false;
-	for (const group of SIDE_IDENTITIES) {
-		if (settled(group)) continue;
-		if (group.some((identity) => !save.slips.includes(identity.alias) || identify(save, identity.alias) === undefined)) {
-			unfilled = true;
-			continue;
-		}
-		const mistakes = group.filter((identity) => identify(save, identity.alias)?.is !== identity.is).length;
-		if (mistakes === 0) {
-			ticked += 1;
-			for (const identity of group) save.reconciled.push(identity.alias);
-		} else {
-			amiss = true;
-		}
+	const sent = (alias: string): boolean => {
+		const end = identify(save, alias)?.is;
+		return save.slips.includes(alias) && end !== undefined && SLIP_BY_ID[end]?.kind !== 'alias';
+	};
+	const inked = inkedIdentities(save);
+	const open = SIDE_IDENTITIES.filter((identity) => !save.reconciled.includes(identity.alias));
+	const linked = open.filter((identity) => sent(identity.alias));
+	const judged = linked.filter((identity) => !heldIdentity(save, identity));
+	const withheld = judged.length < linked.length || IDENTITIES.some((identity) => !(identity.alias in inked) && sent(identity.alias));
+	const notes: string[] = withheld ? [SIDE_RETURNS.withheld] : [];
+	const done = (outcome: Verdict['outcome'], ticked: number): Verdict => {
+		const note = notes.join(' ');
+		save.returns[SIDE_RETURN] = note;
+		return { outcome, note, released: [], ticked };
+	};
+
+	if (judged.length === 0 || judged.length < Math.min(FEWEST_IDENTITIES, open.length)) {
+		if (!withheld) notes.push(RETURNS.incomplete);
+		else if (judged.length > 0) notes.push(SIDE_RETURNS.few);
+		return done('incomplete', 0);
 	}
-	const standing = SIDE_IDENTITIES.filter(settled).length;
-	if (standing === SIDE_IDENTITIES.length) {
-		save.returns[SIDE_RETURN] = SIDE_COUNTERSIGN;
-		return { outcome: ticked > 0 ? 'countersigned' : 'incomplete', note: SIDE_COUNTERSIGN, released: [], ticked };
+	if (judged.some((identity) => identify(save, identity.alias)?.is !== identity.is)) {
+		notes.push(RETURNS.amiss);
+		return done('returned', 0);
 	}
-	const verdict = partial(ticked, standing, SIDE_IDENTITIES.length, amiss, unfilled, 'group');
-	save.returns[SIDE_RETURN] = verdict.note;
-	return { ...verdict, released: [], ticked };
+	for (const identity of judged) save.reconciled.push(identity.alias);
+	if (SIDE_IDENTITIES.every((identity) => save.reconciled.includes(identity.alias))) {
+		notes.length = 0;
+		notes.push(SIDE_COUNTERSIGN);
+		return done('countersigned', judged.length);
+	}
+	notes.push(SIDE_RETURNS.reconciled);
+	return done('progress', judged.length);
 }
 
 export interface Identification {

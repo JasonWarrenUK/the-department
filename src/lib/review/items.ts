@@ -8,6 +8,8 @@ import {
 	SECTIONS,
 	SIDE_COUNTERSIGN,
 	SIDE_IDENTITIES,
+	SIDE_RETURN,
+	SIDE_RETURNS,
 	TIBBS_MANNER,
 	UI_TEXT
 } from '#lib/case/content/index.ts';
@@ -92,8 +94,19 @@ export function reviewItems(save: Save): ReviewItem[] {
 		title: 'On reconciling the Notebook',
 		where: 'Red pencil in the Notebook when every link sent up is reconciled',
 		text: SIDE_COUNTERSIGN,
-		seen: SIDE_IDENTITIES.flat().every((identity) => save.reconciled.includes(identity.alias))
+		seen: SIDE_IDENTITIES.every((identity) => save.reconciled.includes(identity.alias))
 	});
+	for (const [key, text] of Object.entries(SIDE_RETURNS)) {
+		items.push({
+			id: `return:notebook:${key}`,
+			group: 'The Registrar',
+			subgroup: 'Returns',
+			title: `Return on the Notebook: ${key}`,
+			where: 'Red pencil in the Notebook under links sent up',
+			text,
+			seen: (key === 'reconciled' && save.reconciled.length > 0) || (save.returns[SIDE_RETURN] ?? '').includes(text)
+		});
+	}
 	for (const [key, text] of Object.entries(RETURNS)) {
 		items.push({ id: `return:${key}`, group: 'The Registrar', subgroup: 'Returns', title: `Return: ${key}`, where: 'Red pencil under a section sent up and not yet right', text, seen: true });
 	}
@@ -227,6 +240,7 @@ export function reviewItems(save: Save): ReviewItem[] {
 		hintSteps: { title: 'Hint buttons', seen: true },
 		hintUnits: { title: 'Hint headings', seen: true },
 		gapPrompts: { title: 'Prompts in empty gaps', seen: true },
+		slipSorts: { title: 'Group headings in a gap\'s list of slips', seen: true },
 		emptyGap: { title: 'Messages when a gap has nothing to offer', seen: true },
 		slipKinds: { title: 'Kinds of slip', seen: true },
 		recordClasses: { title: 'Classes of record', seen: opened('registry') },

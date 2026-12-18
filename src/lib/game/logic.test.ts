@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DOCUMENTS, LEDGER_CELLS, LEDGER_SECTION, PERSONS, PERSON_BY_ID, RELATIONS, RETURNS, SECTIONS, WITHHELD_PERSON } from '#lib/case/content/index.ts';
 import * as fixtures from '../../../tests/fixtures/logic';
-import { HINTS, IDENTITIES, SIDE_IDENTITIES, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
+import { HINTS, IDENTITIES, SECTION_BY_ID, SIDE_IDENTITIES, SIDE_RETURNS, SLIPS, hintRegister, nameLevel, personLabel } from '#lib/case/content/index.ts';
 import * as logic from './logic';
+import type { Save, Verdict } from './logic';
 import { slipLabel } from './markup';
 
 describe('the whole file', () => {
@@ -130,36 +131,103 @@ describe('the Registrar', () => {
 		expect(save.ticked).toEqual([]);
 	});
 
-	it('reconciles the side identities from the notebook in groups of three or more, and needs none of them (Jason, 2026-12-05)', () => {
+	it('gives every alias one identity, stated by a Finding or ruled on from the notebook (Jason, 2026-12-10)', () => {
 		const stated = IDENTITIES.map((identity) => identity.alias);
-		for (const group of SIDE_IDENTITIES) {
-			expect(group.length).toBeGreaterThanOrEqual(3);
-			for (const identity of group) {
-				expect(SLIPS.find((slip) => slip.id === identity.alias)?.kind, identity.alias).toBe('alias');
-				expect(logic.LINKABLE_KINDS, identity.is).toContain(SLIPS.find((slip) => slip.id === identity.is)?.kind);
-				expect(stated, identity.alias).not.toContain(identity.alias);
-			}
+		const side = SIDE_IDENTITIES.map((identity) => identity.alias);
+		expect(new Set(side).size).toBe(side.length);
+		for (const slip of SLIPS.filter((candidate) => candidate.kind === 'alias')) {
+			expect(Number(stated.includes(slip.id)) + Number(side.includes(slip.id)), slip.id).toBe(1);
 		}
+		for (const identity of SIDE_IDENTITIES) {
+			const kind = SLIPS.find((slip) => slip.id === identity.is)?.kind;
+			expect(logic.LINKABLE_KINDS, identity.is).toContain(kind);
+			expect(kind, identity.is).not.toBe('alias');
+		}
+	});
+
+	it('rules on the notebook only three identities or more at once, all or none, and needs none of them', () => {
+		const free = SIDE_IDENTITIES.filter((identity) => !logic.heldIdentity(fixtures.startedSave(), identity));
+		const [one, two, three, four] = free;
+		const mark = (save: Save, identities: { alias: string; is: string }[]): void => {
+			for (const identity of identities) {
+				save.slips.push(identity.alias, identity.is);
+				logic.linkSlips(save, identity.alias, identity.is);
+			}
+		};
 
 		const save = fixtures.startedSave();
-		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', ticked: 0 });
-		const [first] = SIDE_IDENTITIES;
-		for (const identity of first) save.slips.push(identity.alias, identity.is);
-		logic.linkSlips(save, first[0].alias, first[0].is);
-		logic.linkSlips(save, first[1].alias, first[1].is);
-		expect(logic.submitIdentities(save).ticked).toBe(0);
-		logic.linkSlips(save, first[2].alias, first[0].is);
-		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'returned', note: expect.stringContaining(RETURNS.amiss), ticked: 0 });
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', note: RETURNS.incomplete, ticked: 0 });
+		mark(save, [one, two]);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', note: RETURNS.incomplete, ticked: 0 });
 		expect(logic.inkedIdentities(save)).toEqual({});
-		logic.linkSlips(save, first[2].alias, first[2].is);
-		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'progress', ticked: 1 });
-		expect(logic.inkedIdentities(save)).toEqual(Object.fromEntries(first.map((identity) => [identity.alias, identity.is])));
+		mark(save, [three]);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'progress', note: SIDE_RETURNS.reconciled, ticked: 3 });
+		expect(logic.inkedIdentities(save)).toEqual(Object.fromEntries([one, two, three].map((identity) => [identity.alias, identity.is])));
+		mark(save, [four]);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', ticked: 0 });
+		expect(save.reconciled).not.toContain(four.alias);
+
+		const wrong = (among: number, mistaken: number[]): Verdict => {
+			const attempt = fixtures.startedSave();
+			mark(attempt, free.slice(0, among));
+			for (const index of mistaken) logic.linkSlips(attempt, free[index].alias, free[index].is === 'tibbs' ? 'pell' : 'tibbs');
+			const verdict = logic.submitIdentities(attempt);
+			expect(attempt.reconciled).toEqual([]);
+			return verdict;
+		};
+		const notes = [wrong(3, [0]), wrong(3, [2]), wrong(3, [0, 1, 2]), wrong(5, [4]), wrong(5, [0, 3])];
+		for (const verdict of notes) expect(verdict).toEqual({ outcome: 'returned', note: RETURNS.amiss, released: [], ticked: 0 });
 
 		const closed = fixtures.startedSave();
 		fixtures.playThrough(closed);
 		expect(closed.ended).toBe(true);
 		expect(closed.reconciled).toEqual([]);
-		for (const identity of SIDE_IDENTITIES.flat()) expect(closed.slips, identity.alias).toContain(identity.alias);
+	});
+
+	it('does not rule from the notebook on an identity that a Finding still open asks for', () => {
+		const answers = (sectionId: string): string[] => SECTION_BY_ID[sectionId].blanks.flatMap((blank) => (typeof blank.answer === 'string' ? [blank.answer] : []));
+		for (const identity of SIDE_IDENTITIES) {
+			const asking = SECTIONS.filter((section) => answers(section.id).includes(identity.is)).map((section) => section.id);
+			const save = fixtures.startedSave();
+			expect(logic.heldIdentity(save, identity), identity.alias).toBe(asking.length > 0);
+			save.countersigned.push(...asking.slice(0, -1));
+			expect(logic.heldIdentity(save, identity), identity.alias).toBe(asking.length > 0);
+			save.countersigned.push(...asking.slice(-1));
+			expect(logic.heldIdentity(save, identity), identity.alias).toBe(false);
+		}
+
+		const start = fixtures.startedSave();
+		const held = SIDE_IDENTITIES.filter((identity) => logic.heldIdentity(start, identity));
+		const free = SIDE_IDENTITIES.filter((identity) => !logic.heldIdentity(start, identity));
+		const save = fixtures.startedSave();
+		for (const identity of [...held.slice(0, 3), ...free.slice(0, 2)]) {
+			save.slips.push(identity.alias, identity.is);
+			logic.linkSlips(save, identity.alias, identity.is);
+		}
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', note: `${SIDE_RETURNS.withheld} ${SIDE_RETURNS.few}`, ticked: 0 });
+		const third = free[2];
+		save.slips.push(third.alias, third.is);
+		logic.linkSlips(save, third.alias, third.is);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'progress', note: `${SIDE_RETURNS.withheld} ${SIDE_RETURNS.reconciled}`, ticked: 3 });
+		for (const identity of held.slice(0, 3)) expect(save.reconciled).not.toContain(identity.alias);
+
+		const cover = IDENTITIES[0];
+		const stated = fixtures.startedSave();
+		stated.slips.push(cover.alias, cover.is);
+		logic.linkSlips(stated, cover.alias, cover.is);
+		expect(logic.submitIdentities(stated)).toMatchObject({ outcome: 'incomplete', note: SIDE_RETURNS.withheld, ticked: 0 });
+		expect(logic.inkedIdentities(stated)).toEqual({});
+	});
+
+	it('does not send up a link that ends at another alias', () => {
+		const free = SIDE_IDENTITIES.filter((identity) => !logic.heldIdentity(fixtures.startedSave(), identity));
+		const save = fixtures.startedSave();
+		for (const identity of free.slice(0, 4)) save.slips.push(identity.alias, identity.is);
+		logic.linkSlips(save, free[0].alias, free[0].is);
+		logic.linkSlips(save, free[1].alias, free[1].is);
+		logic.linkSlips(save, free[2].alias, free[3].alias);
+		expect(logic.submitIdentities(save)).toMatchObject({ outcome: 'incomplete', note: RETURNS.incomplete, ticked: 0 });
+		expect(save.reconciled).toEqual([]);
 	});
 
 	it('gives a part one note, however many of its points are wrong and whichever they are', () => {

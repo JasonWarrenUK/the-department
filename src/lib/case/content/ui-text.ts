@@ -99,7 +99,7 @@ export const UI_TEXT = {
 				"Select words in any document and press \"Note Selected Prose\"; the passage is copied here with a link back and stays highlighted in the document.",
 				"\"Inventory of Aliases\" lists cover names, descriptions, initials and given names that appear on their own. Your answer is then written beside those words in every document.",
 				"Your links are in pencil. When the Finding itself states one of these identities and the Registrar confirms it, that one is written in ink.",
-				"\"Send Up for Reconciliation\" sends your links to the Registrar. She checks the ones the Registry can vouch for, in groups, and writes those in ink too. No Finding depends on them."
+				"\"Send Up for Reconciliation\" sends your links to the Registrar. She checks at least three at a time and writes them in ink only if every one is right. A link to another alias is sent once that alias is linked in its turn. A link that bears on a Finding still to be confirmed waits for that Finding. No Finding depends on them."
 			]
 		},
 		"intray": {

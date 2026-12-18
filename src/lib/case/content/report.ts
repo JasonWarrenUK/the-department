@@ -147,32 +147,63 @@ export const IDENTITIES: { alias: string; is: string; blanks: string[] }[] = [
 ];
 
 /**
- * Identities no Finding asks for. The Registrar reconciles them a group at a
- * time when the clerk sends the notebook's links up; none is needed to close
- * the file. Each group has at least three, on the same rule as a Finding.
+ * Identities no Finding states: every other cover name, loose given name,
+ * set of initials and description in the papers (Jason, 2026-12-10: every
+ * row of the Inventory of Aliases can be ruled on). The Registrar reconciles
+ * them when the clerk sends the notebook's links up, three or more at once
+ * and all or none; none is needed to close the file. One whose answer a
+ * Finding still open asks for is held until that Finding is countersigned
+ * (`heldIdentity` in `logic.ts`).
  */
-export const SIDE_IDENTITIES: { alias: string; is: string }[][] = [
-	[
-		{ alias: 'sub-a', is: 'crake' },
-		{ alias: 'sub-b', is: 'nell' },
-		{ alias: 'sub-e', is: 'penhallow' }
-	],
-	[
-		{ alias: 'g-barnaby', is: 'hask' },
-		{ alias: 'g-octavia', is: 'pell' },
-		{ alias: 'g-dunmow', is: 'tibbs' }
-	],
-	[
-		{ alias: 'g-josiah', is: 'crake' },
-		{ alias: 'g-jonas', is: 'varley' },
-		{ alias: 'g-jabez', is: 'vetch' }
-	],
-	[
-		{ alias: 'magpie', is: 'loake' },
-		{ alias: 'corncrake', is: 'scrape' },
-		{ alias: 'd-writer', is: 'tibbs' }
-	]
+export const SIDE_IDENTITIES: { alias: string; is: string }[] = [
+	{ alias: 'sub-a', is: 'crake' },
+	{ alias: 'sub-b', is: 'nell' },
+	{ alias: 'sub-e', is: 'penhallow' },
+	{ alias: 'g-barnaby', is: 'hask' },
+	{ alias: 'g-octavia', is: 'pell' },
+	{ alias: 'g-dunmow', is: 'tibbs' },
+	{ alias: 'g-josiah', is: 'crake' },
+	{ alias: 'g-jonas', is: 'varley' },
+	{ alias: 'g-jabez', is: 'vetch' },
+	{ alias: 'g-hesper', is: 'ambrose' },
+	{ alias: 'g-clerk', is: 'sault' },
+	{ alias: 'magpie', is: 'loake' },
+	{ alias: 'corncrake', is: 'scrape' },
+	{ alias: 'd-writer', is: 'tibbs' },
+	{ alias: 'd-compositor', is: 'marl' },
+	{ alias: 'd-old-man', is: 'marl' },
+	{ alias: 'd-master', is: 'crake' },
+	{ alias: 'd-girl', is: 'nell' },
+	{ alias: 'd-curate', is: 'penhallow' },
+	{ alias: 'd-incumbent', is: 'eade' },
+	{ alias: 'd-soldier', is: 'fenn' },
+	{ alias: 'd-lodgings-girl', is: 'orrin' },
+	{ alias: 'd-satchel', is: 'orrin' },
+	{ alias: 'd-stout', is: 'thrupp' },
+	{ alias: 'd-own-man', is: 'gribble' },
+	{ alias: 'd-ram', is: 'ram-retort' },
+	{ alias: 'd-dean', is: 'thackaberry' },
+	{ alias: 'd-dean-quillet', is: 'thackaberry' },
+	{ alias: 'd-ct', is: 'thackaberry' },
+	{ alias: 'd-young-gent', is: 'varley' },
+	{ alias: 'd-jv', is: 'varley' },
+	{ alias: 'd-lady-lecturer', is: 'ambrose' },
+	{ alias: 'd-veiled', is: 'ambrose' },
+	{ alias: 'd-lady', is: 'ambrose' },
+	{ alias: 'd-w', is: 'ambrose' },
+	{ alias: 'd-ha', is: 'ambrose' },
+	{ alias: 'd-clerkly', is: 'sault' },
+	{ alias: 'd-typist', is: 'sault' },
+	{ alias: 'd-h', is: 'hask' },
+	{ alias: 'd-op', is: 'pell' }
 ];
+
+/** The Registrar's notes on links sent up from the notebook, other than the two a Finding's return shares with it. */
+export const SIDE_RETURNS = {
+	reconciled: 'I have compared the identities before me with the records of the Registry and find that they agree; they have accordingly been entered in ink.',
+	withheld: 'Such identities as bear upon a Finding I have not yet countersigned are returned as they stand; I shall consider them once that Finding has been made.',
+	few: 'The remainder are too few to justify the time of the Registry.'
+};
 
 /** The Registrar's note when every side identity stands. */
 export const SIDE_COUNTERSIGN = 'I find that your notebook now agrees with the Registry in every identity the Registry is in a position to vouch for. I had not asked it of you, and I have thought it proper to have the fact entered upon your file.';
