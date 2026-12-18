@@ -193,7 +193,17 @@
 
 	const rowTitle = (row: Row): string => (row.added && row.who === NO_ONE && !row.kept ? 'Add another author' : handLabel(row.hand));
 
-	async function persist(): Promise<void> {
+	/** `removed` is a review just taken away here, which the file must not put back. */
+	async function persist(removed?: string): Promise<void> {
+		try {
+			// The file may have been changed since this page was opened: whatever is later there stands, and is not written over.
+			const onFile = (await (await fetch('/__review')).json()) as Record<string, Correction>;
+			for (const [id, entry] of Object.entries(onFile)) {
+				if (id !== removed && (!corrections[id] || entry.updated > corrections[id].updated)) corrections[id] = entry;
+			}
+		} catch {
+			// The built game has no file to read. The browser's copy stands.
+		}
 		const body = JSON.stringify(corrections, null, '\t');
 		try {
 			localStorage.setItem(LOCAL, body);
@@ -241,7 +251,7 @@
 		chooseMaking(reviewed);
 		note = '';
 		keepUnreviewed = false;
-		void persist();
+		void persist(item.id);
 	}
 
 	async function copyAll(): Promise<void> {
