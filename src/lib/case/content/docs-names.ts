@@ -75,7 +75,7 @@ export const NAMES_DOCUMENTS: CaseDocument[] = [
 
 Established: RY 1
 
-Holds: one entry for every house of the Republic {{+this division only}}
+Holds: one entry for every house of the Republic {{+this district only}}
 
 Filed By: the name of the house
 
@@ -99,7 +99,7 @@ Open To: officers of this Department {{+and to the house itself, on application;
 	},
 	entry({ surname: "crake", number: 2291, house: "[[house-crake|CRAKE]]", quarter: "[[tallowdrip|Tallowdrip]]", persons: "3", struck: "1 {{+RY 19}}" }),
 	entry({ surname: "marl", number: 7740, house: "[[house-marl|MARL]]", quarter: "[[tallowdrip|Tallowdrip]]", sworn: "no {{+declined, RY 1; file opened}}", persons: "1" }),
-	entry({ surname: "penhallow", number: 8102, house: "[[house-penhallow|PENHALLOW]]", quarter: "[[liberty|St Vane's Liberty]]", entered: "RY 22 {{+transferred from another division}}", persons: "1" }),
+	entry({ surname: "penhallow", number: 8102, house: "[[house-penhallow|PENHALLOW]]", quarter: "[[liberty|St Vane's Liberty]]", entered: "RY 22 {{+transferred from another district}}", persons: "1" }),
 	entry({ surname: "thackaberry", number: 1582, house: "[[thackaberry-lisle|THACKABERRY-LISLE]]", quarter: "[[canon-sump|Canon Sump]] {{+house let since RY 6}}", standardised: "RY 9, under the [[names-act|Edict of Nomenclatorial Parity]]", sworn: "yes {{+promptly}}", persons: "3", titled: "Thackaberry & Lisle", alsoFiled: ["lisle"], more: "### Of the House at Standardisation\n\nThe head, taking THACKABERRY.\nTwo others, electing LISLE.\n\n### Houses Entered at Division\n\nEntry 7826: [[house-thackaberry|THACKABERRY]]\n\nEntry 2364: [[house-lisle|LISLE]]" }),
 	entry({ surname: "thackaberry", number: 7826, descendant: true, house: "[[house-thackaberry|THACKABERRY]]", quarter: "[[canon-sump|Canon Sump]]", entered: "RY 9", persons: "1" }),
 	entry({ surname: "lisle", number: 2364, descendant: true, house: "[[house-lisle|LISLE]]", quarter: "[[tallowdrip|Tallowdrip]]", entered: "RY 9", persons: "2" }),
@@ -108,7 +108,7 @@ Open To: officers of this Department {{+and to the house itself, on application;
 	entry({ surname: "quode", number: 3920, house: "[[house-quode|QUODE]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "2" }),
 	entry({ surname: "loake", number: 512, house: "[[house-loake|LOAKE]]", quarter: "[[liberty|St Vane's Liberty]]", persons: "6", struck: "2" }),
 	entry({ surname: "thrupp", number: 5348, house: "[[house-thrupp|THRUPP]]", quarter: "[[liberty|St Vane's Liberty]]", persons: "2", struck: "1 {{+a serjeant of the Watch}}" }),
-	entry({ surname: "garrick", number: 2907, house: "[[garrick-thorne|GARRICK-THORNE]]", quarter: "[[canon-sump|Canon Sump]]", standardised: "RY 17, under the [[names-act|Edict of Nomenclatorial Parity]] {{+third notice; no choice made, the registering officer chose}}", persons: "5", struck: "2", titled: "Garrick & Thorne", alsoFiled: ["thorne"], more: "### Of the House at Standardisation\n\nThe head, a widow, taking GARRICK.\nTwo others, electing THORNE.\n\n### Houses Entered at Division\n\nEntry 6458: [[house-garrick|GARRICK]]\n\nEntry 1937: [[house-thorne|THORNE]]" }),
+	entry({ surname: "garrick", number: 2907, house: "[[garrick-thorne|GARRICK-THORNE]]", quarter: "[[canon-sump|Canon Sump]]", standardised: "RY 17, under the [[names-act|Edict of Nomenclatorial Parity]] {{+third notice; no choice made}}", persons: "5", struck: "2", titled: "Garrick & Thorne", alsoFiled: ["thorne"], more: "### Of the House at Standardisation\n\nThe head, a widow, taking GARRICK.\nTwo others, electing THORNE.\n\n### Houses Entered at Division\n\nEntry 6458: [[house-garrick|GARRICK]]\n\nEntry 1937: [[house-thorne|THORNE]]" }),
 	entry({ surname: "garrick", number: 6458, descendant: true, house: "[[house-garrick|GARRICK]]", quarter: "[[canon-sump|Canon Sump]]", entered: "RY 17", persons: "1" }),
 	entry({ surname: "thorne", number: 1937, descendant: true, house: "[[house-thorne|THORNE]]", quarter: "[[scrivel-hook|Scrivel Hook]]", entered: "RY 17", persons: "2" }),
 	entry({ surname: "varley", number: 7213, house: "[[house-varley|VARLEY]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "3", struck: "1 {{+front works, RY 24}}" }),
@@ -120,7 +120,7 @@ Open To: officers of this Department {{+and to the house itself, on application;
 	entry({ surname: "lanyard", number: 3391, house: "[[house-lanyard|LANYARD]]", quarter: "[[tallowdrip|Tallowdrip]]", persons: "7", struck: "1 {{+RY 28}}" }),
 	entry({ surname: "tolladay", number: 846, house: "[[house-tolladay|TOLLADAY]]", quarter: "[[canon-sump|Canon Sump]]", entered: "RY 5 {{+on the second sweep}}", persons: "2" }),
 	entry({ surname: "vetch", number: 7488, house: "[[house-vetch|VETCH]]", quarter: "[[scrivel-hook|Scrivel Hook]]", entered: "RY 12", persons: "3" }),
-	entry({ surname: "pellow", number: 9015, house: "[[house-pellow|PELLOW]]", quarter: "[[scrivel-hook|Scrivel Hook]]", entered: "RY 14 {{+transferred from another division}}", persons: "5" }),
+	entry({ surname: "pellow", number: 9015, house: "[[house-pellow|PELLOW]]", quarter: "[[scrivel-hook|Scrivel Hook]]", entered: "RY 14 {{+transferred from another district}}", persons: "5" }),
 	entry({ surname: "coyle", number: 264, house: "[[house-coyle|COYLE]]", quarter: "[[liberty|St Vane's Liberty]]", persons: "9", struck: "8 {{+the house will close with the head}}" }),
 	entry({ surname: "bellwether", number: 4126, house: "[[house-bellwether|BELLWETHER]]", quarter: "[[scrivel-hook|Scrivel Hook]]", persons: "4" }),
 	entry({ surname: "hobday", number: 3057, house: "[[house-hobday|HOBDAY]]", quarter: "[[tallowdrip|Tallowdrip]]", entered: "RY 2", persons: "3" }),

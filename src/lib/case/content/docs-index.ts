@@ -41,13 +41,13 @@ Drawn for St Vane's by [[d-curate|the curate]], [[penhallow|Fr A. Penhallow]], o
 
 Given at [[canon-sump|Canon Sump]] upon the Feast of St Osmar, 1797.
 
-Whereas briefs, banns and notices have of late been set up at church doors which were never read nor allowed by us, and alms have been given upon them; and whereas a paper cannot be known for ours by its words alone:
+Whereas briefs, banns and notices have of late been set up at church doors which were never read nor allowed by [[consistory|our Consistory]], and further that alms have been dispensed in accordance with them; and whereas a paper cannot be known for ours by its words alone:
 
-I. A paper to be made for this Diocese and for no other, laid, and marked in the sheet with a bell, that whoever holds it to the light may know whence it came.
+I. The paper called [[canon-laid|Canon laid]], made for the Church, to bear in this Diocese the mark of a bell in the sheet, and to bear in each other Diocese the mark of that Diocese; that whoever holds it to the light may know whence it came.
 
-II. The said paper, to be called [[canon-laid|Canon laid]], to be made at one mill only, under our licence, and the moulds to be kept under two locks, the key of one remaining with the Chapter.
+II. The said bell-marked paper to be made at one mill only, under our licence, and the moulds to be kept under two locks, the key of one remaining with [[chapter|the Chapter]].
 
-III. Every brief, bann, notice, hymn and form of prayer set forth in any church or chapel of the Diocese to be written or printed upon this paper and upon no other.
+III. Every brief, bann, notice, hymn and form of prayer set forth in any church or chapel of the Diocese to be written or printed upon this paper and to abjure the commitment of ecclesiastical matters to any other.
 
 IV. The paper to be issued by the ream at each quarter, which is to say at Lady Day, Midsummer, Michaelmas and Christmas, upon the signature of the incumbent or, he being hindered, of his curate.
 
@@ -214,38 +214,42 @@ The Bishop notes that he does not forget the other prayers.
 		stock: 'canon-laid',
 		source: { type: 'index', terms: ["st vane's", 'st vanes', "st vane's chapel", 'hymn sheet', 'hymn sheets', 'harvest hymns'] },
 		heads: ['s2'],
-		particulars: "Printed, one leaf. Paper: [[canon-laid|Canon laid]], bell mark. Type: an old fount, much worn. The capital R is nicked at the foot wherever it occurs. Printer's name at the foot.",
+		annotators: ['crake', 'sacral-standards'],
+		particulars: "Printed, one leaf. Paper: [[canon-laid|Canon laid]], bell mark. Type: an old fount, much worn. The capital R is nicked at the foot wherever it occurs.",
 		body: `# [[harvest-hymns|HYMNS FOR THE HARVEST]]
 ## [[st-vanes|St Vane's Chapel]], in [[liberty|the Liberty]]
 
-Reap what the cold year left to reap,
-Carry it in before the rain;
-Raise up a song for those who sleep,
-Raise it for those who yet remain.
+And did those labouring hands relent
+Through biting cold and rain,
+Or toil to till the thankless ground
+'Til no vigour yet remain'd?
 
-Render to each the bread he made,
-Render the salt, the oil, the flame;
-Rest the tired sickle and the spade,
-Remember every reaper's name.
+Render us the bread we made,
+Distribute salt, the oil, the grain;
+Rest not the sickle, shun not the spade,
+And honour honest worker's pain.
 
-~ Printed by [[crake|Crake]] & Daughter, [[tallow-stairs|Tallow Stairs]], [[tallowdrip|Tallowdrip]]. Licensed for sacred matter.`
+~@1 Printed by [[crake|Crake]] & Daughter, [[tallow-stairs|Tallow Stairs]], [[tallowdrip|Tallowdrip]].
+~@1 Licensed for sacred matter.
+~@2 Approved by [[sacral-standards|the Office of Sacral Standards]].`
 	},
 	{
 		id: 'licence-register',
+		annotators: ['registry-pencil'],
 		title: 'Register of Licensed Printers, entry 212',
 		shelf: 'Registers and lists',
 		form: 'typed',
 		face: 'machine-3',
 		source: { type: 'index', terms: ['crake', 'crake & daughter', 'crake and daughter', 'tallow stairs', 'tallowdrip', 'licensed printers', 'printers', 'licensing office'] },
 		heads: ['s2', 's3'],
-		particulars: 'A Registry copy, typed without flaw, of an entry in the [[licensing-office|Licensing Office]] book.',
+		particulars: 'A Registry copy, typed without flaw, of an entry in the [[licensing-office|Licensing Office]] book. Annotated in pencil.',
 		body: `# Register of Licensed Printers, [[ossmary|Ossmary]]. Entry 212
 
 [[crake-and-daughter|CRAKE & DAUGHTER]], [[tallow-stairs|Tallow Stairs]], [[tallowdrip|Tallowdrip]]. One hand-press, in the yard behind. Licensed for sacred matter, handbills and bills of mortality. Premises to be entered in all returns as [[crakes-yard|Crake's yard]].
 
-Master: [[crake|CRAKE, J.]], [[master-printer|master printer]]. Stout; bald; side-whiskered; wears spectacles. Wears [[barricade-medal|the Barricade Medal]] of Year One on Founders' Days and on no other day.
+Master: [[crake|CRAKE, J.]], [[master-printer|master printer]]. Stout; bald; side-whiskered; wears spectacles. Wears [[barricade-medal|the Barricade Medal]] of Year One on Founders' Days. {{+not seen on other occasions}}
 
-Press-hand: [[nell|CRAKE, Eleanor, called Nell]], [[press-hand|press-hand]]. Red-haired; freckled. Goes about with the handcart.
+Press-hand: [[nell|CRAKE, Eleanor, called Nell]], [[press-hand|press-hand]]. Red-haired; freckled.
 
 Journeyman: one, a [[compositor|compositor]], not named in the licence, being unsworn. Aged; white hair worn long; eye-glasses on a ribbon; a grey moustache.`
 	},
@@ -281,9 +285,9 @@ Journeyman: one, a [[compositor|compositor]], not named in the licence, being un
 		body: `# Matriculation Roll, Year 29 (extract)
 ## [[quillet|The Quillet]]
 
-[[fenn|FENN, Tobias]]. [[student-law|Student of Law]]. Fair; slight; a scar on the left cheek, got in the bread queues of Year 27. Lodges out of College: [[sump-stairs|Sump Stairs]], in [[liberty|the Liberty]].
+[[fenn|FENN, Tobias]]. [[student-law|Student of Law]]. Fair; slight; scar on left cheek, got in the bread queues of RY 27. Lodges out of College: [[sump-stairs|Sump Stairs]].
 
-[[orrin|ORRIN, Maud]]. [[student-natphil|Student of Natural Philosophy]]. Dark, curled hair; a burn upon the chin, from the laboratory. Lodges out of College: Sump Stairs, in the Liberty.
+[[orrin|ORRIN, Maud]]. [[student-natphil|Student of Natural Philosophy]]. Dark, curled hair; burn upon chin, from laboratory. Lodges out of College: Sump Stairs.
 
 [[pellow|PELLOW, Crispin]]. Student of Law. Fair; stout; unmarked. Lodges in College.`
 	},
@@ -516,21 +520,18 @@ I HAVE HAD THE 4S. FOR MUST BUT NOT FOR TALLOW.`
 		shelf: 'Standing files',
 		form: 'typed',
 		face: 'machine-3',
-		wear: ['pinned'],
 		source: { type: 'index', terms: ['varley', 'removals'] },
 		heads: ['s5', 's6'],
-		particulars: 'Typed without flaw. A second paper is pinned behind it.',
+		particulars: 'Typed without flaw.',
 		body: `# Notice of Removal. Year 24
 
 [[varley|VARLEY, J.]], [[lect-civil|Lecturer in Civil Law]], [[quillet|the Quillet]]. Dark; curled hair; moustached.
 
-Removed from his post on 3 Rime, RY 24, on information received, for teaching the [[constitution|Constitution of Year One]] as though it were in force.
+Removed from his post on 3 Rime, RY 24, on information received, for teaching the [[constitution|Constitution of Year One]] in a manner intended to undermine the legitimacy of the [[emergency-authority|Emergency Authority]].
 
 Assigned to the [[labour-battalion|Seventh Labour Battalion]], front works.
 
-Died Year 25, of the works.
-
-The information received is filed herewith. It is unsigned, as the best information is.`
+Died RY 25.`
 	},
 	{
 		id: 'denunciation',
@@ -787,11 +788,19 @@ Resolved: that the scuttle be looked into.
 		body: `# Roll of watchers (extract)
 ## [[department|Department of Continuance]]
 
-[[gribble|GRIBBLE, Amos]]. [[watcher|Watcher]] since Year 17. Writes a poor hand and draws a fair face. Complaints entered: forty. As to weather: thirty-one.
+[[gribble|GRIBBLE, Amos]]. [[watcher|Watcher]] since Year 17.
 
-To the thirty-first the [[registrar|Registrar]] replied that it would be a matter of some regret to learn that any watcher of this Department had found a means of keeping dry.
+Writes a poor hand. Draws fairly.
 
-[[scrape|SCRAPE, Ottoline]]. Watcher since Year 22. Formerly a ringer at [[st-brannoc|St Brannoc by the Retorts]]. Asks for high posts and has had three. Complaints entered: one, as to pigeons. Withdrawn.`
+Complaints entered: forty.
+
+As to weather: thirty-one.
+
+[[scrape|SCRAPE, Ottoline]]. Watcher since Year 22.
+
+Formerly a ringer at [[st-brannoc|St Brannoc by the Retorts]].
+
+Complaints entered: one, as to pigeons. Withdrawn.`
 	},
 	{
 		id: 'watch-conduct',
@@ -948,7 +957,7 @@ A name of two parts joined to be held a name of [[old-court|the late Court]].
 
 Every house bearing such a name to be standardised to one part, and the standardisation to be entered in the [[names-register|Nomenclatorial Register]].
 
-The part retained to be chosen by the head of the house within thirty days of notice.
+The part retained to be chosen by the head of the house within thirty days of notice, whether or not received.
 
 In default of choice, the registering officer to choose. {{+generally chooses the shorter}}
 
@@ -964,7 +973,7 @@ A part so taken to pass to the children of that person and to no other member of
 
 For the use of a struck part upon any paper: five shillings, and the paper.
 
-For the engraving, painting or embroidering of a struck part upon any object: the object.
+For the engraving, painting, embroidering or otherwise affixing of a struck part upon any object: the object.
 
 For the use of a struck part in speech: no penalty under this Edict. {{+officially}}
 
@@ -1002,7 +1011,7 @@ Every person in the employ of any of these, where that person handles paper, mon
 
 ### ON REFUSAL
 
-A person declining the Oath to be removed from post, trade or pulpit, without pension.
+A person declining, deferring or qualifying the Oath to be removed from post, trade or pulpit, without pension.
 
 A person so removed not to be employed {{+at all}} by any person who has sworn. {{+exclusions observed for the printing trade, there being too few compositors}}
 
@@ -1384,6 +1393,148 @@ Licensed: none
 Required Of: the master and every hand who handles copy`
 	},
 	{
+		id: 'card-sacral-standards',
+		annotators: ['registry-pencil'],
+		title: 'Office of Sacral Standards',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['sacral standards', 'office of sacral standards', 'sacred matter'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[sacral-standards|OFFICE OF SACRAL STANDARDS]]
+
+## Constitution
+
+Established: RY 22
+
+Answers To: [[emergency-authority|Emergency Authority]]
+
+Officers: assessors {{+2}}
+
+## Approval
+
+Required For: sacred matter, before issue
+
+Matter Assessed: hymns; prayers; sermons; orders of service
+
+Exempt: matter issued by order of the [[bishop|Bishop]]
+
+Given: in print, below the imprint {{+fee by the hundred}}
+
+Standards Applied: not published {{+not written down}}
+
+Refused In RY 30: 3 {{+all 3 approved on resubmission}}
+
+## Distinct From
+
+[[licensing-office|Licensing Office]]: licenses the printer`
+	},
+	{
+		id: 'card-sign-of-the-plough',
+		annotators: ['registry-pencil'],
+		title: 'Sign of the Plough',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['sign of the plough', 'plough'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[sign-of-the-plough|SIGN OF THE PLOUGH]]
+
+## Trade
+
+Trade: almanac-maker
+
+Matter Issued: concordances; almanac sheets
+
+Price: one farthing the sheet
+
+## Licence
+
+Issued By: [[licensing-office|Licensing Office]]
+
+Matter Licensed: handbills {{+an almanac is a handbill}}
+
+Master: entered in the licence {{+not copied here}}
+
+## Compliance
+
+Calendars Set: Republican; old, beside it
+
+Required By: [[measures-act|Measures and Days (Rationalisation) Act]]
+
+Formes Surrendered: 1 {{+RY 9}}`
+	},
+	{
+		id: 'card-consistory',
+		annotators: ['registry-pencil'],
+		title: 'Consistory of Ossmary',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['consistory', 'consistory of ossmary'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[consistory|CONSISTORY OF OSSMARY]]
+
+## Constitution
+
+Court Of: the [[bishop|Bishop]]
+
+Members: 3
+
+## Business
+
+Matters Heard: faculties; briefs; banns; notices; discipline of clergy
+
+Matter Allowed: whatever was set up at a church door
+
+## Standing
+
+Sittings Suspended: RY 2 {{+not resumed}}
+
+Discipline Of Clergy: to the [[bishop|Bishop]], at Visitation
+
+Approval Of Matter: to the [[sacral-standards|Office of Sacral Standards]], RY 22 {{+unassigned RY 2 to RY 22}}`
+	},
+	{
+		id: 'card-chapter',
+		annotators: ['registry-pencil'],
+		title: 'Chapter of St Osmar',
+		shelf: 'Registry cards',
+		form: 'typed',
+		face: 'machine-3',
+		source: { type: 'index', terms: ['chapter', 'chapter of st osmar', 'cathedral chapter'] },
+		heads: [],
+		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
+		body: `# Registry Card: [[chapter|CHAPTER OF ST OSMAR]]
+
+## Constitution
+
+Body Of: [[cathedral|Cathedral of St Osmar]]
+
+Stalls: 12
+
+Stalls Filled: 7 {{+no installation since RY 22}}
+
+Offices: [[canon-precentor|Canon Precentor]]; 3 others
+
+## Business
+
+Matters Kept: the fabric; the choir; the muniments
+
+Keys Held: 1 {{+of 2}}
+
+Held Under: [[paper-injunction|Injunction Touching the Paper of the Diocese]]
+
+## Standing
+
+Meetings: quarterly {{+minutes requisitioned since RY 4}}
+
+Stipend Of A Vacant Stall: to [[republic|the Republic]]`
+	},
+	{
 		id: 'card-booksellers',
 		annotators: ['registry-pencil'],
 		title: 'Booksellers',
@@ -1433,13 +1584,11 @@ On [[bleed-bridge|Bleed Bridge]]: {{9=>}} {{+~13}} {{+~27}} {{+5}}`
 
 ## Licence
 
-Required: none {{+one has been proposed}}
+Required: none {{+one currently proposed}}
 
 ## Custom
 
 Receives: by invitation, on a fixed day
-
-Guests Entered: none {{+by the host}}
 
 Kept Chiefly By: persons of the [[old-court|old Court]]`
 	},
@@ -1459,11 +1608,11 @@ Kept Chiefly By: persons of the [[old-court|old Court]]`
 
 Employed In: the copyists' room, [[department|Department of Continuance]]
 
-Duties: fair copies for the file
+Duties: copies for the file
 
 Entry By: examination
 
-Promoted To: [[examining-clerk|Examining Clerk]] {{+in practice after six years}}`
+Promoted To: [[examining-clerk|Examining Clerk]] {{+in practice, after six years}}`
 	},
 	{
 		id: 'card-precentor',
@@ -1472,7 +1621,7 @@ Promoted To: [[examining-clerk|Examining Clerk]] {{+in practice after six years}
 		shelf: 'Registry cards',
 		form: 'typed',
 		face: 'machine-3',
-		source: { type: 'index', terms: ['canon precentor', 'precentor'] },
+		source: { type: 'index', terms: ['canon precentor', 'precentor', 'chapter', 'chapter of st osmar'] },
 		heads: [],
 		particulars: 'A Registry-issue index card, typed without flaw. Annotated in pencil.',
 		body: `# Registry Card: [[canon-precentor|CANON PRECENTOR]]
@@ -1480,6 +1629,8 @@ Promoted To: [[examining-clerk|Examining Clerk]] {{+in practice after six years}
 ## Office
 
 Of: [[cathedral|Cathedral of St Osmar]]
+
+Stall In: [[chapter|Chapter of St Osmar]]
 
 Appointed By: the [[bishop|Bishop]]
 
@@ -1715,7 +1866,7 @@ Capital Of: [[republic|the Republic]]
 
 Standing On: [[lye|the Lye]]
 
-Quarters: [[tallowdrip|Tallowdrip]]; [[retorts|the Retorts]]; [[canon-sump|Canon Sump]]; [[scrivel-hook|Scrivel Hook]]; [[quillet|the Quillet]]; [[liberty|St Vane's Liberty]] {{+the Liberty is counted by courtesy}}`
+Quarters: [[tallowdrip|Tallowdrip]]; [[retorts|the Retorts]]; [[canon-sump|Canon Sump]]; [[scrivel-hook|Scrivel Hook]]; [[quillet|the Quillet]]; [[liberty|St Vane's Liberty]] {{+counted by courtesy}}`
 	},
 	{
 		id: 'card-lye',
@@ -1969,11 +2120,11 @@ Intent to be presumed, save where the accused is an officer of [[republic|the Re
 
 ## ON TREASON BY TOAST
 
-A toast to be defined as the raising of any vessel, in company, with words. {{+contents immaterial; tea upheld, RY 19}}
+A toast to be defined as the raising of any vessel{{+contents immaterial; tea upheld, RY 19}}, in company, with words.
 
 Company to be defined as two persons or more, the proposer included.
 
-The following not to be proposed: (a) the late King, (b) [[old-court|the late Court]] or any office of it, (c) any former date, and (d) any party the proposer declines to name.
+The following not to be proposed: (a) the late King, (b) [[old-court|the late Court]] or any office of it, (c) any date prior to RY 1, and (d) any party the proposer declines to name or names only by means of euphemism.
 
 A vessel raised in silence to be held a toast to the party last mentioned.
 
@@ -1983,11 +2134,11 @@ A toast to the Republic to be drunk standing, and the glass finished.
 
 For proposing: one year, and the vessel.
 
-For drinking: six months, reduced to three where the glass is found unfinished.
+For drinking: six months, reduced to three where the glass is provably found unfinished.
 
 For providing the table: the licence to entertain, where one is held.
 
-For hearing a toast and not reporting it within three days: as for drinking. {{+first to report is excused}}
+For hearing a non-compliant toast and not reporting it within three days: as for drinking. {{+first to report is excused}}
 
 ! Reports received to date: 1,306
 ! Reports made by another guest at the same table: 1,290`
@@ -2010,7 +2161,7 @@ All weights, lengths and volumes used in trade to be reckoned henceforth in tens
 
 The pound, the yard and the pint to be retained in name and redefined in quantity.
 
-Every scale, rod and vessel in public use to be surrendered for stamping within the year. An unstamped measure to have no standing in any bargain.
+Every scale, rod and vessel in public use to be surrendered for stamping before the close of RY 2. An unstamped measure to have no standing in any bargain.
 
 The coinage and the hours of the day to be excepted from this Act, pending the report of a Commission.
 
@@ -2036,7 +2187,7 @@ Fine for a printer who issues an almanac of the old calendar without the Republi
 
 Fine for a trader found in possession of an unstamped measure: the measure, and its value again.
 
-For the keeping of the seventh day as a day of rest in any public office: the day's pay of every person so resting.
+For the keeping of the seventh day, or of any day kept in its stead, as a day of rest in any public office: the day's pay of every person so resting.
 
 For the ringing of a bell to mark a day of the old week: referred to [[diocese|the Diocese]].`
 	}

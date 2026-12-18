@@ -153,8 +153,8 @@ export const HINTS: HintTopic[] = [
 		question: "The information of Year 24",
 		tiers: [
 			["The Faculty of Law lost one of its lecturers in that year. I should look at who was returned as teaching there, year by year.", "The Faculty of Law lost a lecturer in that year. Look at who was returned as teaching there, year by year.", "The Faculty of Law lost a lecturer that year. See who was returned."],
-			["Once you have the name that is no longer returned, I should ask the Card Index for it. A notice of removal is kept, and something is pinned behind it.", "Once you have the name that is no longer returned, look it up in the Card Index. A notice of removal is kept, with something pinned behind it.", "Look the missing name up. There is a notice of removal. Something is pinned behind it."],
-			["The man is Varley, Lecturer in Civil Law, removed in Year 24 and dead the year after. The information against him is filed with his notice.", "The man is Varley, Lecturer in Civil Law, removed in Year 24. The information against him is filed with his notice.", "Varley. The information is with his notice of removal."]
+			["Once you have the name that is no longer returned, I should ask the Card Index for it. A notice of removal is kept under it, and so is the information it was made upon.", "Once you have the name that is no longer returned, look it up in the Card Index. A notice of removal is kept under it, and the information it was made upon.", "Look the missing name up. There is a notice of removal, and the information it was made upon."],
+			["The man is Varley, Lecturer in Civil Law, removed in Year 24 and dead the year after. The information against him is filed under his name, as his notice is.", "The man is Varley, Lecturer in Civil Law, removed in Year 24. The information against him is filed under his name, as his notice is.", "Varley. The information is filed under his name."]
 		]
 	},
 	{
