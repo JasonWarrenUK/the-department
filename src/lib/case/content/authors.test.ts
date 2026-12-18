@@ -88,10 +88,17 @@ describe('the register of authors', () => {
 		for (const [id, author] of Object.entries(register.authors)) {
 			const faces = [...new Set(author.handWritten?.map((writing) => writing.face))];
 			const drawn = faces.map((face) => sheet.match(new RegExp(`\\.face-${face} \\{\\s*font-family: var\\(--font-hand-([\\w-]+)\\)`))?.[1]);
-			const lettering = author.handAnnotated?.lettering;
-			if (author.handAnnotated) expect(sheet, id).toContain(`--lettering: var(--font-hand-${lettering})`);
+			// What a printer adds is set in a fount, which is a press's and no one's hand.
+			const notes = author.handAnnotated?.instrument === 'press' ? undefined : author.handAnnotated;
+			const lettering = notes?.lettering;
+			if (author.handAnnotated && !notes) {
+				// Type with no fount of its own is in the type of the sheet, so the sheet must be a printed one.
+				const founts = author.handAnnotated.fount ? [author.handAnnotated.fount] : DOCUMENTS.filter((document) => document.annotators?.some((annotator) => register.authors[annotator] === author)).map((document) => document.face);
+				for (const fount of founts) expect(register.means[fount]?.form, id).toBe('print');
+			}
+			if (notes) expect(sheet, id).toContain(`--lettering: var(--font-hand-${lettering})`);
 			for (const font of drawn) claim(font, id);
-			if (author.handAnnotated) claim(lettering, id);
+			if (notes) claim(lettering, id);
 			// One writer has one font, whether the document is theirs or they only add to it.
 			expect(new Set([...drawn, ...(lettering ? [lettering] : [])]).size, id).toBeLessThanOrEqual(1);
 		}

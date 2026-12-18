@@ -91,7 +91,7 @@ const LANYARD: Author = {
 const ALMANAC_MAKER: Author = {
 	who: "A licensed almanac-maker",
 	wit: "None. Sells the Republic's line and admonishes the reader.",
-	markers: ["one farthing", "a licensed almanac-maker's name at the foot", "hope you will join the Republic in mind rather than merely body", "cheap wove, plain fount", "an aid for those who still keep the old reckoning"],
+	markers: ["one farthing", "an imprint in two lines: Printed at the Sign of the Plough. Licensed for handbills.", "hope you will join the Republic in mind rather than merely body", "cheap wove, plain fount", "an aid for those who still keep the old reckoning"],
 	printed: { own: "fount-plain" },
 	stocks: [
 		{
@@ -304,7 +304,7 @@ const DIOCESE_STATIONERY: Author = {
 			seen: "Canon laid, bell mark",
 			named: false,
 			revealedBy: ["allocation", "paper-injunction"],
-			private: "made at one mill for the Diocese alone; the moulds are kept under two locks (Injunction of 1797)",
+			private: "Canon laid is the Church's paper; the bell is the mark of the Diocese of Ossmary, whose sheets are made at one mill with the moulds under two locks (Injunction of 1797). Other Dioceses have other marks",
 		},
 	],
 };
@@ -319,7 +319,7 @@ const DIOCESE_LIST: Author = {
 const CHURCH_OLD: Author = {
 	who: "The Church, before the Republic (hymns, the Injunction of 1797)",
 	wit: "None. Older, plainer idiom.",
-	markers: ["numbered articles in the infinitive (I. A paper to be made)", "Whereas ...", "upon the Feast of St ...", "Printed by ... Licensed for sacred matter", "older plainer idiom with no managerial words"],
+	markers: ["numbered articles in the infinitive (I. A paper to be made)", "Whereas ...", "upon the Feast of St ...", "the Bishop speaks as we and our (our Consistory, under our licence)", "older plainer idiom with no managerial words", "the harvest hymn as approved is the exception: the Republic's idiom of labour (labouring hands, honest worker's pain)"],
 };
 
 const DIOCESE_UNDER_STATE: Author = {
@@ -534,6 +534,14 @@ const CRAKE: Author = {
 	wit: "None. A printer sets what he is given and is not asked to read it.",
 	markers: ["printed in an old, much-worn fount, the capital R nicked", "an imprint: Printed by Crake & Daughter, Tallow Stairs"],
 	printed: { own: "fount-crake" },
+	handAnnotated: ANNOTATORS['crake'],
+};
+
+const SACRAL_STANDARDS: Author = {
+	who: "The Office of Sacral Standards",
+	wit: "None. An approval is the same words on every sheet.",
+	markers: ["Approved by the Office of Sacral Standards.", "printed at the foot of a sheet of sacred matter, below the imprint, in the type of the sheet", "no date and no name of an officer"],
+	handAnnotated: ANNOTATORS['sacral-standards'],
 };
 
 const KINGS_PRINTING_OFFICE: Author = {
@@ -593,6 +601,7 @@ export const AUTHORS: Record<string, Author> = {
 	"watch-stationery": WATCH_STATIONERY,
 	"quillet-stationery": QUILLET_STATIONERY,
 	crake: CRAKE,
+	"sacral-standards": SACRAL_STANDARDS,
 	"kings-printing-office": KINGS_PRINTING_OFFICE,
 };
 

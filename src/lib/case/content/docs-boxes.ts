@@ -244,7 +244,10 @@ The days of the week commemorate the implements and remnants of labour: Lampday,
 For those who still keep the old reckoning, we offer this aid and hope you will join the Republic in mind rather than merely body:
 the 1st of Must fell on Saturday the 3rd of September, OR 1899;
 the 1st of Tallow falls on Monday the 3rd of October, OR 1899;
-the 1st of Smoke falls on Wednesday the 2nd of November, OR 1899.`
+the 1st of Smoke falls on Wednesday the 2nd of November, OR 1899.
+
+~ Printed at [[sign-of-the-plough|the Sign of the Plough]].
+~ Licensed for handbills.`
 	},
 	{
 		id: 'referral',

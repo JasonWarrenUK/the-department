@@ -131,6 +131,10 @@ export function choiceOf(save: Save, tokens: PlayerTokens, register: Register, d
 		}
 	}
 	if (hand.startsWith('added:')) {
+		const added = register.authors[makers[0].author]?.handAnnotated;
+		// What was added in type is in the fount it was set in: its own, or the sheet's.
+		const fount = added?.instrument === 'press' ? (added.fount ?? document.face) : undefined;
+		if (fount) return { makerAt: 0, form: 'print', wayAt: Math.max(0, waysKnown(save, register, makers[0], document, 'print').findIndex((way) => way.face === fount)) };
 		const notes = handOfNotes(register.authors[makers[0].author]);
 		const wayAt = notes ? makers[0].hands.findIndex((way) => sameWay(way, notes)) : 0;
 		return { makerAt: 0, form: 'hand', wayAt: Math.max(0, wayAt) };

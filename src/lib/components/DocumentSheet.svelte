@@ -31,7 +31,16 @@
 	/** How an addition is drawn: by who added it, never by its mark. */
 	const drawn = (by: number | undefined): string => {
 		const annotator = by === undefined ? undefined : ANNOTATORS[document.annotators?.[by - 1] ?? ''];
-		return annotator ? `by-${annotator.colour} lettering-${annotator.lettering}${annotator.backhand ? ' backhand' : ''}` : '';
+		if (!annotator) return '';
+		// What was added in type has no hand.
+		if (annotator.instrument === 'press') return `by-${annotator.colour} set-in-type`;
+		return `by-${annotator.colour} lettering-${annotator.lettering}${annotator.backhand ? ' backhand' : ''}`;
+	};
+	/** The peculiarities a line is drawn with: the sheet's own where the author wrote it, a fount's where it was added in type (its own fount, or the sheet's), and none in a hand. */
+	const flawsOf = (by: number | undefined): Record<string, string> | undefined => {
+		if (by === undefined) return flaws;
+		const annotator = ANNOTATORS[document.annotators?.[by - 1] ?? ''];
+		return annotator?.instrument === 'press' ? FACE_FLAWS[annotator.fount ?? document.face] : undefined;
 	};
 
 	/**
@@ -281,7 +290,7 @@
 				{#each block.lines as line, row (row)}
 					{#if !(gathered && isTheirs(line))}
 					{@const theirs = line.kind === 'footnote' && line.by !== undefined}
-					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}" style:--depth={line.depth}>{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{theirs ? asterisks({ mark: line.mark }) : footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, line.by === undefined ? flaws : undefined, `${index}.${row}`)}</span>
+					<span class="line {theirs ? 'margin' : line.kind} {line.tone ?? ''} {drawn(line.by)}" style:--depth={line.depth}>{#if line.kind === 'margin' || theirs}<span class="other-hand">{UI_TEXT.labels.DocumentSheet.noteInAnotherHand} </span>{/if}{#if line.kind === 'footnote'}<sup class="note-mark" class:pencilled={theirs}>{theirs ? asterisks({ mark: line.mark }) : footnoteMark(document.form, line.mark ?? '')}</sup>{' '}{/if}{@render inline(line.segments, flawsOf(line.by), `${index}.${row}`)}</span>
 					{/if}
 				{/each}
 			</p>
@@ -807,6 +816,11 @@
 	.lettering-scrawl {
 		--lettering: var(--font-hand-scrawl);
 		--fit: 1.15;
+	}
+
+	/* What was added to a sheet in type (an imprint, a printed approval) is in type, whatever the sheet is written in. */
+	.set-in-type {
+		font-family: var(--font-display);
 	}
 
 	.line.signature[class*='lettering-'] {

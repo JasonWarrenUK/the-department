@@ -119,6 +119,7 @@ export const mediumOfWriting = (writing: Annotating): string | undefined => (wri
 
 /** What a hand writes with and how, as the player would say it: "soft pencil, a scrawl". */
 export function describeWriting(writing: Annotating): string {
+	if (writing.instrument === 'press') return 'printed';
 	const plain = (writing.instrument === 'ink' && writing.colour === 'black') || (writing.instrument === 'pencil' && writing.colour === 'graphite');
 	const instrument = [writing.hardness, plain ? undefined : writing.colour, writing.instrument].filter(Boolean).join(' ');
 	return writing.manner ? `${instrument}, ${writing.manner}` : instrument;
@@ -251,7 +252,10 @@ function materialOf(register: Register, document: HandedDocument, hand: Hand, au
 		const producer = producerOf(register, document);
 		return producer && producer.author === authorOfHand(register, document, hand) ? producer.seen : '';
 	}
-	return author.handAnnotated ? describeWriting(author.handAnnotated) : '';
+	const notes = author.handAnnotated;
+	if (!notes) return '';
+	// What is added in type is seen as the fount it is set in: its own, or the sheet's.
+	return (notes.instrument === 'press' && register.means[notes.fount ?? document.face]?.seen) || describeWriting(notes);
 }
 
 /** Each hand on a document with its author and what the author wrote, made or supplied it with. A hand the register does not know is left out. */

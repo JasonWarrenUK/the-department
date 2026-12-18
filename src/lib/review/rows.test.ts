@@ -26,7 +26,10 @@ describe('the rows that say who made a document', () => {
 			const known = knownOf(document.id);
 			for (const row of rowsFor(known).filter(({ hand, added }) => !added && numberOf(hand))) {
 				const notes = REGISTER.authors[document.annotators![numberOf(row.hand)! - 1]].handAnnotated!;
-				expect(waysIn(known, row)[row.wayAt].label.split(',')[0], document.id).toBe(describeWriting(notes).split(',')[0]);
+				const way = waysIn(known, row)[row.wayAt];
+				// What was added in type is in the fount it was set in, its own or the sheet's; anything else is in the annotator's hand.
+				if (notes.instrument === 'press') expect(way.face, document.id).toBe(notes.fount ?? document.face);
+				else expect(way.label.split(',')[0], document.id).toBe(describeWriting(notes).split(',')[0]);
 			}
 		}
 	});
